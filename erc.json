@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-25T03:48:49",
+    "date": "2026-12-25T15:37:08",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -45,6 +45,11 @@
         {
             "path": "/MCU and IO/",
             "uuid_path": "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+            "violations": []
+        },
+        {
+            "path": "/USB/",
+            "uuid_path": "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/9f984582-4168-5589-a56a-187a4b633767",
             "violations": []
         },
         {

@@ -7,7 +7,7 @@
 	(title_block
 		(title "Jetty rover control and power board")
 		(date "2026-12-25")
-		(rev "A")
+		(rev "B")
 		(company "Kundan Singh, designed, not yet fabricated")
 		(comment 1 "Power: Battery input, protection, 5 V Jetson buck, 5 V logic buck, 3.3 V LDO")
 		(comment 2 "Jetty vision-based lane-following mecanum rover")
@@ -8748,7 +8748,7 @@
 	)
 	(symbol
 		(lib_id "Device:D_Schottky")
-		(at 360.68 128.27 0)
+		(at 359.41 128.27 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8756,7 +8756,7 @@
 		(dnp no)
 		(uuid "530264f0-4257-5ba3-8ffe-f3c6af094e8f")
 		(property "Reference" "D7"
-			(at 356.87 125.5 0)
+			(at 355.6 125.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8765,7 +8765,7 @@
 			)
 		)
 		(property "Value" "SS34"
-			(at 356.87 132.04 0)
+			(at 355.6 132.04 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8774,7 +8774,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 360.68 128.27 0)
+			(at 359.41 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8783,7 +8783,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 360.68 128.27 0)
+			(at 359.41 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8792,7 +8792,7 @@
 			)
 		)
 		(property "MPN" "SS34"
-			(at 360.68 128.27 0)
+			(at 359.41 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8815,9 +8815,9 @@
 			)
 		)
 	)
-	(global_label "MEGA_5V"
+	(global_label "MCU_5V"
 		(shape bidirectional)
-		(at 356.87 128.27 180)
+		(at 355.6 128.27 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8825,11 +8825,11 @@
 			)
 			(justify right)
 		)
-		(uuid "f5b350bb-7f1d-5274-b1a3-94fda4b59756")
+		(uuid "94956fac-47bc-59c8-8ae1-2889cf9e3364")
 	)
 	(global_label "5V_LOGIC"
 		(shape bidirectional)
-		(at 364.49 128.27 0)
+		(at 363.22 128.27 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8837,9 +8837,9 @@
 			)
 			(justify left)
 		)
-		(uuid "c79a71ec-3725-5c5c-ba23-7bd768acd061")
+		(uuid "7f194728-2a9e-509d-8d6a-d1008b19d879")
 	)
-	(text "Logic rail: 5 V / 3 A buck, LMR33630A at 400 kHz; Schottky feeds the Mega so USB cannot back-feed"
+	(text "Logic rail: 5 V / 3 A buck, LMR33630A at 400 kHz; SS34 feeds the MCU rail so USB power cannot back-feed the buck"
 		(exclude_from_sim no)
 		(at 20 120.1 0)
 		(effects
@@ -10132,7 +10132,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MEGA_5V"
+		(property "Value" "MCU_5V"
 			(at 148.59 210.09 0)
 			(effects
 				(font
@@ -10171,7 +10171,7 @@
 			)
 		)
 	)
-	(global_label "MEGA_5V"
+	(global_label "MCU_5V"
 		(shape bidirectional)
 		(at 146.05 210.82 270)
 		(fields_autoplaced yes)
@@ -10181,11 +10181,11 @@
 			)
 			(justify right)
 		)
-		(uuid "8b7eb840-ce55-5ce6-9785-43642846230c")
+		(uuid "08ccab40-fefd-5789-8493-53024d6201b1")
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 162.56 210.82 0)
+		(at 161.29 210.82 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10193,7 +10193,7 @@
 		(dnp no)
 		(uuid "dbc079ae-b67f-5563-99a1-e5835302da98")
 		(property "Reference" "TP10"
-			(at 165.1 207.49 0)
+			(at 163.83 207.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10202,7 +10202,7 @@
 			)
 		)
 		(property "Value" "3V3"
-			(at 165.1 210.09 0)
+			(at 163.83 210.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10211,7 +10211,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 162.56 210.82 0)
+			(at 161.29 210.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10220,7 +10220,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 162.56 210.82 0)
+			(at 161.29 210.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10242,7 +10242,7 @@
 	)
 	(global_label "3V3"
 		(shape bidirectional)
-		(at 162.56 210.82 270)
+		(at 161.29 210.82 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10250,11 +10250,11 @@
 			)
 			(justify right)
 		)
-		(uuid "25cb8a8d-d5f0-5f41-b720-899f23623e8f")
+		(uuid "3e7e3fb9-73c9-53a9-8102-766d27d3d6e8")
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 176.53 210.82 0)
+		(at 175.26 210.82 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10262,7 +10262,7 @@
 		(dnp no)
 		(uuid "d643e291-0a13-550a-95ae-a1ccecacd4e1")
 		(property "Reference" "TP11"
-			(at 179.07 207.49 0)
+			(at 177.8 207.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10271,7 +10271,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 179.07 210.09 0)
+			(at 177.8 210.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10280,7 +10280,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 176.53 210.82 0)
+			(at 175.26 210.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10289,7 +10289,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 176.53 210.82 0)
+			(at 175.26 210.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10311,7 +10311,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 176.53 210.82 0)
+		(at 175.26 210.82 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10319,7 +10319,7 @@
 		(dnp no)
 		(uuid "7dceac74-e0b3-5c49-a028-2bed50a0b158")
 		(property "Reference" "#PWR034"
-			(at 176.53 217.17 0)
+			(at 175.26 217.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10328,7 +10328,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 176.53 214.63 0)
+			(at 175.26 214.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10336,7 +10336,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 176.53 210.82 0)
+			(at 175.26 210.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10345,7 +10345,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 176.53 210.82 0)
+			(at 175.26 210.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10367,7 +10367,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 189.23 210.82 0)
+		(at 187.96 210.82 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10375,7 +10375,7 @@
 		(dnp no)
 		(uuid "d8a14231-e28b-5020-b0b0-1b8f9a0bde2f")
 		(property "Reference" "TP12"
-			(at 191.77 207.49 0)
+			(at 190.5 207.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10384,7 +10384,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 191.77 210.09 0)
+			(at 190.5 210.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10393,7 +10393,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 189.23 210.82 0)
+			(at 187.96 210.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10402,7 +10402,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 189.23 210.82 0)
+			(at 187.96 210.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10424,7 +10424,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 189.23 210.82 0)
+		(at 187.96 210.82 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10432,7 +10432,7 @@
 		(dnp no)
 		(uuid "33b389cc-25ed-5508-bee1-0ce9ae50ebca")
 		(property "Reference" "#PWR035"
-			(at 189.23 217.17 0)
+			(at 187.96 217.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10441,7 +10441,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 189.23 214.63 0)
+			(at 187.96 214.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10449,7 +10449,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 189.23 210.82 0)
+			(at 187.96 210.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10458,7 +10458,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 189.23 210.82 0)
+			(at 187.96 210.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10593,7 +10593,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 215.9 210.82 0)
+		(at 214.63 210.82 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10601,7 +10601,7 @@
 		(dnp no)
 		(uuid "ffafeced-fab5-57ea-a83e-9f45ef655781")
 		(property "Reference" "TP14"
-			(at 218.44 207.49 0)
+			(at 217.17 207.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10610,7 +10610,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 218.44 210.09 0)
+			(at 217.17 210.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10619,7 +10619,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 215.9 210.82 0)
+			(at 214.63 210.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10628,7 +10628,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 215.9 210.82 0)
+			(at 214.63 210.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10650,7 +10650,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 215.9 210.82 0)
+		(at 214.63 210.82 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10658,7 +10658,7 @@
 		(dnp no)
 		(uuid "344f7a58-6949-58d3-8746-c90dc10d712b")
 		(property "Reference" "#PWR037"
-			(at 215.9 217.17 0)
+			(at 214.63 217.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10667,7 +10667,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 215.9 214.63 0)
+			(at 214.63 214.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10675,7 +10675,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 215.9 210.82 0)
+			(at 214.63 210.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10684,7 +10684,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 215.9 210.82 0)
+			(at 214.63 210.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11178,7 +11178,7 @@
 			)
 		)
 	)
-	(global_label "MEGA_5V"
+	(global_label "MCU_5V"
 		(shape bidirectional)
 		(at 162.56 389.89 270)
 		(fields_autoplaced yes)
@@ -11188,6 +11188,6 @@
 			)
 			(justify right)
 		)
-		(uuid "cbbd40b1-9ab3-5ae4-b598-c28f7d88ac9b")
+		(uuid "26c4b671-3eda-59f1-9953-91c7be749dae")
 	)
 )

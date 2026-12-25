@@ -8,13 +8,14 @@ Pins not listed get a no-connect flag.
 
 PROJECT = "jetty-control-board"
 TITLE = "Jetty rover control and power board"
-REV = "A"
+REV = "B"
 DATE = "2026-12-25"
 
 SHEETS = [
     ("power", "Power", "Battery input, protection, 5 V Jetson buck, 5 V logic buck, 3.3 V LDO"),
     ("motors", "Motors", "4 x DRV8874 H-bridge, encoder connectors"),
-    ("mcu", "MCU and IO", "Arduino Mega 2560 headers, 5 V and 3.3 V IO, reset, user LEDs"),
+    ("mcu", "MCU and IO", "ATmega2560 at 16 MHz, reset, ISP header, 5 V and 3.3 V IO, user LEDs"),
+    ("usb", "USB", "USB-C, ESD protection, CH340C USB-serial with auto-reset, USB power path"),
     ("sensors", "IMU and links", "BMI088 IMU, I2C and UART level shifting, Qwiic, Jetson UART"),
 ]
 
@@ -122,7 +123,7 @@ R("100k 1%", "5V_LOGIC", "U2_FB", S, B)
 R("24.9k 1%", "U2_FB", "GND", S, B)
 R("100k", "5V_LOGIC", "U2_PG", S, B)
 LED("green", "5V_LOGIC", S, B, label="5VL")
-part("D", "Device:D_Schottky", "SS34", "Diode_SMD:D_SMA", S, B, {"1": "MEGA_5V", "2": "5V_LOGIC"}, MPN="SS34")
+part("D", "Device:D_Schottky", "SS34", "Diode_SMD:D_SMA", S, B, {"1": "MCU_5V", "2": "5V_LOGIC"}, MPN="SS34")
 
 B = "ldo"
 part("U", "Regulator_Linear:AMS1117-3.3", "AMS1117-3.3", None, S, B, {"VI": "5V_LOGIC", "VO": "3V3", "GND": "GND"}, MPN="AMS1117-3.3")
@@ -131,7 +132,7 @@ C("22uF", "3V3", "GND", S, B, fp=FP["C1206"])
 C("100nF", "3V3", "GND", S, B)
 LED("green", "3V3", S, B, label="3V3")
 
-for n in ["VBAT_IN", "VBAT_F", "VBAT", "VBAT_SENSE", "U1_EN", "5V_JET", "U2_PG", "5V_LOGIC", "MEGA_5V", "3V3"]:
+for n in ["VBAT_IN", "VBAT_F", "VBAT", "VBAT_SENSE", "U1_EN", "5V_JET", "U2_PG", "5V_LOGIC", "MCU_5V", "3V3"]:
     TP(n, S, "tp")
 for _ in range(4):
     TP("GND", S, "tp")
@@ -156,11 +157,11 @@ for m, pos, *_ in MOTORS:
     C("22nF 50V", p + "CPH", p + "CPL", S, B)
     R("20k", p + "IMODE", "GND", S, B)
     R("1.8k 1%", p + "IPROPI", "GND", S, B)
-    R("10k", p + "NFAULT", "MEGA_5V", S, B)
+    R("10k", p + "NFAULT", "MCU_5V", S, B)
     part("J", "Connector_Generic:Conn_01x06", f"Motor {m} ({pos})", "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical",
-         S, B, {"1": p + "OUT1", "2": "GND", "3": f"ENC{m}_A", "4": f"ENC{m}_B", "5": "5V_LOGIC", "6": p + "OUT2"})
-    R("10k", f"ENC{m}_A", "MEGA_5V", S, B)
-    R("10k", f"ENC{m}_B", "MEGA_5V", S, B)
+         S, B, {"1": p + "OUT2", "2": "GND", "3": f"ENC{m}_A", "4": f"ENC{m}_B", "5": "5V_LOGIC", "6": p + "OUT1"})  # rev B: OUT2 on pin 1 so the turned driver needs no crossover
+    R("10k", f"ENC{m}_A", "MCU_5V", S, B)
+    R("10k", f"ENC{m}_B", "MCU_5V", S, B)
 
 B = "shared"
 R("10k 1%", "3V3", "DRV_VREF", S, B)
@@ -176,31 +177,92 @@ for m, *_ in MOTORS:
         TP(f"ENC{m}_{s}", S, "tp")
 
 # ---------------------------------------------------------------- MCU
+# Rev B: the ATmega2560 is on the board. Every signal keeps the Arduino Mega pin it used on rev A,
+# so the rover firmware and the Arduino IDE (board "Arduino Mega 2560") work unchanged.
+ARDUINO = {f"D{i}": p for i, p in enumerate(
+    ["PE0", "PE1", "PE4", "PE5", "PG5", "PE3", "PH3", "PH4", "PH5", "PH6", "PB4", "PB5", "PB6", "PB7",
+     "PJ1", "PJ0", "PH1", "PH0", "PD3", "PD2", "PD1", "PD0",
+     "PA0", "PA1", "PA2", "PA3", "PA4", "PA5", "PA6", "PA7",
+     "PC7", "PC6", "PC5", "PC4", "PC3", "PC2", "PC1", "PC0", "PD7", "PG2", "PG1", "PG0",
+     "PL7", "PL6", "PL5", "PL4", "PL3", "PL2", "PL1", "PL0", "PB3", "PB2", "PB1", "PB0"])}
+ARDUINO.update({f"A{i}": f"PF{i}" for i in range(8)})
+ARDUINO.update({f"A{i + 8}": f"PK{i}" for i in range(8)})
+
 S = "mcu"
-mega = {"5V1": "MEGA_5V", "5V2": "MEGA_5V", "5V3": "MEGA_5V", "5V4": "MEGA_5V",
-        "GND1": "GND", "GND2": "GND", "GND3": "GND", "GND4": "GND", "GND5": "GND", "GND6": "GND",
-        "RST1": "MEGA_RST", "A0": "VBAT_SENSE", "D26": "DRV_NSLEEP",
-        "D20": "I2C_SDA_5V", "D21": "I2C_SCL_5V", "A12": "IMU_INT1_5V", "A13": "IMU_INT3_5V",
-        "D14": "UART_TX_5V", "D15": "UART_RX_5V", "D27": "LED_USER1", "D28": "LED_USER2"}
+uses = {"A0": "VBAT_SENSE", "D26": "DRV_NSLEEP", "D20": "I2C_SDA_5V", "D21": "I2C_SCL_5V",
+        "A12": "IMU_INT1_5V", "A13": "IMU_INT3_5V", "D14": "UART_TX_5V", "D15": "UART_RX_5V",
+        "D27": "LED_USER1", "D28": "LED_USER2", "D0": "MCU_RXD0", "D1": "MCU_TXD0",
+        "D50": "ISP_MISO", "D51": "ISP_MOSI", "D52": "ISP_SCK"}
 for m, pos, in1, in2, ea, eb, nf, ip in MOTORS:
-    mega.update({in1: f"M{m}_IN1", in2: f"M{m}_IN2", ea: f"ENC{m}_A", eb: f"ENC{m}_B", nf: f"M{m}_NFAULT", ip: f"M{m}_IPROPI"})
-IO5 = ["D4", "D9", "D10", "D13", "D45", "A5", "A6", "A7", "A14", "A15"]
+    uses.update({in1: f"M{m}_IN1", in2: f"M{m}_IN2", ea: f"ENC{m}_A", eb: f"ENC{m}_B", nf: f"M{m}_NFAULT", ip: f"M{m}_IPROPI"})
+IO5 = ["A5", "A6", "D4", "D9", "D10", "D13", "D47", "D45", "D43", "D42"]   # rev B: ordered as they leave the MCU; D42 D43 D47 replace A7 A14 A15
 for pin in IO5:
-    mega[pin] = f"IO_{pin}"
-part("A", "rover:Arduino_Mega2560_Shield", "Arduino Mega 2560", "rover:Arduino_Mega2560_R3_Shield", S, "mega", mega)
-part("SW", "Switch:SW_Push", "Reset", "Button_Switch_SMD:SW_SPST_TL3342", S, "misc", {"1": "MEGA_RST", "2": "GND"}, MPN="TL3342")
-LED("blue", "LED_USER1", S, "misc", label="U1")
-LED("blue", "LED_USER2", S, "misc", label="U2")
+    uses[pin] = f"IO_{pin}"
+mcu_pins = {ARDUINO[k]: v for k, v in uses.items()}
+mcu_pins.update({"VCC": "MCU_5V", "GND": "GND", "AVCC": "AVCC", "AREF": "AREF", "~{RESET}": "MCU_RST",
+                 "XTAL1": "XTAL1", "XTAL2": "XTAL2"})
+B = "mcu"
+part("U", "MCU_Microchip_ATmega:ATmega2560-16A", "ATmega2560-16AU", "Package_QFP:TQFP-100_14x14mm_P0.5mm",
+     S, B, mcu_pins, MPN="ATMEGA2560-16AU")
+for _ in range(4):                      # one per VCC pin (10, 31, 61, 80)
+    C("100nF", "MCU_5V", "GND", S, B)
+C("10uF", "MCU_5V", "GND", S, B, fp=FP["C0805"])
+part("FB", "Device:FerriteBead_Small", "600R@100MHz", "Inductor_SMD:L_0603_1608Metric", S, B,
+     {"1": "MCU_5V", "2": "AVCC"}, MPN="BLM18PG601SN1D")
+C("100nF", "AVCC", "GND", S, B)
+C("100nF", "AREF", "GND", S, B)
+
+B = "clock"
+part("Y", "Device:Crystal_GND24", "16MHz", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", S, B,
+     {"1": "XTAL1", "3": "XTAL2", "2": "GND", "4": "GND"}, MPN="16 MHz 3225 crystal, CL 12 pF, 20 ppm")
+C("18pF", "XTAL1", "GND", S, B)   # CL 12 pF = 18 pF / 2 + about 3 pF stray
+C("18pF", "XTAL2", "GND", S, B)
+
+B = "reset"
+R("10k", "MCU_RST", "MCU_5V", S, B)
+part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", S, B, {"1": "MCU_5V", "2": "MCU_RST"}, MPN="1N4148W")
+part("SW", "Switch:SW_Push", "Reset", "Button_Switch_SMD:SW_SPST_TL3342", S, B, {"1": "MCU_RST", "2": "GND"}, MPN="TL3342")
+part("J", "Connector:AVR-ISP-6", "ISP", "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical", S, B,
+     {"MISO": "ISP_MISO", "VCC": "MCU_5V", "SCK": "ISP_SCK", "MOSI": "ISP_MOSI", "~{RST}": "MCU_RST", "GND": "GND"})
+
+B = "misc"
+LED("blue", "LED_USER1", S, B, label="U1")
+LED("blue", "LED_USER2", S, B, label="U2")
 for pin in IO5:
     part("J", "Connector_Generic:Conn_01x03", f"5V IO {pin}", FP["HDR3"], S, "io5",
          {"1": "GND", "2": "5V_LOGIC", "3": f"IO_{pin}"})
 part("J", "Connector_Generic:Conn_02x04_Odd_Even", "3V3 out x4", "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical",
      S, "io3", {"1": "3V3", "3": "3V3", "5": "3V3", "7": "3V3", "2": "GND", "4": "GND", "6": "GND", "8": "GND"})
-part("H", "Mechanical:MountingHole", "M3", "MountingHole:MountingHole_3.2mm_M3", S, "holes", {})
-part("H", "Mechanical:MountingHole", "M3", "MountingHole:MountingHole_3.2mm_M3", S, "holes", {})
-part("H", "Mechanical:MountingHole", "M3", "MountingHole:MountingHole_3.2mm_M3", S, "holes", {})
-part("H", "Mechanical:MountingHole", "M3", "MountingHole:MountingHole_3.2mm_M3", S, "holes", {})
-TP("MEGA_RST", S, "tp")
+for _ in range(4):
+    part("H", "Mechanical:MountingHole", "M3", "MountingHole:MountingHole_3.2mm_M3", S, "holes", {})
+for n in ["MCU_RST", "AVCC", "AREF"]:
+    TP(n, S, "tp")
+
+# ---------------------------------------------------------------- USB
+S = "usb"
+B = "usb"
+part("J", "Connector:USB_C_Receptacle_USB2.0_16P", "USB-C", "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+     S, B, {"VBUS": "VBUS", "GND": "GND", "SHIELD": "GND", "CC1": "USB_CC1", "CC2": "USB_CC2", "D+": "USB_DP", "D-": "USB_DM"},
+     MPN="USB4105-GF-A")
+R("5.1k", "USB_CC1", "GND", S, B)
+R("5.1k", "USB_CC2", "GND", S, B)
+part("U", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", None, S, B,
+     {"I/O1": "USB_DP", "I/O2": "USB_DM", "VBUS": "VBUS", "GND": "GND"}, MPN="USBLC6-2SC6")
+part("F", "Device:Polyfuse", "500mA", "Fuse:Fuse_1206_3216Metric", S, B, {"1": "VBUS", "2": "VBUS_F"}, MPN="SMD1206P050TF")
+part("D", "Device:D_Schottky", "SS14", "Diode_SMD:D_SMA", S, B, {"1": "MCU_5V", "2": "VBUS_F"}, MPN="SS14")
+LED("green", "VBUS_F", S, B, label="USB")
+
+B = "ch340"
+part("U", "Interface_USB:CH340C", "CH340C", None, S, B,
+     {"VCC": "MCU_5V", "GND": "GND", "V3": "CH_V3", "UD+": "USB_DP", "UD-": "USB_DM",
+      "TXD": "CH_TXD", "RXD": "CH_RXD", "~{DTR}": "CH_DTR"}, MPN="CH340C")
+C("100nF", "MCU_5V", "GND", S, B)
+C("100nF", "CH_V3", "GND", S, B)
+R("1k", "CH_TXD", "MCU_RXD0", S, B)
+R("1k", "MCU_TXD0", "CH_RXD", S, B)
+C("100nF", "CH_DTR", "MCU_RST", S, B)   # auto-reset: the IDE pulses DTR before each upload
+for n in ["VBUS_F", "USB_DP", "USB_DM", "MCU_TXD0", "MCU_RXD0", "CH_DTR"]:
+    TP(n, S, "tp")
 
 # ---------------------------------------------------------------- sensors
 S = "sensors"
@@ -218,26 +280,26 @@ B = "i2c"
 part("U", "Interface:PCA9306DC", "PCA9306", None, S, B,
      {"GND": "GND", "VREF1": "3V3", "SCL1": "I2C_SCL_3V3", "SDA1": "I2C_SDA_3V3",
       "SDA2": "I2C_SDA_5V", "SCL2": "I2C_SCL_5V", "VREF2": "PCA_VREF2", "EN": "PCA_VREF2"}, MPN="PCA9306DCUR")
-R("200k", "MEGA_5V", "PCA_VREF2", S, B)
+R("200k", "MCU_5V", "PCA_VREF2", S, B)
 C("100nF", "PCA_VREF2", "GND", S, B)
 R("4.7k", "I2C_SDA_3V3", "3V3", S, B)
 R("4.7k", "I2C_SCL_3V3", "3V3", S, B)
-R("4.7k", "I2C_SDA_5V", "MEGA_5V", S, B)
-R("4.7k", "I2C_SCL_5V", "MEGA_5V", S, B)
+R("4.7k", "I2C_SDA_5V", "MCU_5V", S, B)
+R("4.7k", "I2C_SCL_5V", "MCU_5V", S, B)
 part("J", "Connector_Generic:Conn_01x04", "Qwiic 3V3 I2C", "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
      S, B, {"1": "GND", "2": "3V3", "3": "I2C_SDA_3V3", "4": "I2C_SCL_3V3"})
 
 B = "shift"
 part("U", "Logic_LevelTranslator:TXS0102DCU", "TXS0102", None, S, B,
-     {"VCCA": "3V3", "VCCB": "MEGA_5V", "GND": "GND", "OE": "3V3",
+     {"VCCA": "3V3", "VCCB": "MCU_5V", "GND": "GND", "OE": "3V3",
       "A1": "IMU_INT1", "B1": "IMU_INT1_5V", "A2": "IMU_INT3", "B2": "IMU_INT3_5V"}, MPN="TXS0102DCUR")
 C("100nF", "3V3", "GND", S, B)
-C("100nF", "MEGA_5V", "GND", S, B)
+C("100nF", "MCU_5V", "GND", S, B)
 part("U", "Logic_LevelTranslator:TXS0102DCU", "TXS0102", None, S, B,
-     {"VCCA": "3V3", "VCCB": "MEGA_5V", "GND": "GND", "OE": "3V3",
+     {"VCCA": "3V3", "VCCB": "MCU_5V", "GND": "GND", "OE": "3V3",
       "A1": "JET_RX", "B1": "UART_TX_5V", "A2": "JET_TX", "B2": "UART_RX_5V"}, MPN="TXS0102DCUR")
 C("100nF", "3V3", "GND", S, B)
-C("100nF", "MEGA_5V", "GND", S, B)
+C("100nF", "MCU_5V", "GND", S, B)
 part("J", "Connector_Generic:Conn_01x03", "Jetson UART 3V3", FP["HDR3"], S, B,
      {"1": "GND", "2": "JET_TX", "3": "JET_RX"})
 
@@ -247,4 +309,5 @@ for _ in range(2):
     TP("GND", S, "tp")
 
 # Rails that need a PWR_FLAG for ERC (driven only by passives or connectors)
-PWR_FLAGS = {"power": ["VBAT_IN", "GND", "VBAT", "VBAT_F", "5V_JET", "5V_LOGIC", "MEGA_5V"], "sensors": ["PCA_VREF2"]}
+PWR_FLAGS = {"power": ["VBAT_IN", "GND", "VBAT", "VBAT_F", "5V_JET", "5V_LOGIC", "MCU_5V"], "sensors": ["PCA_VREF2"],
+             "mcu": ["AVCC"], "usb": ["VBUS", "VBUS_F"]}

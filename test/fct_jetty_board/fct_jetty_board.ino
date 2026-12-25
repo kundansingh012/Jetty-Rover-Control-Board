@@ -1,6 +1,9 @@
-// Functional test (FCT) for the Jetty control and power board, rev A.
-// Upload to the Arduino Mega 2560 plugged into the board, open the serial
-// monitor at 115200 baud, follow the prompts. Every check prints PASS or FAIL
+// Functional test (FCT) for the Jetty control and power board, rev B.
+// Rev B has the ATmega2560 on the board with the Arduino Mega pin mapping and
+// bootloader, so select "Arduino Mega or Mega 2560" in the IDE and upload over
+// the board's own USB-C port (CH340C). Open the serial monitor at 115200 baud.
+// The serial link itself is a clock check: if this text is readable, the
+// 16 MHz crystal is running within the UART tolerance (about 2 %). Every check prints PASS or FAIL
 // and a summary line at the end. See docs/test-plan.md in this repository (section FCT).
 //
 // Before running: wheels off the ground, battery or bench supply 14.8 V with a
@@ -24,7 +27,7 @@ const uint8_t PIN_LED1 = 27, PIN_LED2 = 28;
 // ---- scaling ----
 const float VBAT_DIV = 22.0 / (100.0 + 22.0);   // R3 100k / R4 22k
 const float IPROPI_V_PER_A = 1800.0 * 450e-6;   // 1.8k x 450 uA/A = 0.81 V/A
-const float ADC_REF = 5.0;                       // default AVCC reference (Mega 5 V rail)
+const float ADC_REF = 5.0;                       // default AVCC reference (MCU 5 V rail through FB1)
 
 const uint8_t ACC_ADDR = 0x18, GYR_ADDR = 0x68;  // SDO1, SDO2 pulled low
 
@@ -86,7 +89,7 @@ void setup() {
   pinMode(PIN_LED1, OUTPUT); pinMode(PIN_LED2, OUTPUT);
   pinMode(PIN_IMU_INT1, INPUT); pinMode(PIN_IMU_INT3, INPUT);
   delay(500);
-  Serial.println(F("\nJetty control board rev A: functional test"));
+  Serial.println(F("\nJetty control board rev B: functional test"));
 
   // F1 battery sense
   float vb = readVolts(PIN_VBAT) / VBAT_DIV;
@@ -164,7 +167,7 @@ void setup() {
   // F8 user LEDs (visual)
   for (int k = 0; k < 6; k++) { digitalWrite(PIN_LED1, k & 1); digitalWrite(PIN_LED2, !(k & 1)); delay(250); }
   digitalWrite(PIN_LED1, LOW); digitalWrite(PIN_LED2, LOW);
-  Serial.println(F("INFO  F8 user LEDs D9/D10 should have blinked alternately: check by eye"));
+  Serial.println(F("INFO  F8 user LEDs D10/D11 should have blinked alternately: check by eye"));
 
   Serial.print(F("\nSUMMARY  pass="));
   Serial.print(passCount);

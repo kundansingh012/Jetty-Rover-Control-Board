@@ -35,14 +35,15 @@ def cli(*args):
 def main():
     os.makedirs(EXP, exist_ok=True)
     gdir = os.path.join(EXP, "gerbers")
-    shutil.rmtree(gdir, ignore_errors=True)
-    os.makedirs(gdir)
+    os.makedirs(gdir, exist_ok=True)              # empty it in place (OneDrive can hold a deleted folder)
+    for f in os.listdir(gdir):
+        os.remove(os.path.join(gdir, f))
 
     cli("sch", "export", "pdf", "-o", os.path.join(EXP, NAME + "-schematic.pdf"), SCH)
-    cli("pcb", "export", "pdf", "--mode-multipage", "--layers", "F.Cu,B.Cu,F.Silkscreen,F.Fab,B.Fab", "--common-layers", "Edge.Cuts",
+    cli("pcb", "export", "pdf", "--mode-multipage", "--layers", "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Silkscreen,F.Fab,B.Fab", "--common-layers", "Edge.Cuts",
         "--include-border-title", "-o", os.path.join(EXP, NAME + "-layout.pdf"), PCB)
     cli("pcb", "export", "gerbers", "--layers",
-        "F.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts",
+        "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts",
         "--subtract-soldermask", "-o", gdir + "/", PCB)
     cli("pcb", "export", "drill", "--format", "excellon", "--excellon-separate-th", "-o", gdir + "/", PCB)
     zpath = os.path.join(EXP, NAME + "-gerbers.zip")

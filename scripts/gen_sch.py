@@ -85,37 +85,7 @@ def custom_symbols():
     for p in find_all(drv, "property"):
         if p[1] == "Datasheet":
             p[2] = Q("https://www.ti.com/lit/ds/symlink/drv8874.pdf")
-    fp = open(os.path.join(OUT, "lib/rover.pretty/Arduino_Mega2560_R3_Shield.kicad_mod"), encoding="utf-8").read()
-    pads = []
-    for m in re.finditer(r'\(pad "([^"]+)" thru_hole', fp):
-        if m.group(1) not in pads:
-            pads.append(m.group(1))
-
-    def key(n):
-        m = re.match(r"([A-Z]+)(\d+)$", n)
-        return (m.group(1), int(m.group(2))) if m else (n, 0)
-    dig = sorted([p for p in pads if re.match(r"D\d+$", p)], key=key)
-    ana = sorted([p for p in pads if re.match(r"A\d+$", p)], key=key)
-    pw = ["5V1", "5V2", "5V3", "5V4", "3V3", "VIN", "IORF", "AREF", "RST1", "RST2", "NC"]
-    gnd = sorted([p for p in pads if p.startswith("GND")], key=key)
-    spi = ["MISO", "MOSI", "SCK", "SDA", "SCL"]
-
-    def t(n):
-        if n.startswith("5V") or n.startswith("GND"):
-            return "power_in"
-        if n in ("3V3", "IORF"):
-            return "power_out"
-        if n == "NC":
-            return "no_connect"
-        return "bidirectional"
-    left = [(n, n, t(n)) for n in pw] + [None] + [(n, n, t(n)) for n in ana] + [None] + \
-           [(n, n, t(n)) for n in spi] + [None] + [(n, n, t(n)) for n in gnd]
-    right = [(n, n, t(n)) for n in dig]
-    assert set(n for n, *_ in [x for x in left + right if x]) == set(pads), set(pads) ^ set(n for n, *_ in [x for x in left + right if x])
-    mega = box_symbol("Arduino_Mega2560_Shield", "A", "Arduino Mega 2560",
-                      "Arduino Mega 2560 R3 shield headers (footprint: Alarm-Siren arduino-kicad-library, CC-BY-SA 4.0)",
-                      left, right, width=25.4, fp="rover:Arduino_Mega2560_R3_Shield")
-    return {"DRV8874PWP": drv, "Arduino_Mega2560_Shield": mega}
+    return {"DRV8874PWP": drv}
 
 
 CUSTOM = custom_symbols()
@@ -213,7 +183,7 @@ def net_sheets():
 
 
 WHERE = net_sheets()
-GLOBAL = {n for n, s in WHERE.items() if len(s) > 1} | {"GND", "VBAT", "5V_LOGIC", "MEGA_5V", "3V3"}
+GLOBAL = {n for n, s in WHERE.items() if len(s) > 1} | {"GND", "VBAT", "5V_LOGIC", "MCU_5V", "3V3"}
 
 
 def resolve(p):
@@ -260,15 +230,19 @@ def part_box(p):
 BLOCK_TITLES = {
     "input": "Battery input: XT60, 15 A fuse, P-FET reverse-polarity protection, TVS after the FET (a reversed pack does not blow the fuse), bulk capacitance, battery sense",
     "jetson": "Jetson Nano rail: 5 V / 5 A buck, TPS54560B at 400 kHz, UVLO 11.5 V on / 10.5 V off",
-    "logic": "Logic rail: 5 V / 3 A buck, LMR33630A at 400 kHz; Schottky feeds the Mega so USB cannot back-feed",
+    "logic": "Logic rail: 5 V / 3 A buck, LMR33630A at 400 kHz; SS34 feeds the MCU rail so USB power cannot back-feed the buck",
     "ldo": "3.3 V rail: AMS1117-3.3 from 5 V logic (IMU, level shifters, 3.3 V outputs)",
     "tp": "Test points (top side, 1.5 mm pads) for in-circuit and functional test",
     "mA": "Motor A (back left): DRV8874, PWM mode (PMODE high), cycle-by-cycle current limit (IMODE 20 k)",
     "mB": "Motor B (front left)", "mC": "Motor C (front right)", "mD": "Motor D (back right)",
     "shared": "Shared driver control: VREF 2.48 V sets ITRIP = 2.48 V / (1.8 k x 450 uA/A) = 3.1 A; nSLEEP held low until the Mega enables it",
-    "mega": "Arduino Mega 2560 (plugs in under the board through its shield headers)",
-    "misc": "Reset button (the Mega's own button is covered) and user LEDs",
-    "holes": "Mounting holes (the Mega's own four holes are in its footprint)",
+    "mcu": "ATmega2560 (Arduino Mega pin mapping kept): 100 nF at each VCC pin, ferrite-filtered AVCC, AREF decoupled",
+    "clock": "16 MHz crystal, CL 12 pF, 18 pF load capacitors",
+    "reset": "Reset: 10 k pull-up, 1N4148 clamp, push button; 6-pin ISP header to burn the Arduino bootloader once",
+    "misc": "User LEDs on D27 and D28",
+    "holes": "Four M3 mounting holes",
+    "usb": "USB-C (device, 5.1 k CC pull-downs), USBLC6 ESD, 500 mA polyfuse, SS14 into the MCU rail: USB powers the MCU and CH340 for flashing",
+    "ch340": "CH340C USB-serial (internal clock) to Serial0 through 1 k resistors; DTR resets the MCU through 100 nF for IDE uploads",
     "io5": "Ten 5 V IO ports (GND, 5 V, signal): D4 D9 D10 D13 D45 are PWM, A5-A7 A14 A15 are analog",
     "io3": "3.3 V power outputs",
     "imu": "BMI088 6-axis IMU, I2C mode (PS = VDDIO), accel 0x18, gyro 0x68; place at board centre",
@@ -439,14 +413,14 @@ def write_root():
     items = []
     x, y = 30, 60
     for i, (s, title, desc) in enumerate(D.SHEETS):
-        sx, sy = 30 + (i % 2) * 190, 60 + (i // 2) * 90
-        items.append(["sheet", ["at", sx, sy], ["size", 160, 60], ["exclude_from_sim", "no"], ["in_bom", "yes"],
+        sx, sy = 30 + (i % 2) * 190, 45 + (i // 2) * 65
+        items.append(["sheet", ["at", sx, sy], ["size", 160, 50], ["exclude_from_sim", "no"], ["in_bom", "yes"],
                       ["on_board", "yes"], ["dnp", "no"], ["fields_autoplaced", "yes"],
                       ["stroke", ["width", 0.1524], ["type", "solid"]], ["fill", ["color", 0, 0, 0, 0.0]],
                       ["uuid", SHEET_UUID[s]],
                       ["property", Q("Sheetname"), Q(title), ["at", sx, sy - 0.7, 0],
                        ["effects", ["font", ["size", 2, 2]], ["justify", "left", "bottom"]]],
-                      ["property", Q("Sheetfile"), Q(f"{s}.kicad_sch"), ["at", sx, sy + 60.6, 0],
+                      ["property", Q("Sheetfile"), Q(f"{s}.kicad_sch"), ["at", sx, sy + 50.6, 0],
                        ["effects", ["font", ["size", 1.27, 1.27]], ["justify", "left", "top"]]],
                       ["instances", ["project", Q(D.PROJECT), ["path", Q(f"/{ROOT_UUID}"), ["page", Q(str(i + 2))]]]]])
         items.append(["text", Q(desc), ["exclude_from_sim", "no"], ["at", sx + 4, sy + 10, 0],
@@ -454,8 +428,9 @@ def write_root():
     notes = ("Power tree: 4S LiPo 12.8-16.8 V -> 15 A fuse -> P-FET reverse protection -> VBAT\n"
              "VBAT -> TPS54560B 5 V / 5 A (Jetson Nano)   VBAT -> LMR33630A 5 V / 3 A (logic, Mega, encoders, IO)\n"
              "5 V logic -> AMS1117 3.3 V (IMU, level shifters, Qwiic, 3.3 V outputs)   VBAT -> 4 x DRV8874 motor drivers\n"
-             "Status: designed, not yet fabricated. Rev A.")
-    items.append(["text", Q(notes), ["exclude_from_sim", "no"], ["at", 30, 250, 0],
+             "5 V logic -> SS34 -> MCU 5 V <- SS14 <- USB-C (MCU and CH340 can be flashed from USB alone)\n"
+             "Status: designed, not yet fabricated. Rev B: ATmega2560 on the board instead of a plug-in Arduino Mega.")
+    items.append(["text", Q(notes), ["exclude_from_sim", "no"], ["at", 30, 255, 0],
                   ["effects", ["font", ["size", 2, 2]], ["justify", "left", "bottom"]], ["uuid", uid("root", "notes")]])
     doc = ["kicad_sch", ["version", 20260101], ["generator", Q("eeschema")], ["generator_version", Q("10.0")],
            ["uuid", ROOT_UUID], ["paper", Q("A3")], title_block("Top level: block overview", 1), ["lib_symbols"], *items,
@@ -470,7 +445,7 @@ def write_lib_files():
     open(os.path.join(OUT, "sym-lib-table"), "w", newline="\n").write(
         '(sym_lib_table\n\t(version 7)\n\t(lib (name "rover")(type "KiCad")(uri "${KIPRJMOD}/lib/rover.kicad_sym")(options "")(descr "Jetty board symbols"))\n)\n')
     open(os.path.join(OUT, "fp-lib-table"), "w", newline="\n").write(
-        '(fp_lib_table\n\t(version 7)\n\t(lib (name "rover")(type "KiCad")(uri "${KIPRJMOD}/lib/rover.pretty")(options "")(descr "Jetty board footprints"))\n)\n')
+        '(fp_lib_table\n\t(version 7)\n)\n')
 
 
 def main():

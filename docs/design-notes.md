@@ -1,6 +1,6 @@
 # Design notes and calculations
 
-Rev A. Status: designed, not yet fabricated. Every value below comes from
+Rev B. Status: designed, not yet fabricated. Every value below comes from
 `scripts/design.py`, which is also what generates the schematic and the board.
 Where a number depends on a datasheet, the datasheet is named; check the marked
 items against the part actually ordered.
@@ -9,14 +9,15 @@ items against the part actually ordered.
 
 | Need | Decision |
 | --- | --- |
-| Arduino Mega 2560 as the motor controller | Board plugs onto the Mega as a large shield (Mega R3 header pattern), so the existing firmware keeps its pins |
-| 4 geared DC motors with encoders | 4 x TI DRV8874 H-bridges (37 V, 6 A peak, integrated current sense), one 6-pin JST-XH per motor: M+, GND, A, B, 5 V, M- |
+| The Arduino Mega's processor as the motor controller | Rev B puts the ATmega2560 on the board with the Mega's pin mapping and bootloader, so the existing firmware and the Arduino IDE work unchanged (rev A was a shield for a plug-in Mega) |
+| Programming and debugging | USB-C with a CH340C USB-serial chip and auto-reset; 6-pin ISP header to burn the bootloader once |
+| 4 geared DC motors with encoders | 4 x TI DRV8874 H-bridges (37 V, 6 A peak, integrated current sense), one 6-pin JST-XH per motor: M-, GND, A, B, 5 V, M+ |
 | On-board IMU | Bosch BMI088 (accelerometer + gyroscope, built for vibrating platforms) at the board's centre area |
 | 5 V outputs, about 10 | 10 x 3-pin ports (GND, 5 V, signal), 5 of them PWM capable |
 | 3.3 V outputs | 2x4 header (4 x 3.3 V, 4 x GND) and a Qwiic connector (3.3 V I2C) |
 | Power the Jetson Nano | Dedicated 5 V / 5 A buck to a screw terminal; the Jetson's barrel jack needs 5 V / 4 A in 10 W mode |
 | Battery | 4S LiPo, 12.8 V empty to 16.8 V full, XT60 |
-| Testable when it arrives | 59 labelled test points, ICT and FCT procedures in `test-plan.md` |
+| Testable when it arrives | 67 labelled test points plus the ISP header, ICT, MCU bring-up and FCT procedures in `test-plan.md` |
 
 ## 2. Power tree
 
@@ -26,7 +27,8 @@ items against the part actually ordered.
      VBAT: D1 SMBJ20A TVS, C1 C2 330 uF bulk, D3 status LED, R3/R4 battery sense to A0
      VBAT -> U1 TPS54560B buck  -> 5V_JET   5 V / 5 A  -> J2 screw terminal -> Jetson Nano
      VBAT -> U2 LMR33630A buck  -> 5V_LOGIC 5 V / 3 A  -> encoders, 10 IO ports, PMODE pins
-                                     5V_LOGIC -> D7 SS34 -> MEGA_5V -> Mega 5 V pins, pull-ups, level shifters
+                                     5V_LOGIC -> D7 SS34 -> MCU_5V -> ATmega2560, CH340C, pull-ups, level shifters
+                                     USB-C VBUS -> F2 500 mA polyfuse -> D12 SS14 -> MCU_5V
                                      5V_LOGIC -> U3 AMS1117-3.3 -> 3V3 -> IMU, level shifters, Qwiic, 3.3 V header
      VBAT -> U4..U7 DRV8874 VM (motors)
 ```
@@ -35,18 +37,21 @@ Why two separate 5 V bucks: the Jetson Nano resets if its input sags below about
 4.75 V. Motor start-up currents and servo loads on the logic rail must not reach
 it, so the Jetson gets its own converter with its own output capacitors.
 
-Why the Schottky D7 into the Mega: the Mega is powered through its 5 V pins, not
-through its own regulator (VIN would burn 12 V x current in a linear
-regulator). If USB is plugged in at the same time, D7 stops the laptop's USB
-5 V from back-feeding the whole logic rail. The Mega runs at about 4.7 V from the
-board, which is inside the ATmega2560's range.
+Why two Schottky diodes into MCU_5V: the microcontroller side can be powered
+from the battery (through D7 from the logic buck) or from the laptop's USB port
+(through D12), or both. Whichever is higher feeds MCU_5V and the other diode
+blocks, so USB never back-feeds the logic buck, the encoders or the IO ports,
+and the battery never pushes current into the laptop. With USB alone the MCU and
+CH340C run (enough to flash and talk to the board); the motors, encoders, IMU
+and IO ports need the battery. MCU_5V sits at about 4.6-4.7 V, inside the
+ATmega2560's 4.5-5.5 V range at 16 MHz.
 
 ### Power budget (worst case)
 
 | Load | Rail | Current | Power |
 | --- | --- | --- | --- |
 | Jetson Nano, 10 W mode, peaks | 5V_JET | 4.0 A | 20 W |
-| Mega 2560 | MEGA_5V | 0.10 A | 0.5 W |
+| ATmega2560, CH340C, LEDs, pull-ups | MCU_5V | 0.06 A | 0.3 W |
 | 4 encoders | 5V_LOGIC | 0.08 A | 0.4 W |
 | 10 IO ports (budget) | 5V_LOGIC | 1.50 A | 7.5 W |
 | 3.3 V rail (IMU, shifters, Qwiic, header) | 3V3 via LDO | 0.20 A | 1.0 W from 5 V |
@@ -124,13 +129,13 @@ Per TI DRV8874 datasheet (SLVSF66A):
   VREF = 3.3 V x 30 k / (10 k + 30 k) = 2.475 V (shared by all four drivers),
   RIPROPI = 1.8 k, AIPROPI = 450 uA/A, so ITRIP = 2.475 / (1800 x 450e-6) = 3.06 A.
   This protects the gearmotors and the 3 A JST-XH contacts.
-- **Current sense to the Mega.** IPROPI voltage = 0.81 V per amp, read on A1..A4:
+- **Current sense to the MCU.** IPROPI voltage = 0.81 V per amp, read on A1..A4:
   `amps = adc * 5.0 / 1023 / 0.81`. At ITRIP the pin sits at 2.48 V.
 - **IMODE** 20 k to GND = quad level 2: cycle-by-cycle chopping, automatic retry
   after over-current (nFAULT pulses low).
 - **nSLEEP** shared on D26 with a 100 k pull-down: the drivers stay asleep and
-  the motors stay off while the Mega boots or resets.
-- **nFAULT** open-drain, 10 k pull-up to the Mega's 5 V, one pin per driver (D22-D25).
+  the motors stay off while the MCU boots, resets or is being programmed.
+- **nFAULT** open-drain, 10 k pull-up to MCU_5V, one pin per driver (D22-D25).
 - **Capacitors.** VM 100 nF + 10 uF 50 V at each driver; VCP 100 nF 16 V (VCP to
   VM); CPH-CPL 22 nF 50 V, per the datasheet's table of external components.
 - **Thermal.** Exposed pad soldered to GND with 6 vias into the bottom GND
@@ -138,8 +143,8 @@ Per TI DRV8874 datasheet (SLVSF66A):
 
 ## 8. Encoders
 
-6-pin JST-XH per motor: 1 M+, 2 GND, 3 A, 4 B, 5 5 V, 6 M-. A and B have 10 k
-pull-ups to the Mega's 5 V, so open-collector and push-pull Hall encoders both
+6-pin JST-XH per motor: 1 M- (OUT2), 2 GND, 3 A, 4 B, 5 5 V, 6 M+ (OUT1). A and B have 10 k
+pull-ups to MCU_5V, so open-collector and push-pull Hall encoders both
 work. Channel A goes to an external-interrupt pin (D2, D3, D18, D19, the same
 pins the current firmware uses), channel B to a pin-change pin (A8..A11), which
 adds direction sensing.
@@ -153,31 +158,91 @@ Note D18/D19 are also Serial1. The Jetson link therefore uses Serial3 (D14/D15).
   pin table (BST-BMI088-DS000-19, section 7).
   100 nF on VDD and VDDIO. INT1 (accel) and INT3 (gyro) are wired, INT2 and INT4
   are left unconnected as the datasheet requires.
-- Placed away from the switching regulators and the motor drivers, inside the
-  Mega footprint, near the middle of the rover.
+- Placed away from the switching regulators and the motor drivers, next to the
+  microcontroller near the middle of the board.
 - I2C 3.3 V <-> 5 V: PCA9306 with VREF2/EN tied together and 200 k to 5 V, as in
   the PCA9306 datasheet's standard set-up. 4.7 k pull-ups on both sides.
 - IMU interrupts and the Jetson UART use TXS0102 auto-direction shifters
-  (VCCA 3.3 V, VCCB Mega 5 V, OE tied high).
+  (VCCA 3.3 V, VCCB MCU 5 V, OE tied high).
 
-## 10. Mega pin use
+## 10. Microcontroller: ATmega2560 (new in rev B)
+
+Per the Microchip ATmega640/1280/2560 datasheet (DS40002211A) and the Arduino
+Mega 2560 R3 reference design:
+
+- **Package.** ATmega2560-16AU, TQFP-100, 0.5 mm pitch. Runs at 16 MHz from
+  4.5 to 5.5 V.
+- **Decoupling.** 100 nF at each of the four VCC/GND pin pairs (pins 10/11,
+  31/32, 61/62, 80/81), each placed directly outside its pin pair, plus 10 uF
+  bulk on MCU_5V.
+- **Analog supply.** AVCC (pin 100) from MCU_5V through a 600 ohm ferrite bead
+  FB1 with 100 nF, as the datasheet recommends for ADC accuracy (it reads the
+  motor currents and the battery). AREF (pin 98) has 100 nF to GND; the
+  firmware uses the default AVCC reference.
+- **Clock.** 16 MHz crystal in a 3225 package with CL = 12 pF. Load capacitors:
+  C = 2 x (CL - Cstray) = 2 x (12 - 3) = 18 pF each (C48, C49). The crystal sits
+  next to XTAL1/XTAL2 (pins 34/33) with its ground pads on the GND pour.
+- **Reset.** 10 k pull-up R42, 1N4148W D9 from RESET to 5 V (clamps the
+  auto-reset spike above VCC so it cannot enter high-voltage programming), push
+  button SW1 to GND, test point TP49.
+- **ISP.** Standard 6-pin AVR ISP header J7 (MISO, VCC, SCK, MOSI, RESET, GND)
+  on PB3, PB1, PB2. Used once to burn the Arduino Mega bootloader
+  (stk500v2, fuses low 0xFF, high 0xD8, extended 0xFD), and as a recovery path.
+- **Pin mapping.** Every signal keeps the Arduino Mega pin it had on rev A
+  (`design.py` holds the Arduino-to-port table, for example D2 = PE4, A8 = PK0),
+  so `pin-map.md` and the rover firmware are unchanged.
+
+## 11. USB: CH340C and auto-reset (new in rev B)
+
+- **Connector.** USB-C receptacle (USB 2.0 device). CC1 and CC2 each have a
+  5.1 k pull-down (R45, R46), which a USB-C host needs before it turns on VBUS.
+- **Protection.** USBLC6-2SC6 (U9) on D+, D- and VBUS right at the connector;
+  F2 500 mA polyfuse in VBUS.
+- **USB-serial.** CH340C (U10) has its own internal clock, so it needs no
+  crystal. At 5 V its V3 pin only needs 100 nF to GND (C51). TXD and RXD go to
+  Serial0 (D0/D1) through 1 k resistors R48/R49, as on the Arduino reference
+  design, so an external device on D0/D1 can still override the USB chip.
+- **Auto-reset.** DTR goes to RESET through 100 nF (C52). The IDE drops DTR at
+  the start of every upload, which pulses RESET low and starts the bootloader,
+  so uploads work without pressing the button.
+- **D0/D1 are now taken** by USB. The Jetson link stays on Serial3 (D14/D15),
+  as on rev A.
+
+## 12. Pin use
 
 See `pin-map.md` for the full table. The motor PWM and encoder pins match
 `arduino/rover_arduino/rover_arduino.ino`, so the current firmware runs on this
 board after adding nSLEEP (D26 high) at start-up.
 
-## 11. Layout decisions
+## 13. Layout decisions
 
-- 150 x 100 mm, 2 layers, 2 oz copper, 1.6 mm FR-4, JLCPCB standard rules
-  (0.15 mm clearance, 0.3 mm minimum drill).
+- 130 x 95 mm (rev A: 150 x 100 mm), 4 layers, 2 oz outer copper, 1.6 mm FR-4, JLCPCB standard rules
+  (0.15 mm clearance, 0.25 mm minimum drill).
+- Why 4 layers: on 2 layers the bottom had to be a near-solid GND plane, so the three logic rails
+  and about a hundred signals all competed for the top layer and the autorouter left connections
+  open. In1.Cu is now an unbroken GND plane under everything (return path for the motor PWM and
+  the buck switching currents, and the thermal path for the DRV8874 exposed pads), and In2.Cu is
+  split into rail regions under the parts each feeds: 5V_LOGIC under the drivers and connectors,
+  MCU_5V under the MCU / USB corner, 3V3 under the sensors and level shifters, VBAT under the bucks.
+- The DRV8874s are turned 180 degrees so OUT1/OUT2 face the motor connector and IN/nFAULT/IPROPI
+  face the MCU; motor connector pin 1 is OUT2 (M-) and pin 6 is OUT1 (M+), so no output crosses.
 - Power enters top right: XT60, fuse, FET and bulk capacitors in one corner, so
   battery current never crosses the logic area.
-- A 2.5 mm VBAT trunk runs along the motor-driver row; each driver taps off with
-  0.5 mm traces. The motor connectors sit on the top edge directly above their drivers.
-- Both layers carry a GND pour; the bottom layer is kept as continuous as
-  routing allows.
+- A 2.5 mm VBAT trunk runs along the motor-driver row, and a VBAT copper pour on
+  the top layer fills the band between the drivers and the trunk, so each driver's
+  supply is wide copper rather than one narrow track. The motor connectors sit on
+  the top edge directly above their drivers.
+- Each DRV8874 has its VM 100 nF and charge-pump capacitors directly beside pins
+  11-14 and its 10 uF VM bulk capacitor just below it, inside the VBAT pour.
+- Both outer layers carry a GND pour stitched to the In1.Cu plane on a 4 mm grid; every SMD GND
+  pad has its own via to the plane.
 - Switching loops (input capacitor, switch, diode) are kept short and away from
   the IMU and the analog current-sense lines.
-- Test points are top-side 1.5 mm pads, grouped by function and labelled TPxx,
-  so the board can be probed while it sits on the Mega.
-- Nothing tall on the underside above the Mega's USB-B and barrel jacks.
+- Test points are top-side 1.5 mm pads, grouped by function and labelled TPxx:
+  motor ones under each driver, the rest in two rows above the MCU (the IO, ISP and 3V3 headers sit on the bottom edge).
+  All parts are on the top side, so the whole board can be probed from above.
+- The ATmega2560 sits in the area the Mega used to occupy, with its decoupling
+  capacitors at the pins, the crystal next to XTAL1/XTAL2 and the IMU beside it,
+  away from the buck converters and the motor drivers.
+- USB-C on the left edge, with the ESD protection and CH340C between the
+  connector and the microcontroller.

@@ -136,7 +136,7 @@
         "min_silk_clearance": 0.0,
         "min_text_height": 0.8,
         "min_text_thickness": 0.12,
-        "min_through_hole_diameter": 0.3,
+        "min_through_hole_diameter": 0.25,
         "min_track_width": 0.15,
         "min_via_annular_width": 0.13,
         "min_via_diameter": 0.5,
@@ -402,11 +402,11 @@
       },
       {
         "netclass": "Rail",
-        "pattern": "MEGA_5V"
+        "pattern": "MCU_5V"
       },
       {
         "netclass": "Rail",
-        "pattern": "/*/MEGA_5V"
+        "pattern": "/*/MCU_5V"
       },
       {
         "netclass": "Rail",

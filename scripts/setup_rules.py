@@ -1,4 +1,4 @@
-"""Write design rules and net classes into the KiCad project (JLCPCB 2-layer capabilities)."""
+"""Write design rules and net classes into the KiCad project (JLCPCB 4-layer capabilities)."""
 import json, os
 P = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "jetty-control-board.kicad_pro")
 d = json.load(open(P))
@@ -17,9 +17,9 @@ both = lambda names: [q for n in names for q in (n, "/*/" + n)]
 d["net_settings"]["netclass_patterns"] = (
     [{"netclass": "Power", "pattern": p} for p in both(["VBAT_IN", "VBAT_F", "5V_JET", "SW_JET", "SW_LOG"])]
     + [{"netclass": "Motor", "pattern": p} for p in both(["VBAT", "M?_OUT?"])]
-    + [{"netclass": "Rail", "pattern": p} for p in both(["5V_LOGIC", "MEGA_5V", "3V3", "GND"])])
+    + [{"netclass": "Rail", "pattern": p} for p in both(["5V_LOGIC", "MCU_5V", "3V3", "GND"])])
 r = d["board"]["design_settings"]["rules"]
-r.update(min_clearance=0.15, min_track_width=0.15, min_through_hole_diameter=0.3, min_via_diameter=0.5,
+r.update(min_clearance=0.15, min_track_width=0.15, min_through_hole_diameter=0.25, min_via_diameter=0.5,
          min_via_annular_width=0.13, min_hole_clearance=0.25, min_hole_to_hole=0.25, min_copper_edge_clearance=0.4,
          min_silk_clearance=0.0, min_text_height=0.8, min_text_thickness=0.12,
          min_resolved_spokes=1)  # small SMD pads in tight GND pour get one spoke; checked below for islands

@@ -756,7 +756,7 @@
   "uuid": "530264f0-4257-5ba3-8ffe-f3c6af094e8f",
   "sheet_uuid": "7bef9209-892c-51ea-9951-62eb31154566",
   "pins": {
-   "1": "MEGA_5V",
+   "1": "MCU_5V",
    "2": "5V_LOGIC"
   },
   "props": {
@@ -957,13 +957,13 @@
  },
  {
   "ref": "TP9",
-  "value": "MEGA_5V",
+  "value": "MCU_5V",
   "fp": "TestPoint:TestPoint_Pad_D1.5mm",
   "sheet": "power",
   "uuid": "155bec44-63f9-5003-bdce-9d2da3caf7c9",
   "sheet_uuid": "7bef9209-892c-51ea-9951-62eb31154566",
   "pins": {
-   "1": "MEGA_5V"
+   "1": "MCU_5V"
   },
   "props": {},
   "block": "tp"
@@ -1157,7 +1157,7 @@
   "sheet_uuid": "0f611381-862c-584c-bc4e-c3cc8379224a",
   "pins": {
    "1": "MA_NFAULT",
-   "2": "MEGA_5V"
+   "2": "MCU_5V"
   },
   "props": {},
   "block": "mA"
@@ -1170,12 +1170,12 @@
   "uuid": "4a759a31-f580-54f4-8722-7628d8873db7",
   "sheet_uuid": "0f611381-862c-584c-bc4e-c3cc8379224a",
   "pins": {
-   "1": "MA_OUT1",
+   "1": "MA_OUT2",
    "2": "GND",
    "3": "ENCA_A",
    "4": "ENCA_B",
    "5": "5V_LOGIC",
-   "6": "MA_OUT2"
+   "6": "MA_OUT1"
   },
   "props": {},
   "block": "mA"
@@ -1189,7 +1189,7 @@
   "sheet_uuid": "0f611381-862c-584c-bc4e-c3cc8379224a",
   "pins": {
    "1": "ENCA_A",
-   "2": "MEGA_5V"
+   "2": "MCU_5V"
   },
   "props": {},
   "block": "mA"
@@ -1203,7 +1203,7 @@
   "sheet_uuid": "0f611381-862c-584c-bc4e-c3cc8379224a",
   "pins": {
    "1": "ENCA_B",
-   "2": "MEGA_5V"
+   "2": "MCU_5V"
   },
   "props": {},
   "block": "mA"
@@ -1332,7 +1332,7 @@
   "sheet_uuid": "0f611381-862c-584c-bc4e-c3cc8379224a",
   "pins": {
    "1": "MB_NFAULT",
-   "2": "MEGA_5V"
+   "2": "MCU_5V"
   },
   "props": {},
   "block": "mB"
@@ -1345,12 +1345,12 @@
   "uuid": "83cf1925-7865-5e3a-b679-462788b9e702",
   "sheet_uuid": "0f611381-862c-584c-bc4e-c3cc8379224a",
   "pins": {
-   "1": "MB_OUT1",
+   "1": "MB_OUT2",
    "2": "GND",
    "3": "ENCB_A",
    "4": "ENCB_B",
    "5": "5V_LOGIC",
-   "6": "MB_OUT2"
+   "6": "MB_OUT1"
   },
   "props": {},
   "block": "mB"
@@ -1364,7 +1364,7 @@
   "sheet_uuid": "0f611381-862c-584c-bc4e-c3cc8379224a",
   "pins": {
    "1": "ENCB_A",
-   "2": "MEGA_5V"
+   "2": "MCU_5V"
   },
   "props": {},
   "block": "mB"
@@ -1378,7 +1378,7 @@
   "sheet_uuid": "0f611381-862c-584c-bc4e-c3cc8379224a",
   "pins": {
    "1": "ENCB_B",
-   "2": "MEGA_5V"
+   "2": "MCU_5V"
   },
   "props": {},
   "block": "mB"
@@ -1507,7 +1507,7 @@
   "sheet_uuid": "0f611381-862c-584c-bc4e-c3cc8379224a",
   "pins": {
    "1": "MC_NFAULT",
-   "2": "MEGA_5V"
+   "2": "MCU_5V"
   },
   "props": {},
   "block": "mC"
@@ -1520,12 +1520,12 @@
   "uuid": "0b61bcde-e7a4-5b1a-bbcb-95df3fede562",
   "sheet_uuid": "0f611381-862c-584c-bc4e-c3cc8379224a",
   "pins": {
-   "1": "MC_OUT1",
+   "1": "MC_OUT2",
    "2": "GND",
    "3": "ENCC_A",
    "4": "ENCC_B",
    "5": "5V_LOGIC",
-   "6": "MC_OUT2"
+   "6": "MC_OUT1"
   },
   "props": {},
   "block": "mC"
@@ -1539,7 +1539,7 @@
   "sheet_uuid": "0f611381-862c-584c-bc4e-c3cc8379224a",
   "pins": {
    "1": "ENCC_A",
-   "2": "MEGA_5V"
+   "2": "MCU_5V"
   },
   "props": {},
   "block": "mC"
@@ -1553,7 +1553,7 @@
   "sheet_uuid": "0f611381-862c-584c-bc4e-c3cc8379224a",
   "pins": {
    "1": "ENCC_B",
-   "2": "MEGA_5V"
+   "2": "MCU_5V"
   },
   "props": {},
   "block": "mC"
@@ -1682,7 +1682,7 @@
   "sheet_uuid": "0f611381-862c-584c-bc4e-c3cc8379224a",
   "pins": {
    "1": "MD_NFAULT",
-   "2": "MEGA_5V"
+   "2": "MCU_5V"
   },
   "props": {},
   "block": "mD"
@@ -1695,12 +1695,12 @@
   "uuid": "f37f115e-0ddf-5275-aa03-d269e7afbbb8",
   "sheet_uuid": "0f611381-862c-584c-bc4e-c3cc8379224a",
   "pins": {
-   "1": "MD_OUT1",
+   "1": "MD_OUT2",
    "2": "GND",
    "3": "ENCD_A",
    "4": "ENCD_B",
    "5": "5V_LOGIC",
-   "6": "MD_OUT2"
+   "6": "MD_OUT1"
   },
   "props": {},
   "block": "mD"
@@ -1714,7 +1714,7 @@
   "sheet_uuid": "0f611381-862c-584c-bc4e-c3cc8379224a",
   "pins": {
    "1": "ENCD_A",
-   "2": "MEGA_5V"
+   "2": "MCU_5V"
   },
   "props": {},
   "block": "mD"
@@ -1728,7 +1728,7 @@
   "sheet_uuid": "0f611381-862c-584c-bc4e-c3cc8379224a",
   "pins": {
    "1": "ENCD_B",
-   "2": "MEGA_5V"
+   "2": "MCU_5V"
   },
   "props": {},
   "block": "mD"
@@ -2232,71 +2232,271 @@
   "block": "tp"
  },
  {
-  "ref": "A1",
-  "value": "Arduino Mega 2560",
-  "fp": "rover:Arduino_Mega2560_R3_Shield",
+  "ref": "U8",
+  "value": "ATmega2560-16AU",
+  "fp": "Package_QFP:TQFP-100_14x14mm_P0.5mm",
   "sheet": "mcu",
-  "uuid": "f9a67503-2961-5dfe-b1fe-dd4288a535a4",
+  "uuid": "f4a4df8e-8eb2-59bd-b4bb-903ea9baa544",
   "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
   "pins": {
-   "5V1": "MEGA_5V",
-   "5V2": "MEGA_5V",
-   "5V3": "MEGA_5V",
-   "5V4": "MEGA_5V",
-   "GND1": "GND",
-   "GND2": "GND",
-   "GND3": "GND",
-   "GND4": "GND",
-   "GND5": "GND",
-   "GND6": "GND",
-   "RST1": "MEGA_RST",
-   "A0": "VBAT_SENSE",
-   "D26": "DRV_NSLEEP",
-   "D20": "I2C_SDA_5V",
-   "D21": "I2C_SCL_5V",
-   "A12": "IMU_INT1_5V",
-   "A13": "IMU_INT3_5V",
-   "D14": "UART_TX_5V",
-   "D15": "UART_RX_5V",
-   "D27": "LED_USER1",
-   "D28": "LED_USER2",
-   "D6": "MA_IN1",
-   "D5": "MA_IN2",
-   "D2": "ENCA_A",
-   "A8": "ENCA_B",
-   "D22": "MA_NFAULT",
-   "A1": "MA_IPROPI",
-   "D8": "MB_IN1",
-   "D7": "MB_IN2",
-   "D3": "ENCB_A",
-   "A9": "ENCB_B",
-   "D23": "MB_NFAULT",
-   "A2": "MB_IPROPI",
-   "D12": "MC_IN1",
-   "D11": "MC_IN2",
-   "D18": "ENCC_A",
-   "A10": "ENCC_B",
-   "D24": "MC_NFAULT",
-   "A3": "MC_IPROPI",
-   "D46": "MD_IN1",
-   "D44": "MD_IN2",
-   "D19": "ENCD_A",
-   "A11": "ENCD_B",
-   "D25": "MD_NFAULT",
-   "A4": "MD_IPROPI",
-   "D4": "IO_D4",
-   "D9": "IO_D9",
-   "D10": "IO_D10",
-   "D13": "IO_D13",
-   "D45": "IO_D45",
-   "A5": "IO_A5",
-   "A6": "IO_A6",
-   "A7": "IO_A7",
-   "A14": "IO_A14",
-   "A15": "IO_A15"
+   "97": "VBAT_SENSE",
+   "74": "DRV_NSLEEP",
+   "44": "I2C_SDA_5V",
+   "43": "I2C_SCL_5V",
+   "85": "IMU_INT1_5V",
+   "84": "IMU_INT3_5V",
+   "64": "UART_TX_5V",
+   "63": "UART_RX_5V",
+   "73": "LED_USER1",
+   "72": "LED_USER2",
+   "2": "MCU_RXD0",
+   "3": "MCU_TXD0",
+   "22": "ISP_MISO",
+   "21": "ISP_MOSI",
+   "20": "ISP_SCK",
+   "15": "MA_IN1",
+   "5": "MA_IN2",
+   "6": "ENCA_A",
+   "89": "ENCA_B",
+   "78": "MA_NFAULT",
+   "96": "MA_IPROPI",
+   "17": "MB_IN1",
+   "16": "MB_IN2",
+   "7": "ENCB_A",
+   "88": "ENCB_B",
+   "77": "MB_NFAULT",
+   "95": "MB_IPROPI",
+   "25": "MC_IN1",
+   "24": "MC_IN2",
+   "46": "ENCC_A",
+   "87": "ENCC_B",
+   "76": "MC_NFAULT",
+   "94": "MC_IPROPI",
+   "38": "MD_IN1",
+   "40": "MD_IN2",
+   "45": "ENCD_A",
+   "86": "ENCD_B",
+   "75": "MD_NFAULT",
+   "93": "MD_IPROPI",
+   "92": "IO_A5",
+   "91": "IO_A6",
+   "1": "IO_D4",
+   "18": "IO_D9",
+   "23": "IO_D10",
+   "26": "IO_D13",
+   "37": "IO_D47",
+   "39": "IO_D45",
+   "41": "IO_D43",
+   "42": "IO_D42",
+   "10": "MCU_5V",
+   "31": "MCU_5V",
+   "61": "MCU_5V",
+   "80": "MCU_5V",
+   "11": "GND",
+   "32": "GND",
+   "62": "GND",
+   "81": "GND",
+   "99": "GND",
+   "100": "AVCC",
+   "98": "AREF",
+   "30": "MCU_RST",
+   "34": "XTAL1",
+   "33": "XTAL2"
+  },
+  "props": {
+   "MPN": "ATMEGA2560-16AU"
+  },
+  "block": "mcu"
+ },
+ {
+  "ref": "C41",
+  "value": "100nF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "sheet": "mcu",
+  "uuid": "059b5777-7f09-54c9-b431-c8ac496fe1ce",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "MCU_5V",
+   "2": "GND"
   },
   "props": {},
-  "block": "mega"
+  "block": "mcu"
+ },
+ {
+  "ref": "C42",
+  "value": "100nF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "sheet": "mcu",
+  "uuid": "548331c6-9278-5581-8be1-009dab430a5d",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "MCU_5V",
+   "2": "GND"
+  },
+  "props": {},
+  "block": "mcu"
+ },
+ {
+  "ref": "C43",
+  "value": "100nF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "sheet": "mcu",
+  "uuid": "ee324903-8865-55b1-9963-64dd7131909f",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "MCU_5V",
+   "2": "GND"
+  },
+  "props": {},
+  "block": "mcu"
+ },
+ {
+  "ref": "C44",
+  "value": "100nF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "sheet": "mcu",
+  "uuid": "60013e3a-0957-5156-b420-e9427e9e118d",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "MCU_5V",
+   "2": "GND"
+  },
+  "props": {},
+  "block": "mcu"
+ },
+ {
+  "ref": "C45",
+  "value": "10uF",
+  "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "sheet": "mcu",
+  "uuid": "9bfe1eeb-96ae-527b-978a-3550e613fb18",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "MCU_5V",
+   "2": "GND"
+  },
+  "props": {},
+  "block": "mcu"
+ },
+ {
+  "ref": "FB1",
+  "value": "600R@100MHz",
+  "fp": "Inductor_SMD:L_0603_1608Metric",
+  "sheet": "mcu",
+  "uuid": "4657f43a-de15-5edb-8d5c-e94da67296d4",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "MCU_5V",
+   "2": "AVCC"
+  },
+  "props": {
+   "MPN": "BLM18PG601SN1D"
+  },
+  "block": "mcu"
+ },
+ {
+  "ref": "C46",
+  "value": "100nF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "sheet": "mcu",
+  "uuid": "1c4fa254-6e02-5023-84f5-5beacb475f91",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "AVCC",
+   "2": "GND"
+  },
+  "props": {},
+  "block": "mcu"
+ },
+ {
+  "ref": "C47",
+  "value": "100nF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "sheet": "mcu",
+  "uuid": "5e9a1128-e7db-54bb-89ca-ed2f9e3f5f09",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "AREF",
+   "2": "GND"
+  },
+  "props": {},
+  "block": "mcu"
+ },
+ {
+  "ref": "Y1",
+  "value": "16MHz",
+  "fp": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+  "sheet": "mcu",
+  "uuid": "9e3c7446-0e53-55bc-8d12-b91f321f57a3",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "XTAL1",
+   "3": "XTAL2",
+   "2": "GND",
+   "4": "GND"
+  },
+  "props": {
+   "MPN": "16 MHz 3225 crystal, CL 12 pF, 20 ppm"
+  },
+  "block": "clock"
+ },
+ {
+  "ref": "C48",
+  "value": "18pF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "sheet": "mcu",
+  "uuid": "850f8cd1-c3c3-5ab8-99c9-ed32a57e2ec1",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "XTAL1",
+   "2": "GND"
+  },
+  "props": {},
+  "block": "clock"
+ },
+ {
+  "ref": "C49",
+  "value": "18pF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "sheet": "mcu",
+  "uuid": "c5638543-588c-5e2d-9094-bb237e20c13e",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "XTAL2",
+   "2": "GND"
+  },
+  "props": {},
+  "block": "clock"
+ },
+ {
+  "ref": "R42",
+  "value": "10k",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "sheet": "mcu",
+  "uuid": "5a6c6834-24bb-5f3c-9612-f94f3dd93c83",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "MCU_RST",
+   "2": "MCU_5V"
+  },
+  "props": {},
+  "block": "reset"
+ },
+ {
+  "ref": "D9",
+  "value": "1N4148W",
+  "fp": "Diode_SMD:D_SOD-123",
+  "sheet": "mcu",
+  "uuid": "34713a4a-018d-5d44-86c3-43d7a5178e0c",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "MCU_5V",
+   "2": "MCU_RST"
+  },
+  "props": {
+   "MPN": "1N4148W"
+  },
+  "block": "reset"
  },
  {
   "ref": "SW1",
@@ -2306,41 +2506,31 @@
   "uuid": "caed96bb-f035-54b2-a335-0c999f2d3e4c",
   "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
   "pins": {
-   "1": "MEGA_RST",
+   "1": "MCU_RST",
    "2": "GND"
   },
   "props": {
    "MPN": "TL3342"
   },
-  "block": "misc"
+  "block": "reset"
  },
  {
-  "ref": "R42",
-  "value": "1k",
-  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "ref": "J7",
+  "value": "ISP",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical",
   "sheet": "mcu",
-  "uuid": "5a6c6834-24bb-5f3c-9612-f94f3dd93c83",
+  "uuid": "648a9f7a-d51f-57b2-a86a-525c3f1263de",
   "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
   "pins": {
-   "1": "LED_USER1",
-   "2": "LED_U1_A"
+   "1": "ISP_MISO",
+   "2": "MCU_5V",
+   "3": "ISP_SCK",
+   "4": "ISP_MOSI",
+   "5": "MCU_RST",
+   "6": "GND"
   },
   "props": {},
-  "block": "misc"
- },
- {
-  "ref": "D9",
-  "value": "blue",
-  "fp": "LED_SMD:LED_0603_1608Metric",
-  "sheet": "mcu",
-  "uuid": "34713a4a-018d-5d44-86c3-43d7a5178e0c",
-  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
-  "pins": {
-   "1": "GND",
-   "2": "LED_U1_A"
-  },
-  "props": {},
-  "block": "misc"
+  "block": "reset"
  },
  {
   "ref": "R43",
@@ -2350,8 +2540,8 @@
   "uuid": "26138dc3-96e5-5060-8ed7-65b67c8107a5",
   "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
   "pins": {
-   "1": "LED_USER2",
-   "2": "LED_U2_A"
+   "1": "LED_USER1",
+   "2": "LED_U1_A"
   },
   "props": {},
   "block": "misc"
@@ -2365,92 +2555,45 @@
   "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
   "pins": {
    "1": "GND",
+   "2": "LED_U1_A"
+  },
+  "props": {},
+  "block": "misc"
+ },
+ {
+  "ref": "R44",
+  "value": "1k",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "sheet": "mcu",
+  "uuid": "624125df-7567-5777-ab27-d46d898e3b2c",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "LED_USER2",
    "2": "LED_U2_A"
   },
   "props": {},
   "block": "misc"
  },
  {
-  "ref": "J7",
-  "value": "5V IO D4",
-  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+  "ref": "D11",
+  "value": "blue",
+  "fp": "LED_SMD:LED_0603_1608Metric",
   "sheet": "mcu",
-  "uuid": "648a9f7a-d51f-57b2-a86a-525c3f1263de",
+  "uuid": "8f6dd03d-4fde-5db2-b1fc-e78388fa04d2",
   "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
   "pins": {
    "1": "GND",
-   "2": "5V_LOGIC",
-   "3": "IO_D4"
+   "2": "LED_U2_A"
   },
   "props": {},
-  "block": "io5"
+  "block": "misc"
  },
  {
   "ref": "J8",
-  "value": "5V IO D9",
-  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
-  "sheet": "mcu",
-  "uuid": "583d801e-b267-58cc-a6c8-4b165b9ef63d",
-  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
-  "pins": {
-   "1": "GND",
-   "2": "5V_LOGIC",
-   "3": "IO_D9"
-  },
-  "props": {},
-  "block": "io5"
- },
- {
-  "ref": "J9",
-  "value": "5V IO D10",
-  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
-  "sheet": "mcu",
-  "uuid": "7be87e27-a5c5-5bd0-bf3a-71574d5c0dd3",
-  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
-  "pins": {
-   "1": "GND",
-   "2": "5V_LOGIC",
-   "3": "IO_D10"
-  },
-  "props": {},
-  "block": "io5"
- },
- {
-  "ref": "J10",
-  "value": "5V IO D13",
-  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
-  "sheet": "mcu",
-  "uuid": "1547b46c-127c-5901-83c1-b32c26a1c82f",
-  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
-  "pins": {
-   "1": "GND",
-   "2": "5V_LOGIC",
-   "3": "IO_D13"
-  },
-  "props": {},
-  "block": "io5"
- },
- {
-  "ref": "J11",
-  "value": "5V IO D45",
-  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
-  "sheet": "mcu",
-  "uuid": "214d1b06-90a7-5838-aa3c-596abe2d4117",
-  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
-  "pins": {
-   "1": "GND",
-   "2": "5V_LOGIC",
-   "3": "IO_D45"
-  },
-  "props": {},
-  "block": "io5"
- },
- {
-  "ref": "J12",
   "value": "5V IO A5",
   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
   "sheet": "mcu",
-  "uuid": "efc59025-9f9f-5248-92fc-f8f150469f7a",
+  "uuid": "583d801e-b267-58cc-a6c8-4b165b9ef63d",
   "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
   "pins": {
    "1": "GND",
@@ -2461,11 +2604,11 @@
   "block": "io5"
  },
  {
-  "ref": "J13",
+  "ref": "J9",
   "value": "5V IO A6",
   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
   "sheet": "mcu",
-  "uuid": "c8db87ff-f18c-53e7-af0f-da9b6012bbea",
+  "uuid": "7be87e27-a5c5-5bd0-bf3a-71574d5c0dd3",
   "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
   "pins": {
    "1": "GND",
@@ -2476,8 +2619,68 @@
   "block": "io5"
  },
  {
+  "ref": "J10",
+  "value": "5V IO D4",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+  "sheet": "mcu",
+  "uuid": "1547b46c-127c-5901-83c1-b32c26a1c82f",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "GND",
+   "2": "5V_LOGIC",
+   "3": "IO_D4"
+  },
+  "props": {},
+  "block": "io5"
+ },
+ {
+  "ref": "J11",
+  "value": "5V IO D9",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+  "sheet": "mcu",
+  "uuid": "214d1b06-90a7-5838-aa3c-596abe2d4117",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "GND",
+   "2": "5V_LOGIC",
+   "3": "IO_D9"
+  },
+  "props": {},
+  "block": "io5"
+ },
+ {
+  "ref": "J12",
+  "value": "5V IO D10",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+  "sheet": "mcu",
+  "uuid": "efc59025-9f9f-5248-92fc-f8f150469f7a",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "GND",
+   "2": "5V_LOGIC",
+   "3": "IO_D10"
+  },
+  "props": {},
+  "block": "io5"
+ },
+ {
+  "ref": "J13",
+  "value": "5V IO D13",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+  "sheet": "mcu",
+  "uuid": "c8db87ff-f18c-53e7-af0f-da9b6012bbea",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "GND",
+   "2": "5V_LOGIC",
+   "3": "IO_D13"
+  },
+  "props": {},
+  "block": "io5"
+ },
+ {
   "ref": "J14",
-  "value": "5V IO A7",
+  "value": "5V IO D47",
   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
   "sheet": "mcu",
   "uuid": "35df10cc-86ab-5c95-989d-ba41298b8695",
@@ -2485,14 +2688,14 @@
   "pins": {
    "1": "GND",
    "2": "5V_LOGIC",
-   "3": "IO_A7"
+   "3": "IO_D47"
   },
   "props": {},
   "block": "io5"
  },
  {
   "ref": "J15",
-  "value": "5V IO A14",
+  "value": "5V IO D45",
   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
   "sheet": "mcu",
   "uuid": "57e76ffc-20e6-54d1-a947-2093210d3ffe",
@@ -2500,14 +2703,14 @@
   "pins": {
    "1": "GND",
    "2": "5V_LOGIC",
-   "3": "IO_A14"
+   "3": "IO_D45"
   },
   "props": {},
   "block": "io5"
  },
  {
   "ref": "J16",
-  "value": "5V IO A15",
+  "value": "5V IO D43",
   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
   "sheet": "mcu",
   "uuid": "b020e085-9386-5a6c-8e0a-219789d40967",
@@ -2515,17 +2718,32 @@
   "pins": {
    "1": "GND",
    "2": "5V_LOGIC",
-   "3": "IO_A15"
+   "3": "IO_D43"
   },
   "props": {},
   "block": "io5"
  },
  {
   "ref": "J17",
+  "value": "5V IO D42",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+  "sheet": "mcu",
+  "uuid": "537c5b56-79f6-5f03-85d8-0aa33881afb0",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "GND",
+   "2": "5V_LOGIC",
+   "3": "IO_D42"
+  },
+  "props": {},
+  "block": "io5"
+ },
+ {
+  "ref": "J18",
   "value": "3V3 out x4",
   "fp": "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical",
   "sheet": "mcu",
-  "uuid": "537c5b56-79f6-5f03-85d8-0aa33881afb0",
+  "uuid": "2b120612-6696-5344-8e45-468c769ef17e",
   "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
   "pins": {
    "1": "3V3",
@@ -2586,23 +2804,356 @@
  },
  {
   "ref": "TP49",
-  "value": "MEGA_RST",
+  "value": "MCU_RST",
   "fp": "TestPoint:TestPoint_Pad_D1.5mm",
   "sheet": "mcu",
   "uuid": "f9693bdf-86e9-5e0f-813c-4a05c1d82897",
   "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
   "pins": {
-   "1": "MEGA_RST"
+   "1": "MCU_RST"
   },
   "props": {},
   "block": "tp"
  },
  {
-  "ref": "U8",
+  "ref": "TP50",
+  "value": "AVCC",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "sheet": "mcu",
+  "uuid": "e4aa2d77-42c5-50b5-8814-489550c7522a",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "AVCC"
+  },
+  "props": {},
+  "block": "tp"
+ },
+ {
+  "ref": "TP51",
+  "value": "AREF",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "sheet": "mcu",
+  "uuid": "8c97ae96-c41f-5c9a-886e-23e9f6798e0a",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "AREF"
+  },
+  "props": {},
+  "block": "tp"
+ },
+ {
+  "ref": "J19",
+  "value": "USB-C",
+  "fp": "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+  "sheet": "usb",
+  "uuid": "22e0a8f7-a173-5062-abf2-2b5b629b270f",
+  "sheet_uuid": "9f984582-4168-5589-a56a-187a4b633767",
+  "pins": {
+   "A4": "VBUS",
+   "A9": "VBUS",
+   "B4": "VBUS",
+   "B9": "VBUS",
+   "A1": "GND",
+   "A12": "GND",
+   "B1": "GND",
+   "B12": "GND",
+   "SH": "GND",
+   "A5": "USB_CC1",
+   "B5": "USB_CC2",
+   "A6": "USB_DP",
+   "B6": "USB_DP",
+   "A7": "USB_DM",
+   "B7": "USB_DM"
+  },
+  "props": {
+   "MPN": "USB4105-GF-A"
+  },
+  "block": "usb"
+ },
+ {
+  "ref": "R45",
+  "value": "5.1k",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "sheet": "usb",
+  "uuid": "b9353151-39a6-5b96-9519-82ef97e2c884",
+  "sheet_uuid": "9f984582-4168-5589-a56a-187a4b633767",
+  "pins": {
+   "1": "USB_CC1",
+   "2": "GND"
+  },
+  "props": {},
+  "block": "usb"
+ },
+ {
+  "ref": "R46",
+  "value": "5.1k",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "sheet": "usb",
+  "uuid": "8685b4b8-f969-5377-8dc4-46cd018d2fa6",
+  "sheet_uuid": "9f984582-4168-5589-a56a-187a4b633767",
+  "pins": {
+   "1": "USB_CC2",
+   "2": "GND"
+  },
+  "props": {},
+  "block": "usb"
+ },
+ {
+  "ref": "U9",
+  "value": "USBLC6-2SC6",
+  "fp": "Package_TO_SOT_SMD:SOT-23-6",
+  "sheet": "usb",
+  "uuid": "f7b2624d-f84f-5f5e-a759-d74249746171",
+  "sheet_uuid": "9f984582-4168-5589-a56a-187a4b633767",
+  "pins": {
+   "1": "USB_DP",
+   "6": "USB_DP",
+   "3": "USB_DM",
+   "4": "USB_DM",
+   "5": "VBUS",
+   "2": "GND"
+  },
+  "props": {
+   "MPN": "USBLC6-2SC6"
+  },
+  "block": "usb"
+ },
+ {
+  "ref": "F2",
+  "value": "500mA",
+  "fp": "Fuse:Fuse_1206_3216Metric",
+  "sheet": "usb",
+  "uuid": "6dafdaf1-6634-59f4-8ad2-693f466e90a2",
+  "sheet_uuid": "9f984582-4168-5589-a56a-187a4b633767",
+  "pins": {
+   "1": "VBUS",
+   "2": "VBUS_F"
+  },
+  "props": {
+   "MPN": "SMD1206P050TF"
+  },
+  "block": "usb"
+ },
+ {
+  "ref": "D12",
+  "value": "SS14",
+  "fp": "Diode_SMD:D_SMA",
+  "sheet": "usb",
+  "uuid": "96028bdc-a8a1-5c52-839c-1c3ee5fa6124",
+  "sheet_uuid": "9f984582-4168-5589-a56a-187a4b633767",
+  "pins": {
+   "1": "MCU_5V",
+   "2": "VBUS_F"
+  },
+  "props": {
+   "MPN": "SS14"
+  },
+  "block": "usb"
+ },
+ {
+  "ref": "R47",
+  "value": "1k",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "sheet": "usb",
+  "uuid": "5d0858ff-e553-5599-82ca-212939503a27",
+  "sheet_uuid": "9f984582-4168-5589-a56a-187a4b633767",
+  "pins": {
+   "1": "VBUS_F",
+   "2": "LED_USB_A"
+  },
+  "props": {},
+  "block": "usb"
+ },
+ {
+  "ref": "D13",
+  "value": "green",
+  "fp": "LED_SMD:LED_0603_1608Metric",
+  "sheet": "usb",
+  "uuid": "40c43885-e0ae-5f99-ada3-997909d53c2d",
+  "sheet_uuid": "9f984582-4168-5589-a56a-187a4b633767",
+  "pins": {
+   "1": "GND",
+   "2": "LED_USB_A"
+  },
+  "props": {},
+  "block": "usb"
+ },
+ {
+  "ref": "U10",
+  "value": "CH340C",
+  "fp": "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
+  "sheet": "usb",
+  "uuid": "7a75ab4b-9cd5-56e8-bdb8-295b72ef54a2",
+  "sheet_uuid": "9f984582-4168-5589-a56a-187a4b633767",
+  "pins": {
+   "16": "MCU_5V",
+   "1": "GND",
+   "4": "CH_V3",
+   "5": "USB_DP",
+   "6": "USB_DM",
+   "2": "CH_TXD",
+   "3": "CH_RXD",
+   "13": "CH_DTR"
+  },
+  "props": {
+   "MPN": "CH340C"
+  },
+  "block": "ch340"
+ },
+ {
+  "ref": "C50",
+  "value": "100nF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "sheet": "usb",
+  "uuid": "a36802a7-7f3a-5ed7-9fdf-766aabb7dd51",
+  "sheet_uuid": "9f984582-4168-5589-a56a-187a4b633767",
+  "pins": {
+   "1": "MCU_5V",
+   "2": "GND"
+  },
+  "props": {},
+  "block": "ch340"
+ },
+ {
+  "ref": "C51",
+  "value": "100nF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "sheet": "usb",
+  "uuid": "6921e525-b4c7-59b4-b59a-e4e294588cef",
+  "sheet_uuid": "9f984582-4168-5589-a56a-187a4b633767",
+  "pins": {
+   "1": "CH_V3",
+   "2": "GND"
+  },
+  "props": {},
+  "block": "ch340"
+ },
+ {
+  "ref": "R48",
+  "value": "1k",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "sheet": "usb",
+  "uuid": "b42de2f9-b47a-510b-887d-8b2804dc4572",
+  "sheet_uuid": "9f984582-4168-5589-a56a-187a4b633767",
+  "pins": {
+   "1": "CH_TXD",
+   "2": "MCU_RXD0"
+  },
+  "props": {},
+  "block": "ch340"
+ },
+ {
+  "ref": "R49",
+  "value": "1k",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "sheet": "usb",
+  "uuid": "b85ce6b8-b02c-5104-9fd7-c22dc0d171ee",
+  "sheet_uuid": "9f984582-4168-5589-a56a-187a4b633767",
+  "pins": {
+   "1": "MCU_TXD0",
+   "2": "CH_RXD"
+  },
+  "props": {},
+  "block": "ch340"
+ },
+ {
+  "ref": "C52",
+  "value": "100nF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "sheet": "usb",
+  "uuid": "8cc174f9-50e4-5781-8075-2c366d2f0dd2",
+  "sheet_uuid": "9f984582-4168-5589-a56a-187a4b633767",
+  "pins": {
+   "1": "CH_DTR",
+   "2": "MCU_RST"
+  },
+  "props": {},
+  "block": "ch340"
+ },
+ {
+  "ref": "TP52",
+  "value": "VBUS_F",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "sheet": "usb",
+  "uuid": "faaebed9-e74a-5670-964a-77a32a3bb519",
+  "sheet_uuid": "9f984582-4168-5589-a56a-187a4b633767",
+  "pins": {
+   "1": "VBUS_F"
+  },
+  "props": {},
+  "block": "tp"
+ },
+ {
+  "ref": "TP53",
+  "value": "USB_DP",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "sheet": "usb",
+  "uuid": "1e76cc36-4265-55e0-b8b2-0e8022079dcd",
+  "sheet_uuid": "9f984582-4168-5589-a56a-187a4b633767",
+  "pins": {
+   "1": "USB_DP"
+  },
+  "props": {},
+  "block": "tp"
+ },
+ {
+  "ref": "TP54",
+  "value": "USB_DM",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "sheet": "usb",
+  "uuid": "3945d956-1155-5a8e-ac5f-c996fcc3005e",
+  "sheet_uuid": "9f984582-4168-5589-a56a-187a4b633767",
+  "pins": {
+   "1": "USB_DM"
+  },
+  "props": {},
+  "block": "tp"
+ },
+ {
+  "ref": "TP55",
+  "value": "MCU_TXD0",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "sheet": "usb",
+  "uuid": "9c9b4da0-543e-599b-9e4a-2ea3c821e43d",
+  "sheet_uuid": "9f984582-4168-5589-a56a-187a4b633767",
+  "pins": {
+   "1": "MCU_TXD0"
+  },
+  "props": {},
+  "block": "tp"
+ },
+ {
+  "ref": "TP56",
+  "value": "MCU_RXD0",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "sheet": "usb",
+  "uuid": "1d9fab29-7050-5a13-98cb-0f23c907a2bd",
+  "sheet_uuid": "9f984582-4168-5589-a56a-187a4b633767",
+  "pins": {
+   "1": "MCU_RXD0"
+  },
+  "props": {},
+  "block": "tp"
+ },
+ {
+  "ref": "TP57",
+  "value": "CH_DTR",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "sheet": "usb",
+  "uuid": "b7e4f6b0-81f0-55da-abd6-cc1f45143d4b",
+  "sheet_uuid": "9f984582-4168-5589-a56a-187a4b633767",
+  "pins": {
+   "1": "CH_DTR"
+  },
+  "props": {},
+  "block": "tp"
+ },
+ {
+  "ref": "U11",
   "value": "BMI088",
   "fp": "Package_LGA:Bosch_LGA-16_4.5x3mm_P0.5mm_LayoutBorder7x1y_ClockwisePinNumbering",
   "sheet": "sensors",
-  "uuid": "b9afbbc1-19f3-5893-9473-10987680b453",
+  "uuid": "b2b7fd0e-b957-557c-a769-33957a71291e",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "3": "3V3",
@@ -2625,11 +3176,11 @@
   "block": "imu"
  },
  {
-  "ref": "C41",
+  "ref": "C53",
   "value": "100nF",
   "fp": "Capacitor_SMD:C_0603_1608Metric",
   "sheet": "sensors",
-  "uuid": "e4bde8c1-8e11-5403-a25c-ad87adf57208",
+  "uuid": "cf9e8a70-7343-579c-b348-7e6511fb2cd7",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "3V3",
@@ -2639,11 +3190,11 @@
   "block": "imu"
  },
  {
-  "ref": "C42",
+  "ref": "C54",
   "value": "100nF",
   "fp": "Capacitor_SMD:C_0603_1608Metric",
   "sheet": "sensors",
-  "uuid": "e8fc48a9-d19e-5c40-b2e5-f52f96ac1a55",
+  "uuid": "748e1e8b-f914-50f5-89a3-28bb9a085ed6",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "3V3",
@@ -2653,11 +3204,11 @@
   "block": "imu"
  },
  {
-  "ref": "R44",
+  "ref": "R50",
   "value": "10k",
   "fp": "Resistor_SMD:R_0603_1608Metric",
   "sheet": "sensors",
-  "uuid": "062c6ee8-047e-5401-97c7-2938174c6f56",
+  "uuid": "051693e5-2a81-5e93-9f0e-f955c23bf4ca",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "IMU_SDO1",
@@ -2667,11 +3218,11 @@
   "block": "imu"
  },
  {
-  "ref": "R45",
+  "ref": "R51",
   "value": "10k",
   "fp": "Resistor_SMD:R_0603_1608Metric",
   "sheet": "sensors",
-  "uuid": "e1441edf-380e-5905-b4fc-8b8771479f21",
+  "uuid": "4d9d100a-86f4-5b25-888f-cd3dba94bcdc",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "IMU_SDO2",
@@ -2681,11 +3232,11 @@
   "block": "imu"
  },
  {
-  "ref": "U9",
+  "ref": "U12",
   "value": "PCA9306",
   "fp": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
   "sheet": "sensors",
-  "uuid": "494c6eb2-3caa-55df-a040-61e6ed090c7c",
+  "uuid": "0f6f7381-dbe0-5397-9cf6-088ae282ea22",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "GND",
@@ -2703,25 +3254,25 @@
   "block": "i2c"
  },
  {
-  "ref": "R46",
+  "ref": "R52",
   "value": "200k",
   "fp": "Resistor_SMD:R_0603_1608Metric",
   "sheet": "sensors",
-  "uuid": "0b1cdcd3-730f-5fae-8159-8438daed66c1",
+  "uuid": "40df68bf-2850-5380-8071-19bc42908aec",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
-   "1": "MEGA_5V",
+   "1": "MCU_5V",
    "2": "PCA_VREF2"
   },
   "props": {},
   "block": "i2c"
  },
  {
-  "ref": "C43",
+  "ref": "C55",
   "value": "100nF",
   "fp": "Capacitor_SMD:C_0603_1608Metric",
   "sheet": "sensors",
-  "uuid": "1db84851-e07f-5161-9091-19068be2bcdc",
+  "uuid": "a44ce61a-afd0-554d-98a0-9f7870c526a3",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "PCA_VREF2",
@@ -2731,11 +3282,11 @@
   "block": "i2c"
  },
  {
-  "ref": "R47",
+  "ref": "R53",
   "value": "4.7k",
   "fp": "Resistor_SMD:R_0603_1608Metric",
   "sheet": "sensors",
-  "uuid": "b3758d6c-3f0b-5a48-8ea1-0506a794200f",
+  "uuid": "ec7a8418-c46e-56f3-8006-483a24a57050",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "I2C_SDA_3V3",
@@ -2745,11 +3296,11 @@
   "block": "i2c"
  },
  {
-  "ref": "R48",
+  "ref": "R54",
   "value": "4.7k",
   "fp": "Resistor_SMD:R_0603_1608Metric",
   "sheet": "sensors",
-  "uuid": "74031344-e423-5dad-bdea-24fa709e8076",
+  "uuid": "8d0354df-5050-56ab-85ac-873bbcb26f4e",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "I2C_SCL_3V3",
@@ -2759,39 +3310,39 @@
   "block": "i2c"
  },
  {
-  "ref": "R49",
+  "ref": "R55",
   "value": "4.7k",
   "fp": "Resistor_SMD:R_0603_1608Metric",
   "sheet": "sensors",
-  "uuid": "2642739a-1770-52f8-8ab9-e20051b2eaf3",
+  "uuid": "8971b942-5b6a-5fd1-8f8d-7b69e3e8056e",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "I2C_SDA_5V",
-   "2": "MEGA_5V"
+   "2": "MCU_5V"
   },
   "props": {},
   "block": "i2c"
  },
  {
-  "ref": "R50",
+  "ref": "R56",
   "value": "4.7k",
   "fp": "Resistor_SMD:R_0603_1608Metric",
   "sheet": "sensors",
-  "uuid": "051693e5-2a81-5e93-9f0e-f955c23bf4ca",
+  "uuid": "5d7ab55a-54a4-59b1-b4c2-0eaeb331ea21",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "I2C_SCL_5V",
-   "2": "MEGA_5V"
+   "2": "MCU_5V"
   },
   "props": {},
   "block": "i2c"
  },
  {
-  "ref": "J18",
+  "ref": "J20",
   "value": "Qwiic 3V3 I2C",
   "fp": "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
   "sheet": "sensors",
-  "uuid": "05be6df2-dae1-56f5-9668-d9e401a8d84c",
+  "uuid": "99e789c8-6cfe-57bc-a6ee-f9fa0b550c6c",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "GND",
@@ -2803,15 +3354,15 @@
   "block": "i2c"
  },
  {
-  "ref": "U10",
+  "ref": "U13",
   "value": "TXS0102",
   "fp": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
   "sheet": "sensors",
-  "uuid": "fdf254e6-ff10-5e14-bfb7-9290d4849dae",
+  "uuid": "15da9b7a-e820-562e-9d96-316223d82aef",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "3": "3V3",
-   "7": "MEGA_5V",
+   "7": "MCU_5V",
    "2": "GND",
    "6": "3V3",
    "5": "IMU_INT1",
@@ -2825,11 +3376,11 @@
   "block": "shift"
  },
  {
-  "ref": "C44",
+  "ref": "C56",
   "value": "100nF",
   "fp": "Capacitor_SMD:C_0603_1608Metric",
   "sheet": "sensors",
-  "uuid": "46f20efa-676b-5dbb-b2b9-2b9f86d6d210",
+  "uuid": "09727598-a58f-5fa8-adcf-6491908fa810",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "3V3",
@@ -2839,29 +3390,29 @@
   "block": "shift"
  },
  {
-  "ref": "C45",
+  "ref": "C57",
   "value": "100nF",
   "fp": "Capacitor_SMD:C_0603_1608Metric",
   "sheet": "sensors",
-  "uuid": "4b462ff9-a7ac-5817-99df-e3d8fb0d40a4",
+  "uuid": "a0704fbc-c584-5565-a38b-10a158023fbe",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
-   "1": "MEGA_5V",
+   "1": "MCU_5V",
    "2": "GND"
   },
   "props": {},
   "block": "shift"
  },
  {
-  "ref": "U11",
+  "ref": "U14",
   "value": "TXS0102",
   "fp": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
   "sheet": "sensors",
-  "uuid": "b2b7fd0e-b957-557c-a769-33957a71291e",
+  "uuid": "f3954aad-48a0-5f12-825b-6e7589ea3bc3",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "3": "3V3",
-   "7": "MEGA_5V",
+   "7": "MCU_5V",
    "2": "GND",
    "6": "3V3",
    "5": "JET_RX",
@@ -2875,11 +3426,11 @@
   "block": "shift"
  },
  {
-  "ref": "C46",
+  "ref": "C58",
   "value": "100nF",
   "fp": "Capacitor_SMD:C_0603_1608Metric",
   "sheet": "sensors",
-  "uuid": "799fbd35-10e1-56e8-a862-c2ee4da21c85",
+  "uuid": "a5ed6675-d261-54b3-bd79-9f6546105a8a",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "3V3",
@@ -2889,25 +3440,25 @@
   "block": "shift"
  },
  {
-  "ref": "C47",
+  "ref": "C59",
   "value": "100nF",
   "fp": "Capacitor_SMD:C_0603_1608Metric",
   "sheet": "sensors",
-  "uuid": "6f97ceb4-8b5c-591c-8a9a-a1d5aac2f3cc",
+  "uuid": "a317260d-ccab-55d9-9e19-fe16ac0d95c7",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
-   "1": "MEGA_5V",
+   "1": "MCU_5V",
    "2": "GND"
   },
   "props": {},
   "block": "shift"
  },
  {
-  "ref": "J19",
+  "ref": "J21",
   "value": "Jetson UART 3V3",
   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
   "sheet": "sensors",
-  "uuid": "8f748cf5-0833-5b98-9fb1-ba8789eedcdb",
+  "uuid": "703cd9d1-8916-55cc-ae02-d71117a22cb8",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "GND",
@@ -2918,11 +3469,11 @@
   "block": "shift"
  },
  {
-  "ref": "TP50",
+  "ref": "TP58",
   "value": "I2C_SDA_5V",
   "fp": "TestPoint:TestPoint_Pad_D1.5mm",
   "sheet": "sensors",
-  "uuid": "7aca1b48-8bcd-545b-8904-7454f572fe93",
+  "uuid": "0f8c722b-ef36-54d9-b919-4df3860ea202",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "I2C_SDA_5V"
@@ -2931,11 +3482,11 @@
   "block": "tp"
  },
  {
-  "ref": "TP51",
+  "ref": "TP59",
   "value": "I2C_SCL_5V",
   "fp": "TestPoint:TestPoint_Pad_D1.5mm",
   "sheet": "sensors",
-  "uuid": "70df751a-f18a-5667-9fd2-d7838755fcfc",
+  "uuid": "d5e9cd2d-1a51-58f3-86ea-ef849562c31d",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "I2C_SCL_5V"
@@ -2944,11 +3495,11 @@
   "block": "tp"
  },
  {
-  "ref": "TP52",
+  "ref": "TP60",
   "value": "I2C_SDA_3V3",
   "fp": "TestPoint:TestPoint_Pad_D1.5mm",
   "sheet": "sensors",
-  "uuid": "e4da0c3a-b8b6-59bc-9a94-14e944c691d3",
+  "uuid": "83d92358-9ba1-5b50-ba85-43fa3160e7e6",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "I2C_SDA_3V3"
@@ -2957,11 +3508,11 @@
   "block": "tp"
  },
  {
-  "ref": "TP53",
+  "ref": "TP61",
   "value": "I2C_SCL_3V3",
   "fp": "TestPoint:TestPoint_Pad_D1.5mm",
   "sheet": "sensors",
-  "uuid": "4391ccc5-ffc5-5de5-ab4b-72b2633a0fb1",
+  "uuid": "064c54f9-6c09-5a0b-9fcb-b1a8038faba1",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "I2C_SCL_3V3"
@@ -2970,11 +3521,11 @@
   "block": "tp"
  },
  {
-  "ref": "TP54",
+  "ref": "TP62",
   "value": "IMU_INT1",
   "fp": "TestPoint:TestPoint_Pad_D1.5mm",
   "sheet": "sensors",
-  "uuid": "e2e1a44b-1090-53af-ade5-1e72850d3745",
+  "uuid": "66f9297c-96c3-5566-9cd5-8d1fabb8a50e",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "IMU_INT1"
@@ -2983,11 +3534,11 @@
   "block": "tp"
  },
  {
-  "ref": "TP55",
+  "ref": "TP63",
   "value": "IMU_INT3",
   "fp": "TestPoint:TestPoint_Pad_D1.5mm",
   "sheet": "sensors",
-  "uuid": "cd2f602b-c358-5704-8ad4-388f0084ec48",
+  "uuid": "ca2c29f2-3bc6-5e3a-ae47-7e0df661037d",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "IMU_INT3"
@@ -2996,11 +3547,11 @@
   "block": "tp"
  },
  {
-  "ref": "TP56",
+  "ref": "TP64",
   "value": "JET_TX",
   "fp": "TestPoint:TestPoint_Pad_D1.5mm",
   "sheet": "sensors",
-  "uuid": "12e5e7b7-a675-564b-9770-0dcaa78728e8",
+  "uuid": "1be4e6f9-6e40-58c3-b0a0-abbee835669a",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "JET_TX"
@@ -3009,11 +3560,11 @@
   "block": "tp"
  },
  {
-  "ref": "TP57",
+  "ref": "TP65",
   "value": "JET_RX",
   "fp": "TestPoint:TestPoint_Pad_D1.5mm",
   "sheet": "sensors",
-  "uuid": "79867900-5213-59e6-b9e7-779081112639",
+  "uuid": "61567614-8bf0-5a3e-984b-b6fd531758f8",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "JET_RX"
@@ -3022,11 +3573,11 @@
   "block": "tp"
  },
  {
-  "ref": "TP58",
+  "ref": "TP66",
   "value": "GND",
   "fp": "TestPoint:TestPoint_Pad_D1.5mm",
   "sheet": "sensors",
-  "uuid": "0f8c722b-ef36-54d9-b919-4df3860ea202",
+  "uuid": "b0ec41ff-c664-5124-97a3-9ce68a2b2f09",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "GND"
@@ -3035,11 +3586,11 @@
   "block": "tp"
  },
  {
-  "ref": "TP59",
+  "ref": "TP67",
   "value": "GND",
   "fp": "TestPoint:TestPoint_Pad_D1.5mm",
   "sheet": "sensors",
-  "uuid": "d5e9cd2d-1a51-58f3-86ea-ef849562c31d",
+  "uuid": "c0277dd7-e20e-5db9-914c-f14119ac77ad",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
   "pins": {
    "1": "GND"

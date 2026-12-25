@@ -1,16 +1,17 @@
 # Fabrication, assembly and BOM notes
 
-## Fabrication (JLCPCB standard 2-layer)
+## Fabrication (JLCPCB standard 4-layer)
 
 | Item | Value |
 | --- | --- |
-| Size | 150 x 100 mm, 3 mm corner radius |
-| Layers | 2 |
-| Copper | 2 oz (70 um) outer layers: motor and battery currents |
+| Size | 130 x 95 mm, 3 mm corner radius (rev B) |
+| Layers | 4: F.Cu signal + pours, In1.Cu solid GND, In2.Cu power (5V_LOGIC, MCU_5V, 3V3, VBAT regions), B.Cu signal + GND pour |
+| Stackup | JLC04161H-7628 (1.6 mm) or equivalent |
+| Copper | 2 oz (70 um) outer layers for the motor and battery currents, 0.5 oz inner |
 | Thickness | 1.6 mm FR-4 |
 | Min track / clearance | 0.25 mm signal tracks, 0.15 mm clearance (0.5-2.5 mm power tracks) |
-| Min drill | 0.3 mm vias, 0.6 mm via pad |
-| Finish | HASL lead-free (ENIG optional, flatter for the 0.5 mm pitch parts) |
+| Min drill | 0.25 mm (two 0.55 mm GND vias at the BMI088); 0.3 mm / 0.6 mm everywhere else |
+| Finish | ENIG recommended: flat pads for the 0.5 mm pitch ATmega2560 and VSSOP parts (HASL lead-free also works) |
 | Solder mask / silk | green / white |
 
 Files: `export/gerbers/` (Gerbers + Excellon drill, zipped as
@@ -22,14 +23,12 @@ Files: `export/gerbers/` (Gerbers + Excellon drill, zipped as
   PCBA. Files: `export/jetty-control-board-bom-jlc.csv` and
   `export/jetty-control-board-cpl-jlc.csv`.
 - Through-hole parts are hand-soldered after SMT: XT60 J1, fuse holder F1,
-  screw terminal J2, JST-XH J3-J6, pin headers J7-J17 and J19, and the Mega
-  stacking headers.
-- **Mega headers.** Solder long-tail male headers into the A1 footprint from
-  the top, pins pointing down into the Mega's female headers: 1 x 8 (power),
-  2 x 1 x 8 (A0-A15), 1 x 10 (D8-D13, GND, AREF, SDA, SCL), 2 x 1 x 8 (D0-D7,
-  D14-D21) and the 2 x 18 double row (D22-D53). Use the Mega itself as the jig so
-  the pins come out straight.
-- The ICSP 2 x 3 position is left empty; its holes give the Mega's ICSP pins clearance.
+  screw terminal J2, JST-XH J3-J6, pin headers J7, J8-J18 and J21.
+- **Order the board assembled.** The ATmega2560 (TQFP-100, 0.5 mm pitch), the
+  BMI088 (LGA) and the VSSOP parts are not practical to hand-solder. The USB-C
+  receptacle J19 is SMT with through-hole shell tabs; let the assembler fit it.
+- **First programming.** A new ATmega2560 has no bootloader. Burn it once
+  through the ISP header J7 (test plan, stage E), then upload over USB-C.
 - Fit the 15 A ATM mini blade fuse last, after ICT stage A.
 
 ## BOM notes
@@ -43,9 +42,16 @@ matches MPNs to LCSC stock; confirm each match before ordering, especially:
 | U1 | TI TPS54560BDDAR | 60 V input headroom over a 16.8 V pack, 5 A for the Jetson, adjustable UVLO | HSOP-8 PowerPAD |
 | U2 | TI LMR33630ADDAR | 3 A synchronous, 400 kHz, small external part count | "A" suffix = 400 kHz |
 | U3 | AMS1117-3.3 | common, SOT-223, plenty for a light 3.3 V rail | JLC basic part |
-| U8 | Bosch BMI088 | IMU designed for drones and robots with motor vibration | LGA-16, needs PCBA (not hand-solderable) |
-| U9 | TI PCA9306DCUR | I2C level translation that keeps the open-drain behaviour | VSSOP-8 |
-| U10, U11 | TI TXS0102DCUR | auto-direction translators for interrupts and UART | VSSOP-8 |
+| U8 | Microchip ATMEGA2560-16AU | the Arduino Mega's processor, so the firmware and IDE carry over | TQFP-100; check stock, it is often the long-lead item |
+| Y1 | 16 MHz crystal, 3225, CL 12 pF | clock for 16 MHz and accurate UART baud rates | the load capacitors C48/C49 (18 pF) assume CL = 12 pF |
+| U9 | ST USBLC6-2SC6 | ESD protection for USB D+/D- and VBUS | SOT-23-6 |
+| U10 | WCH CH340C | USB-serial with internal clock, no crystal needed | SOIC-16, the "C" version |
+| J19 | GCT USB4105-GF-A | USB-C receptacle, USB 2.0, top mount | any footprint-compatible 16-pin USB-C (check the pad pattern) |
+| F2 | 500 mA PTC polyfuse, 1206 | limits current drawn from the laptop's USB port | |
+| FB1 | Murata BLM18PG601SN1D | ferrite bead for the analog supply AVCC | 0603 |
+| U11 | Bosch BMI088 | IMU designed for drones and robots with motor vibration | LGA-16, needs PCBA (not hand-solderable) |
+| U12 | TI PCA9306DCUR | I2C level translation that keeps the open-drain behaviour | VSSOP-8 |
+| U13, U14 | TI TXS0102DCUR | auto-direction translators for interrupts and UART | VSSOP-8 |
 | Q1 | AOS AOD4185 | 40 V P-FET, low Rds(on), DPAK | Rds(on) at VGS -10 V, VGS max +/-20 V |
 | L1 | Bourns SRR1260-6R8Y | 12 x 12 mm shielded, 6.8 uH | Isat >= 7 A |
 | L2 | Bourns SRN8040-8R2Y | 8 x 8 mm, 8.2 uH | Isat >= 4 A |
@@ -56,6 +62,5 @@ matches MPNs to LCSC stock; confirm each match before ordering, especially:
 | C8-C10 | 47 uF 10 V X5R 1210 | Jetson buck output | |
 | F1 | Keystone 3568 holder + 15 A ATM mini blade fuse | replaceable, high current | |
 | J1 | AMASS XT60-M (male, PCB) | matches the battery's female XT60 | |
-| A1 | Mega 2560 shield header set | | long-tail stacking headers |
 
 Resistors 0603 1 % unless noted, capacitors 0603 X7R unless noted.

@@ -7,7 +7,7 @@
 	(title_block
 		(title "Jetty rover control and power board")
 		(date "2026-12-25")
-		(rev "A")
+		(rev "B")
 		(company "Kundan Singh, designed, not yet fabricated")
 		(comment 1 "Motors: 4 x DRV8874 H-bridge, encoder connectors")
 		(comment 2 "Jetty vision-based lane-following mecanum rover")
@@ -2392,7 +2392,7 @@
 		)
 		(uuid "41d5b4c5-1354-54aa-97cf-22f2b24a0e84")
 	)
-	(global_label "MEGA_5V"
+	(global_label "MCU_5V"
 		(shape bidirectional)
 		(at 185.42 57.15 270)
 		(fields_autoplaced yes)
@@ -2402,7 +2402,7 @@
 			)
 			(justify right)
 		)
-		(uuid "5acb3f42-8c64-5dc1-9b10-1312413e012f")
+		(uuid "15c7798d-d6da-51b3-9cb9-c2e4ebdf0d50")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x06")
@@ -2476,7 +2476,7 @@
 			)
 		)
 	)
-	(label "MA_OUT1"
+	(label "MA_OUT2"
 		(at 207.01 43.18 180)
 		(fields_autoplaced yes)
 		(effects
@@ -2485,7 +2485,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "27493f13-51ed-5215-b674-073fe9d1cc98")
+		(uuid "f7342583-4c3a-5696-86f2-bc80075b0c20")
 	)
 	(global_label "GND"
 		(shape bidirectional)
@@ -2535,7 +2535,7 @@
 		)
 		(uuid "2aa92bbf-a93c-569d-9a9b-964a6347e2c1")
 	)
-	(label "MA_OUT2"
+	(label "MA_OUT1"
 		(at 207.01 55.88 180)
 		(fields_autoplaced yes)
 		(effects
@@ -2544,7 +2544,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "52086938-22e2-5eb6-95c9-f97c866842d6")
+		(uuid "1619eeea-f3d6-5766-9ba5-97e46aba623b")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2618,7 +2618,7 @@
 		)
 		(uuid "5b908eef-235d-557c-92c3-8a7cc6942686")
 	)
-	(global_label "MEGA_5V"
+	(global_label "MCU_5V"
 		(shape bidirectional)
 		(at 219.71 54.61 270)
 		(fields_autoplaced yes)
@@ -2628,7 +2628,7 @@
 			)
 			(justify right)
 		)
-		(uuid "44522e4d-23de-536e-909c-b3034e7a2ebe")
+		(uuid "3e1eafde-c007-5585-a439-8e0a2b64d1e6")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2702,7 +2702,7 @@
 		)
 		(uuid "0d3e336a-a0b7-5ffd-b3a4-b6e9c6f4f99e")
 	)
-	(global_label "MEGA_5V"
+	(global_label "MCU_5V"
 		(shape bidirectional)
 		(at 232.41 54.61 270)
 		(fields_autoplaced yes)
@@ -2712,7 +2712,7 @@
 			)
 			(justify right)
 		)
-		(uuid "55101648-8a42-5758-9e04-f62bc12209dd")
+		(uuid "5a2b219a-76e9-5544-b911-d2c52034caa2")
 	)
 	(text "Motor A (back left): DRV8874, PWM mode (PMODE high), cycle-by-cycle current limit (IMODE 20 k)"
 		(exclude_from_sim no)
@@ -3918,7 +3918,7 @@
 		)
 		(uuid "daf31eb0-ab0d-53fe-bd47-da499a0f0e9f")
 	)
-	(global_label "MEGA_5V"
+	(global_label "MCU_5V"
 		(shape bidirectional)
 		(at 185.42 111.76 270)
 		(fields_autoplaced yes)
@@ -3928,7 +3928,7 @@
 			)
 			(justify right)
 		)
-		(uuid "226610ec-0661-5a13-97f3-5084c28cc202")
+		(uuid "964cbfc8-7a6b-5658-8272-d6a6c940d5f0")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x06")
@@ -4002,7 +4002,7 @@
 			)
 		)
 	)
-	(label "MB_OUT1"
+	(label "MB_OUT2"
 		(at 207.01 96.52 180)
 		(fields_autoplaced yes)
 		(effects
@@ -4011,7 +4011,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a8f37020-afd7-502b-a20d-6386d9d8904c")
+		(uuid "cb8515ec-7843-52ea-8e8a-c552ce7ec232")
 	)
 	(global_label "GND"
 		(shape bidirectional)
@@ -4061,7 +4061,7 @@
 		)
 		(uuid "d8495a47-c7b6-588e-8e1d-48c7ad91cad7")
 	)
-	(label "MB_OUT2"
+	(label "MB_OUT1"
 		(at 207.01 109.22 180)
 		(fields_autoplaced yes)
 		(effects
@@ -4070,7 +4070,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "5ab88fc1-44f0-5bfb-bf00-3fed1ae51661")
+		(uuid "3e708886-a9fe-5ff7-bc64-9030429b210f")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -4144,7 +4144,7 @@
 		)
 		(uuid "ed998d70-8086-5e90-817d-85c81671183a")
 	)
-	(global_label "MEGA_5V"
+	(global_label "MCU_5V"
 		(shape bidirectional)
 		(at 219.71 107.95 270)
 		(fields_autoplaced yes)
@@ -4154,7 +4154,7 @@
 			)
 			(justify right)
 		)
-		(uuid "dc5348ae-2073-51c8-bd4e-84abda695f5d")
+		(uuid "90c86f9f-6627-59ab-9932-1e3ec1d8a022")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -4228,7 +4228,7 @@
 		)
 		(uuid "75ceb7e7-62d2-5b73-94eb-3386622b37dd")
 	)
-	(global_label "MEGA_5V"
+	(global_label "MCU_5V"
 		(shape bidirectional)
 		(at 232.41 107.95 270)
 		(fields_autoplaced yes)
@@ -4238,7 +4238,7 @@
 			)
 			(justify right)
 		)
-		(uuid "1673b9fc-15f2-5220-a3e6-6d2c2fb4a3a8")
+		(uuid "792cd6f2-506a-51a8-926e-bec35e283532")
 	)
 	(text "Motor B (front left)"
 		(exclude_from_sim no)
@@ -5444,7 +5444,7 @@
 		)
 		(uuid "b527c809-de71-5bd1-93d8-b0943ead74f9")
 	)
-	(global_label "MEGA_5V"
+	(global_label "MCU_5V"
 		(shape bidirectional)
 		(at 185.42 165.1 270)
 		(fields_autoplaced yes)
@@ -5454,7 +5454,7 @@
 			)
 			(justify right)
 		)
-		(uuid "020cbcce-28ba-5268-9da7-6a7b40401071")
+		(uuid "2d63c2a9-9e49-5fee-8327-58b726e1d348")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x06")
@@ -5528,7 +5528,7 @@
 			)
 		)
 	)
-	(label "MC_OUT1"
+	(label "MC_OUT2"
 		(at 207.01 151.13 180)
 		(fields_autoplaced yes)
 		(effects
@@ -5537,7 +5537,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "9c93d702-fb9e-5151-9f08-f230b430abf6")
+		(uuid "b44a511c-dbb8-5744-93db-82891d164a24")
 	)
 	(global_label "GND"
 		(shape bidirectional)
@@ -5587,7 +5587,7 @@
 		)
 		(uuid "f69008fe-eb99-5b6d-9d83-baa48a71ce0f")
 	)
-	(label "MC_OUT2"
+	(label "MC_OUT1"
 		(at 207.01 163.83 180)
 		(fields_autoplaced yes)
 		(effects
@@ -5596,7 +5596,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "44634278-5a4c-5c91-9436-adf718037cbc")
+		(uuid "7a9be29e-b379-5e18-821b-583daf2393d3")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -5670,7 +5670,7 @@
 		)
 		(uuid "6c9b95e9-3a01-5253-8bbf-3c33002464d5")
 	)
-	(global_label "MEGA_5V"
+	(global_label "MCU_5V"
 		(shape bidirectional)
 		(at 219.71 162.56 270)
 		(fields_autoplaced yes)
@@ -5680,7 +5680,7 @@
 			)
 			(justify right)
 		)
-		(uuid "f3e9bed5-5d31-5148-9be6-7509f8bbc23f")
+		(uuid "d6180058-477d-5976-b490-96d67b4da083")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -5754,7 +5754,7 @@
 		)
 		(uuid "b2ce7256-6877-5fc5-8f64-667a0b4c3da0")
 	)
-	(global_label "MEGA_5V"
+	(global_label "MCU_5V"
 		(shape bidirectional)
 		(at 232.41 162.56 270)
 		(fields_autoplaced yes)
@@ -5764,7 +5764,7 @@
 			)
 			(justify right)
 		)
-		(uuid "50c192b4-62ce-5a41-a944-1db6dc5346dd")
+		(uuid "ff3a6c42-27a5-5303-b90e-7902aaa6d58f")
 	)
 	(text "Motor C (front right)"
 		(exclude_from_sim no)
@@ -6970,7 +6970,7 @@
 		)
 		(uuid "64cb0add-9d49-5fd8-a84b-8151148989b2")
 	)
-	(global_label "MEGA_5V"
+	(global_label "MCU_5V"
 		(shape bidirectional)
 		(at 185.42 219.71 270)
 		(fields_autoplaced yes)
@@ -6980,7 +6980,7 @@
 			)
 			(justify right)
 		)
-		(uuid "cb8847af-2825-51ac-9df2-94a471492194")
+		(uuid "09775d0e-6c9d-5967-bb8b-74c46139e661")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x06")
@@ -7054,7 +7054,7 @@
 			)
 		)
 	)
-	(label "MD_OUT1"
+	(label "MD_OUT2"
 		(at 207.01 204.47 180)
 		(fields_autoplaced yes)
 		(effects
@@ -7063,7 +7063,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "2ae2b4e6-4cdc-5e3c-ba71-df9e631dc474")
+		(uuid "97bbea4a-827d-5667-9339-222264c718bc")
 	)
 	(global_label "GND"
 		(shape bidirectional)
@@ -7113,7 +7113,7 @@
 		)
 		(uuid "e42805a7-f7ea-5a1b-b465-f659589a4309")
 	)
-	(label "MD_OUT2"
+	(label "MD_OUT1"
 		(at 207.01 217.17 180)
 		(fields_autoplaced yes)
 		(effects
@@ -7122,7 +7122,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "37e76fa9-2409-5d42-9638-786f3e0244dc")
+		(uuid "6a9c2d48-e75a-5cb5-9bab-73c0c712bf86")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -7196,7 +7196,7 @@
 		)
 		(uuid "7cdefdeb-ad66-5573-8ddc-fdebbedee95e")
 	)
-	(global_label "MEGA_5V"
+	(global_label "MCU_5V"
 		(shape bidirectional)
 		(at 219.71 215.9 270)
 		(fields_autoplaced yes)
@@ -7206,7 +7206,7 @@
 			)
 			(justify right)
 		)
-		(uuid "7484f05d-5c97-5c89-8af8-514b75638106")
+		(uuid "c67cefd7-e3dc-5acc-8f77-a4f5940eccd5")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -7280,7 +7280,7 @@
 		)
 		(uuid "f164d429-120e-5833-a534-6488662ee285")
 	)
-	(global_label "MEGA_5V"
+	(global_label "MCU_5V"
 		(shape bidirectional)
 		(at 232.41 215.9 270)
 		(fields_autoplaced yes)
@@ -7290,7 +7290,7 @@
 			)
 			(justify right)
 		)
-		(uuid "1b110184-3ac2-5fb0-971a-e5439f70fe9b")
+		(uuid "7b9524ae-83f2-5607-abcc-92fc6483e271")
 	)
 	(text "Motor D (back right)"
 		(exclude_from_sim no)
