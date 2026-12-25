@@ -1,0 +1,57 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-25T03:48:49",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.0",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba",
+            "violations": []
+        },
+        {
+            "path": "/Power/",
+            "uuid_path": "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/7bef9209-892c-51ea-9951-62eb31154566",
+            "violations": []
+        },
+        {
+            "path": "/Motors/",
+            "uuid_path": "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a",
+            "violations": []
+        },
+        {
+            "path": "/MCU and IO/",
+            "uuid_path": "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+            "violations": []
+        },
+        {
+            "path": "/IMU and links/",
+            "uuid_path": "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/f7b816b6-38de-5e3d-8f32-b98b46b8777a",
+            "violations": []
+        }
+    ],
+    "source": "jetty-control-board.kicad_sch"
+}

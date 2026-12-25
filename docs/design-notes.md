@@ -1,0 +1,183 @@
+# Design notes and calculations
+
+Rev A. Status: designed, not yet fabricated. Every value below comes from
+`scripts/design.py`, which is also what generates the schematic and the board.
+Where a number depends on a datasheet, the datasheet is named; check the marked
+items against the part actually ordered.
+
+## 1. Requirements
+
+| Need | Decision |
+| --- | --- |
+| Arduino Mega 2560 as the motor controller | Board plugs onto the Mega as a large shield (Mega R3 header pattern), so the existing firmware keeps its pins |
+| 4 geared DC motors with encoders | 4 x TI DRV8874 H-bridges (37 V, 6 A peak, integrated current sense), one 6-pin JST-XH per motor: M+, GND, A, B, 5 V, M- |
+| On-board IMU | Bosch BMI088 (accelerometer + gyroscope, built for vibrating platforms) at the board's centre area |
+| 5 V outputs, about 10 | 10 x 3-pin ports (GND, 5 V, signal), 5 of them PWM capable |
+| 3.3 V outputs | 2x4 header (4 x 3.3 V, 4 x GND) and a Qwiic connector (3.3 V I2C) |
+| Power the Jetson Nano | Dedicated 5 V / 5 A buck to a screw terminal; the Jetson's barrel jack needs 5 V / 4 A in 10 W mode |
+| Battery | 4S LiPo, 12.8 V empty to 16.8 V full, XT60 |
+| Testable when it arrives | 59 labelled test points, ICT and FCT procedures in `test-plan.md` |
+
+## 2. Power tree
+
+```
+4S LiPo 12.8-16.8 V
+  XT60 J1 -> F1 15 A mini blade fuse -> Q1 AOD4185 P-FET (reverse polarity) -> VBAT
+     VBAT: D1 SMBJ20A TVS, C1 C2 330 uF bulk, D3 status LED, R3/R4 battery sense to A0
+     VBAT -> U1 TPS54560B buck  -> 5V_JET   5 V / 5 A  -> J2 screw terminal -> Jetson Nano
+     VBAT -> U2 LMR33630A buck  -> 5V_LOGIC 5 V / 3 A  -> encoders, 10 IO ports, PMODE pins
+                                     5V_LOGIC -> D7 SS34 -> MEGA_5V -> Mega 5 V pins, pull-ups, level shifters
+                                     5V_LOGIC -> U3 AMS1117-3.3 -> 3V3 -> IMU, level shifters, Qwiic, 3.3 V header
+     VBAT -> U4..U7 DRV8874 VM (motors)
+```
+
+Why two separate 5 V bucks: the Jetson Nano resets if its input sags below about
+4.75 V. Motor start-up currents and servo loads on the logic rail must not reach
+it, so the Jetson gets its own converter with its own output capacitors.
+
+Why the Schottky D7 into the Mega: the Mega is powered through its 5 V pins, not
+through its own regulator (VIN would burn 12 V x current in a linear
+regulator). If USB is plugged in at the same time, D7 stops the laptop's USB
+5 V from back-feeding the whole logic rail. The Mega runs at about 4.7 V from the
+board, which is inside the ATmega2560's range.
+
+### Power budget (worst case)
+
+| Load | Rail | Current | Power |
+| --- | --- | --- | --- |
+| Jetson Nano, 10 W mode, peaks | 5V_JET | 4.0 A | 20 W |
+| Mega 2560 | MEGA_5V | 0.10 A | 0.5 W |
+| 4 encoders | 5V_LOGIC | 0.08 A | 0.4 W |
+| 10 IO ports (budget) | 5V_LOGIC | 1.50 A | 7.5 W |
+| 3.3 V rail (IMU, shifters, Qwiic, header) | 3V3 via LDO | 0.20 A | 1.0 W from 5 V |
+| 4 motors at the current limit | VBAT | 4 x 3.1 A | about 180 W at 14.8 V |
+
+Battery current: Jetson 20 W / 0.88 efficiency / 14.8 V = 1.5 A; logic about
+9.5 W / 0.9 / 14.8 V = 0.7 A; motors up to 12.4 A at stall. The 15 A fuse covers
+all four motors at their current limit plus the electronics, and blows on a
+hard short.
+
+## 3. Battery input and protection
+
+- **Reverse polarity.** Q1 is a P-channel MOSFET in the positive line, drain to
+  the battery, source to the load. With correct polarity the body diode conducts
+  first, the gate is pulled to GND through R1 10 k, and the FET turns fully on.
+  D2 (12 V zener) clamps the gate-source voltage below the FET's 20 V rating at
+  16.8 V. With the pack reversed the gate sits at the source voltage, the FET
+  stays off and nothing downstream sees negative voltage. Loss at 6 A typical:
+  I^2 x Rds(on) = 36 x about 0.015 ohm = 0.54 W, spread into the VBAT copper pour.
+  *Check Rds(on) on the AOD4185 datasheet at VGS = -10 V.*
+- **TVS.** D1 SMBJ20A (20 V stand-off, above the 16.8 V full pack) sits after
+  Q1, so a reversed pack does not forward-bias it and blow the fuse. It clamps
+  inductive spikes from the motors and hot-plug ringing on the battery leads.
+- **Bulk capacitance.** C1, C2 330 uF / 35 V low-ESR electrolytics hold VBAT up
+  during motor PWM edges and absorb regenerative braking energy, together with
+  the 10 uF ceramic at each driver.
+- **Battery sense.** R3 100 k / R4 22 k: 16.8 V x 22 / 122 = 3.03 V at A0, 4.9 mV
+  per ADC step = 27 mV of battery voltage per step. C3 100 nF filters motor noise.
+  Firmware: `vbat = adc * 5.0 / 1023 * 122 / 22`.
+
+## 4. Jetson rail: TPS54560B, 5 V / 5 A
+
+Values follow the 5 V / 5 A example in the TI TPS54560B datasheet (SLVSCN6),
+recalculated for a 12.8-16.8 V input.
+
+- Switching frequency 400 kHz: R7 = 101756 / 400^1.008 = 242 k, use 243 k.
+- Output voltage: Vout = 0.8 V x (1 + R8 / R9) = 0.8 x (1 + 53.6 k / 10.2 k) = 5.00 V.
+- UVLO, so a flat pack does not brown out the Jetson repeatedly:
+  R5 = (Vstart - Vstop) / Ihys = (11.5 - 10.5) V / 3.4 uA = 294 k;
+  R6 = R5 x 1.2 V / (Vstop - 1.2 V + R5 x (I1 + Ihys)) = 33.2 k (I1 1.2 uA, Ihys 3.4 uA, EN threshold 1.2 V).
+  The Jetson rail starts at 11.5 V and stops at 10.5 V (2.6 V per cell).
+- Inductor: ripple at 16.8 V in, D = 5 / 16.8 = 0.30:
+  dI = (16.8 - 5) x 0.30 / (6.8 uH x 400 kHz) = 1.29 A (26 % of 5 A); peak 5.65 A.
+  L1 SRR1260-6R8Y, 12 x 12 mm shielded. *Confirm Isat >= 7 A on the ordered part.*
+- Catch diode D4 B560C (60 V, 5 A, SMC): at a 2 A typical Jetson load the loss
+  is about (1 - D) x I x Vf = 0.7 x 2 x 0.5 = 0.7 W.
+- Output: 3 x 47 uF 10 V X5R 1210 (the TI example's 87 uF after DC-bias derating).
+- Compensation: R10 16.9 k, C11 4.7 nF, C12 47 pF, as in the TI example (same output
+  capacitance and frequency).
+- Input: 2 x 4.7 uF 50 V 1210 + 100 nF placed at VIN/GND, shortest possible loop
+  with the catch diode.
+
+## 5. Logic rail: LMR33630A, 5 V / 3 A
+
+Values from table 9-2 of the TI LMR33630 datasheet (400 kHz, 5 V):
+L2 8.2 uH (table: 8 uH), 4 x 22 uF output, RFBT 100 k, RFBB 24.9 k
+(Vout = 1.0 V x (1 + 100 / 24.9) = 5.02 V), CIN 10 uF + 220 nF, CBOOT 100 nF,
+CVCC 1 uF. EN through R12 100 k / R13 12 k: the rail starts at about
+1.2 V x 112 / 12 = 11.2 V. PG (power good) goes to TP7 so the tester can see it.
+
+## 6. 3.3 V rail: AMS1117-3.3
+
+Loads are small (IMU about 1 mA, shifters, Qwiic sensors, 3.3 V header).
+Dissipation at a 200 mA budget: (5.0 - 3.3) x 0.2 = 0.34 W, fine for SOT-223
+on a copper pad. 10 uF in, 22 uF + 100 nF out.
+
+## 7. Motor drivers: DRV8874 x 4
+
+Per TI DRV8874 datasheet (SLVSF66A):
+
+- **Control mode.** PMODE tied high (5 V logic) = PWM mode: IN1/IN2 like the
+  L298-style two-pin control the existing firmware already uses
+  (forward = IN1 PWM, IN2 low).
+- **Current limit.** ITRIP = VREF / (RIPROPI x AIPROPI).
+  VREF = 3.3 V x 30 k / (10 k + 30 k) = 2.475 V (shared by all four drivers),
+  RIPROPI = 1.8 k, AIPROPI = 450 uA/A, so ITRIP = 2.475 / (1800 x 450e-6) = 3.06 A.
+  This protects the gearmotors and the 3 A JST-XH contacts.
+- **Current sense to the Mega.** IPROPI voltage = 0.81 V per amp, read on A1..A4:
+  `amps = adc * 5.0 / 1023 / 0.81`. At ITRIP the pin sits at 2.48 V.
+- **IMODE** 20 k to GND = quad level 2: cycle-by-cycle chopping, automatic retry
+  after over-current (nFAULT pulses low).
+- **nSLEEP** shared on D26 with a 100 k pull-down: the drivers stay asleep and
+  the motors stay off while the Mega boots or resets.
+- **nFAULT** open-drain, 10 k pull-up to the Mega's 5 V, one pin per driver (D22-D25).
+- **Capacitors.** VM 100 nF + 10 uF 50 V at each driver; VCP 100 nF 16 V (VCP to
+  VM); CPH-CPL 22 nF 50 V, per the datasheet's table of external components.
+- **Thermal.** Exposed pad soldered to GND with 6 vias into the bottom GND
+  plane (2 oz copper).
+
+## 8. Encoders
+
+6-pin JST-XH per motor: 1 M+, 2 GND, 3 A, 4 B, 5 5 V, 6 M-. A and B have 10 k
+pull-ups to the Mega's 5 V, so open-collector and push-pull Hall encoders both
+work. Channel A goes to an external-interrupt pin (D2, D3, D18, D19, the same
+pins the current firmware uses), channel B to a pin-change pin (A8..A11), which
+adds direction sensing.
+
+Note D18/D19 are also Serial1. The Jetson link therefore uses Serial3 (D14/D15).
+
+## 9. IMU and level shifting
+
+- BMI088 in I2C mode: PS and CSB1 to VDDIO, CSB2 left open, SDO1/SDO2 pulled down
+  through 10 k (accelerometer 0x18, gyroscope 0x68), from the BMI088 datasheet
+  pin table (BST-BMI088-DS000-19, section 7).
+  100 nF on VDD and VDDIO. INT1 (accel) and INT3 (gyro) are wired, INT2 and INT4
+  are left unconnected as the datasheet requires.
+- Placed away from the switching regulators and the motor drivers, inside the
+  Mega footprint, near the middle of the rover.
+- I2C 3.3 V <-> 5 V: PCA9306 with VREF2/EN tied together and 200 k to 5 V, as in
+  the PCA9306 datasheet's standard set-up. 4.7 k pull-ups on both sides.
+- IMU interrupts and the Jetson UART use TXS0102 auto-direction shifters
+  (VCCA 3.3 V, VCCB Mega 5 V, OE tied high).
+
+## 10. Mega pin use
+
+See `pin-map.md` for the full table. The motor PWM and encoder pins match
+`arduino/rover_arduino/rover_arduino.ino`, so the current firmware runs on this
+board after adding nSLEEP (D26 high) at start-up.
+
+## 11. Layout decisions
+
+- 150 x 100 mm, 2 layers, 2 oz copper, 1.6 mm FR-4, JLCPCB standard rules
+  (0.15 mm clearance, 0.3 mm minimum drill).
+- Power enters top right: XT60, fuse, FET and bulk capacitors in one corner, so
+  battery current never crosses the logic area.
+- A 2.5 mm VBAT trunk runs along the motor-driver row; each driver taps off with
+  0.5 mm traces. The motor connectors sit on the top edge directly above their drivers.
+- Both layers carry a GND pour; the bottom layer is kept as continuous as
+  routing allows.
+- Switching loops (input capacitor, switch, diode) are kept short and away from
+  the IMU and the analog current-sense lines.
+- Test points are top-side 1.5 mm pads, grouped by function and labelled TPxx,
+  so the board can be probed while it sits on the Mega.
+- Nothing tall on the underside above the Mega's USB-B and barrel jacks.

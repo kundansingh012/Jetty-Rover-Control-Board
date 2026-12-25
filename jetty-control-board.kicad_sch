@@ -1,0 +1,244 @@
+(kicad_sch
+	(version 20260101)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "ceff0fe9-fef9-5724-bbc7-d568b3dae6ba")
+	(paper "A3")
+	(title_block
+		(title "Jetty rover control and power board")
+		(date "2026-12-25")
+		(rev "A")
+		(company "Kundan Singh, designed, not yet fabricated")
+		(comment 1 "Top level: block overview")
+		(comment 2 "Jetty vision-based lane-following mecanum rover")
+	)
+	(lib_symbols)
+	(sheet
+		(at 30 60)
+		(size 160 60)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "7bef9209-892c-51ea-9951-62eb31154566")
+		(property "Sheetname" "Power"
+			(at 30 59.3 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 30 120.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "jetty-control-board"
+				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba"
+					(page "2")
+				)
+			)
+		)
+	)
+	(text "Battery input, protection, 5 V Jetson buck, 5 V logic buck, 3.3 V LDO"
+		(exclude_from_sim no)
+		(at 34 70 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "001f0238-a68d-5590-a635-d532a877e455")
+	)
+	(sheet
+		(at 220 60)
+		(size 160 60)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "0f611381-862c-584c-bc4e-c3cc8379224a")
+		(property "Sheetname" "Motors"
+			(at 220 59.3 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "motors.kicad_sch"
+			(at 220 120.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "jetty-control-board"
+				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba"
+					(page "3")
+				)
+			)
+		)
+	)
+	(text "4 x DRV8874 H-bridge, encoder connectors"
+		(exclude_from_sim no)
+		(at 224 70 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "0ac57197-1369-5f7b-b919-ab4866e73a9e")
+	)
+	(sheet
+		(at 30 150)
+		(size 160 60)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "cccbeadb-91ef-5efc-a392-e085d8f4cb2b")
+		(property "Sheetname" "MCU and IO"
+			(at 30 149.3 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 30 210.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "jetty-control-board"
+				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba"
+					(page "4")
+				)
+			)
+		)
+	)
+	(text "Arduino Mega 2560 headers, 5 V and 3.3 V IO, reset, user LEDs"
+		(exclude_from_sim no)
+		(at 34 160 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "112cd848-a8a5-5ad9-ac09-07defdec86ad")
+	)
+	(sheet
+		(at 220 150)
+		(size 160 60)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "f7b816b6-38de-5e3d-8f32-b98b46b8777a")
+		(property "Sheetname" "IMU and links"
+			(at 220 149.3 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sensors.kicad_sch"
+			(at 220 210.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "jetty-control-board"
+				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba"
+					(page "5")
+				)
+			)
+		)
+	)
+	(text "BMI088 IMU, I2C and UART level shifting, Qwiic, Jetson UART"
+		(exclude_from_sim no)
+		(at 224 160 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "eafb75e7-6a5a-50c9-b90f-af5cd9387aa0")
+	)
+	(text "Power tree: 4S LiPo 12.8-16.8 V -> 15 A fuse -> P-FET reverse protection -> VBAT\nVBAT -> TPS54560B 5 V / 5 A (Jetson Nano)   VBAT -> LMR33630A 5 V / 3 A (logic, Mega, encoders, IO)\n5 V logic -> AMS1117 3.3 V (IMU, level shifters, Qwiic, 3.3 V outputs)   VBAT -> 4 x DRV8874 motor drivers\nStatus: designed, not yet fabricated. Rev A."
+		(exclude_from_sim no)
+		(at 30 250 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "c7a3fd64-65b1-534d-8624-ee95441a6b61")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)
