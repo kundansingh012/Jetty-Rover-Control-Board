@@ -3,10 +3,10 @@
 	(generator "eeschema")
 	(generator_version "10.0")
 	(uuid "f7b816b6-38de-5e3d-8f32-b98b46b8777a")
-	(paper "A3")
+	(paper "A2")
 	(title_block
 		(title "Jetty rover control and power board")
-		(date "2026-12-25")
+		(date "2026-12-26")
 		(rev "B")
 		(company "Kundan Singh, designed, not yet fabricated")
 		(comment 1 "IMU and links: BMI088 IMU, I2C and UART level shifting, Qwiic, Jetson UART")
@@ -2257,8 +2257,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f2164af3-942a-5182-a0be-83f2b3865411")
-		(property "Reference" "#PWR107"
+		(uuid "b4b7cb7a-2909-5675-b76f-1e8214950d06")
+		(property "Reference" "#PWR110"
 			(at 44.45 83.82 0)
 			(effects
 				(font
@@ -2294,12 +2294,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7cc6d74a-a192-5dbb-8e62-57f31db54599")
+			(uuid "5132b996-9397-53bd-81b9-3f5fd263b2a9")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/f7b816b6-38de-5e3d-8f32-b98b46b8777a"
-					(reference "#PWR107")
+					(reference "#PWR110")
 					(unit 1)
 				)
 			)
@@ -2325,8 +2325,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "dc43df4b-5ce7-5a1e-b2d7-775faa4aafc2")
-		(property "Reference" "#PWR108"
+		(uuid "f3abc72a-be8d-5544-8d09-65564516a891")
+		(property "Reference" "#PWR111"
 			(at 44.45 83.82 0)
 			(effects
 				(font
@@ -2362,12 +2362,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8f32e19b-b3d5-5791-b0bb-75df2e69f48f")
+			(uuid "31c5fafa-6d7c-56d1-a047-062820674fb4")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/f7b816b6-38de-5e3d-8f32-b98b46b8777a"
-					(reference "#PWR108")
+					(reference "#PWR111")
 					(unit 1)
 				)
 			)
@@ -2385,8 +2385,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "84100154-c1d3-5bdb-a2e7-4eb1b3d4a914")
-		(property "Reference" "#PWR109"
+		(uuid "e1d3e33d-a41a-5a51-8b55-5913bc6ee8a5")
+		(property "Reference" "#PWR112"
 			(at 49.53 83.82 0)
 			(effects
 				(font
@@ -2422,12 +2422,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "3e000956-1b1d-5d5d-987d-fa64178cc42e")
+			(uuid "3a7fdee7-1514-5c66-ac08-cedb88dc15c3")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/f7b816b6-38de-5e3d-8f32-b98b46b8777a"
-					(reference "#PWR109")
+					(reference "#PWR112")
 					(unit 1)
 				)
 			)
@@ -2445,27 +2445,29 @@
 		)
 		(uuid "5f00caf8-8585-5187-bfd2-15b2f1aade3e")
 	)
-	(label "I2C_SCL_3V3"
+	(global_label "I2C_SCL_3V3"
+		(shape bidirectional)
 		(at 34.29 59.69 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
-		(uuid "9430c89d-3655-5537-9623-e25b253527dc")
+		(uuid "faa92ec1-9c24-5fd3-ac53-6b56e57f71db")
 	)
-	(label "I2C_SDA_3V3"
+	(global_label "I2C_SDA_3V3"
+		(shape bidirectional)
 		(at 34.29 62.23 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
-		(uuid "ac628cbf-2f3b-5596-9ab2-c99ff3b72899")
+		(uuid "9a622a01-7617-54ef-941b-d6faf4124166")
 	)
 	(label "IMU_SDO2"
 		(at 34.29 67.31 180)
@@ -2619,8 +2621,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b4b7cb7a-2909-5675-b76f-1e8214950d06")
-		(property "Reference" "#PWR110"
+		(uuid "13761d17-57c0-5471-bd5a-7b5701d1ed65")
+		(property "Reference" "#PWR113"
 			(at 77.47 57.15 0)
 			(effects
 				(font
@@ -2656,12 +2658,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5132b996-9397-53bd-81b9-3f5fd263b2a9")
+			(uuid "db11fd0f-cba4-5354-913c-8e560feff501")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/f7b816b6-38de-5e3d-8f32-b98b46b8777a"
-					(reference "#PWR110")
+					(reference "#PWR113")
 					(unit 1)
 				)
 			)
@@ -2747,8 +2749,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f3abc72a-be8d-5544-8d09-65564516a891")
-		(property "Reference" "#PWR111"
+		(uuid "1dac4e7d-93d8-54aa-934a-0ff0bc3918ec")
+		(property "Reference" "#PWR114"
 			(at 93.98 57.15 0)
 			(effects
 				(font
@@ -2784,12 +2786,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "31c5fafa-6d7c-56d1-a047-062820674fb4")
+			(uuid "c058c777-d857-5d6d-b24e-1bdb3c8be274")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/f7b816b6-38de-5e3d-8f32-b98b46b8777a"
-					(reference "#PWR111")
+					(reference "#PWR114")
 					(unit 1)
 				)
 			)
@@ -2874,8 +2876,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e1d3e33d-a41a-5a51-8b55-5913bc6ee8a5")
-		(property "Reference" "#PWR112"
+		(uuid "1718ca75-e93a-5740-9f5d-599aad4290f5")
+		(property "Reference" "#PWR115"
 			(at 109.22 63.5 0)
 			(effects
 				(font
@@ -2911,12 +2913,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "3a7fdee7-1514-5c66-ac08-cedb88dc15c3")
+			(uuid "d17e936c-50c6-56fe-9fe5-8592abd3c4f6")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/f7b816b6-38de-5e3d-8f32-b98b46b8777a"
-					(reference "#PWR112")
+					(reference "#PWR115")
 					(unit 1)
 				)
 			)
@@ -3001,8 +3003,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "13761d17-57c0-5471-bd5a-7b5701d1ed65")
-		(property "Reference" "#PWR113"
+		(uuid "e2eedaf9-4306-5b95-b7c7-72ab8cd154b5")
+		(property "Reference" "#PWR116"
 			(at 120.65 63.5 0)
 			(effects
 				(font
@@ -3038,12 +3040,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "db11fd0f-cba4-5354-913c-8e560feff501")
+			(uuid "32e466a4-1399-5587-9f59-1a9519fbaead")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/f7b816b6-38de-5e3d-8f32-b98b46b8777a"
-					(reference "#PWR113")
+					(reference "#PWR116")
 					(unit 1)
 				)
 			)
@@ -3089,7 +3091,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SO:VSSOP-8_2.3x2mm_P0.5mm"
+		(property "Footprint" "rover:VSSOP-8_2.3x2mm_P0.5mm_TI_DCU"
 			(at 44.45 128.27 0)
 			(effects
 				(font
@@ -3157,8 +3159,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1dac4e7d-93d8-54aa-934a-0ff0bc3918ec")
-		(property "Reference" "#PWR114"
+		(uuid "fda409e9-396f-5ecd-a8b0-c72a1a194cd8")
+		(property "Reference" "#PWR117"
 			(at 44.45 147.32 0)
 			(effects
 				(font
@@ -3194,12 +3196,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c058c777-d857-5d6d-b24e-1bdb3c8be274")
+			(uuid "e9e03c6b-b7c5-5e9a-bc91-482f2fc44a3e")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/f7b816b6-38de-5e3d-8f32-b98b46b8777a"
-					(reference "#PWR114")
+					(reference "#PWR117")
 					(unit 1)
 				)
 			)
@@ -3217,27 +3219,29 @@
 		)
 		(uuid "80509be0-c7e6-5d21-8886-605b885d6cef")
 	)
-	(label "I2C_SCL_3V3"
+	(global_label "I2C_SCL_3V3"
+		(shape bidirectional)
 		(at 34.29 128.27 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
-		(uuid "da6a079b-68c8-5074-b9cf-8116b005a20a")
+		(uuid "e85d012d-c8f1-51e2-a869-7e1fbe192b5d")
 	)
-	(label "I2C_SDA_3V3"
+	(global_label "I2C_SDA_3V3"
+		(shape bidirectional)
 		(at 34.29 130.81 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
-		(uuid "a12048c5-970d-5b7f-8041-8803c4ad5b7d")
+		(uuid "96bc666e-92bb-5474-8bad-6e6df030af97")
 	)
 	(global_label "I2C_SDA_5V"
 		(shape bidirectional)
@@ -3447,8 +3451,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1718ca75-e93a-5740-9f5d-599aad4290f5")
-		(property "Reference" "#PWR115"
+		(uuid "bd9147a0-6ccb-53ad-a581-ac8f9f45f998")
+		(property "Reference" "#PWR118"
 			(at 87.63 125.73 0)
 			(effects
 				(font
@@ -3484,12 +3488,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d17e936c-50c6-56fe-9fe5-8592abd3c4f6")
+			(uuid "afefd514-9b05-517e-bf19-230da277ee5e")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/f7b816b6-38de-5e3d-8f32-b98b46b8777a"
-					(reference "#PWR115")
+					(reference "#PWR118")
 					(unit 1)
 				)
 			)
@@ -3555,16 +3559,17 @@
 			)
 		)
 	)
-	(label "I2C_SDA_3V3"
+	(global_label "I2C_SDA_3V3"
+		(shape bidirectional)
 		(at 102.87 114.3 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "b23272f2-2986-5885-908b-36ebb7c13008")
+		(uuid "0306fed6-99e2-5e2b-8c5a-db904e300025")
 	)
 	(global_label "3V3"
 		(shape bidirectional)
@@ -3638,16 +3643,17 @@
 			)
 		)
 	)
-	(label "I2C_SCL_3V3"
+	(global_label "I2C_SCL_3V3"
+		(shape bidirectional)
 		(at 115.57 114.3 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "737f37dd-3d6a-5bc5-9901-4cc30848d419")
+		(uuid "482ee5e3-97b7-5599-882c-1f229dc3f616")
 	)
 	(global_label "3V3"
 		(shape bidirectional)
@@ -3919,27 +3925,29 @@
 		)
 		(uuid "9c88f333-890d-5a34-a402-c51fadfff0c0")
 	)
-	(label "I2C_SDA_3V3"
+	(global_label "I2C_SDA_3V3"
+		(shape bidirectional)
 		(at 168.91 106.68 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
-		(uuid "d5a94ab8-efa1-5e2d-8a01-9411057efe7f")
+		(uuid "eed0e725-108f-5a7d-aea3-8a622618cc5c")
 	)
-	(label "I2C_SCL_3V3"
+	(global_label "I2C_SCL_3V3"
+		(shape bidirectional)
 		(at 168.91 109.22 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
-		(uuid "bcfbea9b-9a7f-526e-bc95-e3967e2abec0")
+		(uuid "23869de9-02a2-536b-af56-60654cbf4da4")
 	)
 	(text "I2C level shifter 3.3 V <-> 5 V (PCA9306) and Qwiic connector"
 		(exclude_from_sim no)
@@ -3981,7 +3989,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SO:VSSOP-8_2.3x2mm_P0.5mm"
+		(property "Footprint" "rover:VSSOP-8_2.3x2mm_P0.5mm_TI_DCU"
 			(at 40.64 187.96 0)
 			(effects
 				(font
@@ -4061,8 +4069,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e2eedaf9-4306-5b95-b7c7-72ab8cd154b5")
-		(property "Reference" "#PWR116"
+		(uuid "42469bbf-79f1-5a5e-9e59-3a363fda5c04")
+		(property "Reference" "#PWR119"
 			(at 40.64 207.01 0)
 			(effects
 				(font
@@ -4098,12 +4106,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "32e466a4-1399-5587-9f59-1a9519fbaead")
+			(uuid "c341e061-acb4-53ea-b175-79c6fc55cef7")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/f7b816b6-38de-5e3d-8f32-b98b46b8777a"
-					(reference "#PWR116")
+					(reference "#PWR119")
 					(unit 1)
 				)
 			)
@@ -4259,8 +4267,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "fda409e9-396f-5ecd-a8b0-c72a1a194cd8")
-		(property "Reference" "#PWR117"
+		(uuid "acfb2e80-7f4d-560c-80b6-93ddb8e8bb66")
+		(property "Reference" "#PWR120"
 			(at 72.39 182.88 0)
 			(effects
 				(font
@@ -4296,12 +4304,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e9e03c6b-b7c5-5e9a-bc91-482f2fc44a3e")
+			(uuid "f8f84bdd-1a5d-55cd-982f-6cc72541793b")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/f7b816b6-38de-5e3d-8f32-b98b46b8777a"
-					(reference "#PWR117")
+					(reference "#PWR120")
 					(unit 1)
 				)
 			)
@@ -4387,8 +4395,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "bd9147a0-6ccb-53ad-a581-ac8f9f45f998")
-		(property "Reference" "#PWR118"
+		(uuid "e3b3410e-f3e9-5afb-85a4-d6817191ee6e")
+		(property "Reference" "#PWR121"
 			(at 88.9 186.69 0)
 			(effects
 				(font
@@ -4424,12 +4432,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "afefd514-9b05-517e-bf19-230da277ee5e")
+			(uuid "ed24bc70-e30a-5229-a675-845d4a3df529")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/f7b816b6-38de-5e3d-8f32-b98b46b8777a"
-					(reference "#PWR118")
+					(reference "#PWR121")
 					(unit 1)
 				)
 			)
@@ -4462,7 +4470,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SO:VSSOP-8_2.3x2mm_P0.5mm"
+		(property "Footprint" "rover:VSSOP-8_2.3x2mm_P0.5mm_TI_DCU"
 			(at 121.92 187.96 0)
 			(effects
 				(font
@@ -4542,8 +4550,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "42469bbf-79f1-5a5e-9e59-3a363fda5c04")
-		(property "Reference" "#PWR119"
+		(uuid "38fcd219-032f-5de7-a5e9-efe8f8015897")
+		(property "Reference" "#PWR122"
 			(at 121.92 207.01 0)
 			(effects
 				(font
@@ -4579,12 +4587,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c341e061-acb4-53ea-b175-79c6fc55cef7")
+			(uuid "008efe31-170e-5380-9efa-9e4ca50bd46e")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/f7b816b6-38de-5e3d-8f32-b98b46b8777a"
-					(reference "#PWR119")
+					(reference "#PWR122")
 					(unit 1)
 				)
 			)
@@ -4740,8 +4748,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "acfb2e80-7f4d-560c-80b6-93ddb8e8bb66")
-		(property "Reference" "#PWR120"
+		(uuid "3ebc0191-7fc1-5ec6-8f4f-71dd2ced3cdd")
+		(property "Reference" "#PWR123"
 			(at 152.4 182.88 0)
 			(effects
 				(font
@@ -4777,12 +4785,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f8f84bdd-1a5d-55cd-982f-6cc72541793b")
+			(uuid "48019a36-6ed2-508b-a69e-25a6b9a067ba")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/f7b816b6-38de-5e3d-8f32-b98b46b8777a"
-					(reference "#PWR120")
+					(reference "#PWR123")
 					(unit 1)
 				)
 			)
@@ -4868,8 +4876,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e3b3410e-f3e9-5afb-85a4-d6817191ee6e")
-		(property "Reference" "#PWR121"
+		(uuid "0e00eb18-80d0-55b3-b566-296073fec4fc")
+		(property "Reference" "#PWR124"
 			(at 168.91 186.69 0)
 			(effects
 				(font
@@ -4905,12 +4913,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ed24bc70-e30a-5229-a675-845d4a3df529")
+			(uuid "c6c533e8-f6f2-537a-809e-e0125626d416")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/f7b816b6-38de-5e3d-8f32-b98b46b8777a"
-					(reference "#PWR121")
+					(reference "#PWR124")
 					(unit 1)
 				)
 			)
@@ -5221,16 +5229,17 @@
 			)
 		)
 	)
-	(label "I2C_SDA_3V3"
+	(global_label "I2C_SDA_3V3"
+		(shape bidirectional)
 		(at 59.69 227.33 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
-		(uuid "b3d271ff-4cdf-5cd9-b2ea-350ce0da3d97")
+		(uuid "23ff533d-9bde-58b7-a18f-ac604ceb3ddd")
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
@@ -5289,16 +5298,17 @@
 			)
 		)
 	)
-	(label "I2C_SCL_3V3"
+	(global_label "I2C_SCL_3V3"
+		(shape bidirectional)
 		(at 80.01 227.33 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
-		(uuid "81aef1cb-1d63-5a90-8f68-d6bede630de4")
+		(uuid "e743d073-4580-5ea4-8858-772ab1db96b2")
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
@@ -5637,8 +5647,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "38fcd219-032f-5de7-a5e9-efe8f8015897")
-		(property "Reference" "#PWR122"
+		(uuid "7ab62a1c-b69d-53ec-8dfd-5197b3fb19ae")
+		(property "Reference" "#PWR125"
 			(at 166.37 233.68 0)
 			(effects
 				(font
@@ -5674,12 +5684,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "008efe31-170e-5380-9efa-9e4ca50bd46e")
+			(uuid "fbccbdbd-ae71-5900-a8a7-5658300e5bee")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/f7b816b6-38de-5e3d-8f32-b98b46b8777a"
-					(reference "#PWR122")
+					(reference "#PWR125")
 					(unit 1)
 				)
 			)
@@ -5750,8 +5760,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "3ebc0191-7fc1-5ec6-8f4f-71dd2ced3cdd")
-		(property "Reference" "#PWR123"
+		(uuid "0ded4895-a55d-5a22-a84d-c76b03a661a7")
+		(property "Reference" "#PWR126"
 			(at 179.07 233.68 0)
 			(effects
 				(font
@@ -5787,12 +5797,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "48019a36-6ed2-508b-a69e-25a6b9a067ba")
+			(uuid "de63cb5a-33db-5278-976c-1d11e8d62d8d")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/f7b816b6-38de-5e3d-8f32-b98b46b8777a"
-					(reference "#PWR123")
+					(reference "#PWR126")
 					(unit 1)
 				)
 			)
@@ -5812,33 +5822,34 @@
 		(uuid "3e6fd267-8928-5056-ab5d-1d80e7848301")
 	)
 	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 25.4 266.7 0)
+		(lib_id "Connector_Generic:Conn_01x04")
+		(at 39.37 259.08 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0e00eb18-80d0-55b3-b566-296073fec4fc")
-		(property "Reference" "#FLG124"
-			(at 25.4 273.05 0)
+		(uuid "ffe690c7-fdc0-5ccc-a43f-c9a143d851ce")
+		(property "Reference" "J25"
+			(at 41.91 259.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
+				(justify left)
 			)
 		)
-		(property "Value" "PWR_FLAG"
-			(at 25.4 262.89 0)
+		(property "Value" "Qwiic 3V3 I2C"
+			(at 41.91 261.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" ""
-			(at 25.4 266.7 0)
+		(property "Footprint" "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal"
+			(at 39.37 259.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5847,7 +5858,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 25.4 266.7 0)
+			(at 39.37 259.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5856,19 +5867,259 @@
 			)
 		)
 		(pin "1"
-			(uuid "c6c533e8-f6f2-537a-809e-e0125626d416")
+			(uuid "0d867e97-440d-50b6-8d91-95ba70cc188a")
+		)
+		(pin "2"
+			(uuid "ebf99cfb-a536-5fe0-a444-4463236d5d6e")
+		)
+		(pin "3"
+			(uuid "ee84f196-cec0-560e-8ad4-609a84d1ae3a")
+		)
+		(pin "4"
+			(uuid "758682b7-192b-5f9e-847a-a6f74be33aca")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/f7b816b6-38de-5e3d-8f32-b98b46b8777a"
-					(reference "#FLG124")
+					(reference "J25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 34.29 256.54 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9e428fcc-46fd-5017-b663-9f1a697adbe2")
+	)
+	(global_label "3V3"
+		(shape bidirectional)
+		(at 34.29 259.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "efbc8324-801a-55c5-ba2a-02171dd418e6")
+	)
+	(global_label "I2C_SDA_3V3"
+		(shape bidirectional)
+		(at 34.29 261.62 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "32d7c815-9b30-506f-828c-cc29f1ac3dd0")
+	)
+	(global_label "I2C_SCL_3V3"
+		(shape bidirectional)
+		(at 34.29 264.16 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4a9f8126-7c3b-54c7-b3ad-d17d563409c3")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x04")
+		(at 80.01 259.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7a560969-72d6-5ab1-9b4d-a77cb1bb3c8b")
+		(property "Reference" "J26"
+			(at 82.55 259.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Qwiic 3V3 I2C"
+			(at 82.55 261.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal"
+			(at 80.01 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 80.01 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "fbf555be-0eab-5031-a2bd-16856b2a5961")
+		)
+		(pin "2"
+			(uuid "7c203cf3-ce0d-5c06-834a-0b3197e412c6")
+		)
+		(pin "3"
+			(uuid "68983531-c8ee-5c49-b17e-0af2943efaa6")
+		)
+		(pin "4"
+			(uuid "e9c5bbb1-ba52-5b9b-8c4d-58e0a9b78c9b")
+		)
+		(instances
+			(project "jetty-control-board"
+				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/f7b816b6-38de-5e3d-8f32-b98b46b8777a"
+					(reference "J26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 74.93 256.54 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9a2d996b-32d6-5f92-8baf-a88f6a9840a8")
+	)
+	(global_label "3V3"
+		(shape bidirectional)
+		(at 74.93 259.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e92ac177-5a5c-5384-be02-3bc93a095e75")
+	)
+	(global_label "I2C_SDA_3V3"
+		(shape bidirectional)
+		(at 74.93 261.62 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1505bd21-f7c4-5436-8b23-cfb18bc67b2a")
+	)
+	(global_label "I2C_SCL_3V3"
+		(shape bidirectional)
+		(at 74.93 264.16 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c1248fa5-b73c-52d5-9019-49c027c28ba8")
+	)
+	(text "Two more Qwiic connectors on the 3.3 V I2C bus (ToF sensors, magnetometer)"
+		(exclude_from_sim no)
+		(at 20 252.794 0)
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "efd22d6a-1252-5722-bce8-6b0201135198")
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 25.4 389.89 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "317e1d4b-cea8-567e-9aac-117de34431c2")
+		(property "Reference" "#FLG127"
+			(at 25.4 396.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 25.4 386.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 25.4 389.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 25.4 389.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "005eb9ac-9e2b-5167-920f-c6e924a60f57")
+		)
+		(instances
+			(project "jetty-control-board"
+				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/f7b816b6-38de-5e3d-8f32-b98b46b8777a"
+					(reference "#FLG127")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(label "PCA_VREF2"
-		(at 25.4 266.7 270)
+		(at 25.4 389.89 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5876,6 +6127,6 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "78f03bcc-74c7-54a7-a866-d26a899192d0")
+		(uuid "d2281595-c7da-5f64-92fc-4b8c11494df8")
 	)
 )

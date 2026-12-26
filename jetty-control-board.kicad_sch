@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Jetty rover control and power board")
-		(date "2026-12-25")
+		(date "2026-12-26")
 		(rev "B")
 		(company "Kundan Singh, designed, not yet fabricated")
 		(comment 1 "Top level: block overview")

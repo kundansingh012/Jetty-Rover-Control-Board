@@ -63,17 +63,30 @@ def main():
     with open(os.path.join(EXP, NAME + "-bom-jlc.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Comment", "Designator", "Footprint", "MPN", "Quantity", "LCSC Part #"])
+        # LCSC numbers chosen in the design review from JLCPCB's in-stock catalog (scripts/lcsc.csv);
+        # blank = hand-soldered (pin headers, fuse holder) or not stocked (see the Note column there)
+        lcsc = {(r["Comment"], r["Footprint"]): r["LCSC"] for r in csv.DictReader(open(os.path.join(HERE, "lcsc.csv"), encoding="utf-8"))}
         for (val, fp, mpn), refs in groups.items():
-            w.writerow([val, ",".join(refs), fp, mpn, len(refs), ""])
+            w.writerow([val, ",".join(refs), fp, mpn, len(refs), lcsc.get((val, fp), "")])
     smt = {p["ref"] for p in nl}
     with open(os.path.join(EXP, NAME + "-cpl-jlc.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
+        # through-hole parts go in too when the BOM gives them an LCSC number (JLCPCB Standard assembly
+        # solders them); their footprint origin is pin 1, so they are placed by the centre of their pads
+        lcsc_refs = {r for (val, fp_, mpn), refs in groups.items() if lcsc.get((val, fp_), "") for r in refs}
         for fp in sorted(board.GetFootprints(), key=lambda x: x.GetReference()):
             ref = fp.GetReference()
-            if ref not in smt or ref.startswith(("H", "TP", "A")) or not fp.GetAttributes() & pcbnew.FP_SMD:
+            if ref not in smt or ref.startswith(("H", "TP", "A")):
                 continue
             pos = fp.GetPosition()
+            if not fp.GetAttributes() & pcbnew.FP_SMD:
+                if ref not in lcsc_refs:
+                    continue
+                bb = pcbnew.BOX2I()
+                for pad in fp.Pads():
+                    bb.Merge(pad.GetBoundingBox())
+                pos = bb.GetCenter()
             w.writerow([ref, f"{pcbnew.ToMM(pos.x) - OX:.3f}mm", f"{-(pcbnew.ToMM(pos.y) - OY):.3f}mm",
                         "Top", f"{fp.GetOrientationDegrees() % 360:.0f}"])
     with open(os.path.join(EXP, "test-points.csv"), "w", newline="") as f:

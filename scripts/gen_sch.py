@@ -243,7 +243,10 @@ BLOCK_TITLES = {
     "holes": "Four M3 mounting holes",
     "usb": "USB-C (device, 5.1 k CC pull-downs), USBLC6 ESD, 500 mA polyfuse, SS14 into the MCU rail: USB powers the MCU and CH340 for flashing",
     "ch340": "CH340C USB-serial (internal clock) to Serial0 through 1 k resistors; DTR resets the MCU through 100 nF for IDE uploads",
-    "io5": "Ten 5 V IO ports (GND, 5 V, signal): D4 D9 D10 D13 D45 are PWM, A5-A7 A14 A15 are analog",
+    "io5": "Ten 5 V IO ports (GND, 5 V, signal): D4 D9 D10 D13 D45 are PWM, A5 A6 are analog, D42 D43 D47 digital",
+    "imon": "Battery current monitor: INA226 at I2C 0x40 (3.3 V side), 2 milliohm shunt between the fuse and the FET, 1.25 mA per bit",
+    "expansion": "Expansion: every spare ATmega2560 pin with 5 V and GND. D29-D41 D48 D49 D53 digital, Serial2 (D16 TX2, D17 RX2), A7 A14 A15 analog",
+    "qwiic": "Two more Qwiic connectors on the 3.3 V I2C bus (ToF sensors, magnetometer)",
     "io3": "3.3 V power outputs",
     "imu": "BMI088 6-axis IMU, I2C mode (PS = VDDIO), accel 0x18, gyro 0x68; place at board centre",
     "i2c": "I2C level shifter 3.3 V <-> 5 V (PCA9306) and Qwiic connector",
@@ -445,7 +448,7 @@ def write_lib_files():
     open(os.path.join(OUT, "sym-lib-table"), "w", newline="\n").write(
         '(sym_lib_table\n\t(version 7)\n\t(lib (name "rover")(type "KiCad")(uri "${KIPRJMOD}/lib/rover.kicad_sym")(options "")(descr "Jetty board symbols"))\n)\n')
     open(os.path.join(OUT, "fp-lib-table"), "w", newline="\n").write(
-        '(fp_lib_table\n\t(version 7)\n)\n')
+        '(fp_lib_table\n\t(version 7)\n\t(lib (name "rover")(type "KiCad")(uri "${KIPRJMOD}/lib/rover.pretty")(options "")(descr "Jetty board footprints"))\n)\n')
 
 
 def main():

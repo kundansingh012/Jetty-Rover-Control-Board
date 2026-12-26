@@ -48,6 +48,22 @@ FIXED = {
 for i in range(10):
     FIXED[f"J{8 + i}"] = (10.2 + 3.81 * i, 85.5, 0)
 
+# 2026-12-26 design review (docs/review-notes.md): battery current monitor between the fuse and the
+# reverse-polarity FET, its sense divider moved right to make room; expansion headers and two more
+# Qwiic connectors in the free bottom-right corner
+FIXED.update({
+    "R57": (113.9, 16.55, 270),    # 2 mOhm shunt upright beside Q1: pad 1 (VBAT_F) top, pad 2 (VBAT_SH) bottom
+    "U15": (119.3, 14.8, 180),     # INA226, its IN+/IN- pins face the shunt
+    "C60": (119.3, 17.75, 0),
+    "R3": (117.3, 21.6, 90), "R4": (119.1, 21.6, 90), "C3": (120.9, 21.6, 90),   # battery sense divider
+    "TP68": (114.0, 22.6, 0),      # VBAT_SH, inside its pour
+    "J22": (91.0, 81.5, 90),       # expansion 2x10, pin 1 bottom left
+    "J24": (91.0, 88.6, 90),       # analog
+    "J23": (104.9, 88.6, 90),      # Serial2
+    "J25": (126.3, 80.9, 90),      # Qwiic, opening to the right edge
+    "J26": (118.5, 91.0, 0),       # Qwiic, opening to the bottom edge
+})
+
 # Decoupling placed at the pins it serves: cap -> (ic, pad, pad, distance outward from the pads in mm)
 NEAR = {"C41": ("U8", "10", "11", 2.4), "C42": ("U8", "31", "32", 2.4), "C43": ("U8", "61", "62", 2.4),
         "C44": ("U8", "80", "81", 2.4)}
@@ -215,7 +231,7 @@ def main():
     # test points
     tp_count = {}
     for ref, (fp, p) in fps.items():
-        if not ref.startswith("TP"):
+        if not ref.startswith("TP") or ref in FIXED:
             continue
         if p["sheet"] == "motors":
             net = p["value"]
@@ -302,8 +318,8 @@ def main():
         t.SetTextSize(pcbnew.VECTOR2I_MM(size, size)); t.SetTextThickness(pcbnew.FromMM(size * 0.15))
         t.SetBold(bold)
         board.Add(t)
-    text("JETTY CONTROL BOARD  rev B", 104.0, 93.6, 1.5, bold=True)
-    text("BAT 4S 12.8-16.8V", 116.0, 13.0, 1.0)
+    text("JETTY CONTROL BOARD  rev B", 100.5, 93.3, 1.1, bold=True)
+    text("BAT 4S 12.8-16.8V", 99.0, 2.0, 1.0)
     text("JETSON 5V 5A", 121.0, 66.5, 1.0)
     text("USB", 11.0, 58.0, 1.0)
     text("ISP", 59.3, 82.0, 1.0)

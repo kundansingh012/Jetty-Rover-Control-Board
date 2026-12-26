@@ -74,6 +74,27 @@ def vbat_trunk(board):
     track(board, "VBAT", [q1, (q1[0], c1[1] - 3.0), c1], 2.0)
 
 
+def shunt_sense(board):
+    """Kelvin lines from inside the shunt pads to the INA226: IN+ (pin 10) from R57's top pad, IN- and
+    VBUS (pins 9 and 8) joined under the chip and run back to the VBAT_SH pour."""
+    track(board, "VBAT_F", [(115.0, 13.9), (116.0, 14.9), (116.0, 15.8), (117.15, 15.8)], 0.25)
+    track(board, "VBAT_SH", [(117.15, 15.3), (118.4, 15.3)], 0.25)
+    track(board, "VBAT_SH", [(117.15, 14.8), (118.4, 14.8), (118.4, 16.6), (115.6, 16.6)], 0.25)
+
+
+def u14_escapes(board):
+    """U14 (TXS0102, Jetson UART shifter) faces the expansion-header tracks on its right side, and the
+    router boxed in VCCB (pin 7) and A1 (pin 5, JET_RX) there. Both get a short escape to their own
+    via before routing starts."""
+    for pin, dx, dy in (("7", 1.45, 0.25), ("5", 1.7, 0.0)):
+        fp = board.FindFootprintByReference("U14")
+        p = next(q for q in fp.Pads() if q.GetNumber() == pin)
+        x, y = pcbnew.ToMM(p.GetPosition().x) - OX, pcbnew.ToMM(p.GetPosition().y) - OY
+        pts = [(x, y), (x + dx, y + dy)] if dy == 0 else [(x, y), (x + dx - 0.25, y), (x + dx, y + dy)]
+        track(board, p.GetNetname(), pts, 0.25)
+        via(board, p.GetNetname(), x + dx, y + dy)
+
+
 def tie_to_pad(board):
     """Ground pins next to an exposed pad (DRV8874 pins 9 and 15, TPS54560B pin 7) joined to that pad."""
     MM = pcbnew.FromMM
@@ -115,6 +136,8 @@ def gnd_fanout(board, skip=()):
             for L in (pcbnew.F_Cu, pcbnew.B_Cu):
                 if p.IsOnLayer(L):
                     obst.append((p.GetBoundingBox(), p.GetEffectiveShape(L), L, p.GetNetname()))
+            if p.HasHole():      # holes of any net, GND included: a via must never be drilled into a hole
+                obst.append((p.GetBoundingBox(), p.GetEffectiveHoleShape(), "hole", ""))
     for t in board.GetTracks():
         if t.Type() == pcbnew.PCB_VIA_T:
             obst.append((t.GetBoundingBox(), t.GetEffectiveShape(pcbnew.F_Cu), "via", t.GetNetname()))
@@ -307,6 +330,12 @@ def inner_planes(board):
     zone(board, "3V3", pcbnew.In2_Cu, [(60, 50), (90, 50), (90, H - i), (60, H - i)], 1)
     # battery input and the two bucks
     zone(board, "VBAT", pcbnew.In2_Cu, [(90, i), (W - i, i), (W - i, H - i), (90, H - i)], 1)
+    # expansion and Qwiic headers in the bottom-right corner: a 5V_LOGIC island over the VBAT region
+    zone(board, "5V_LOGIC", pcbnew.In2_Cu, [(90.0, 77.5), (117.0, 77.5), (117.0, H - i), (90.0, H - i)], 2)
+    # J18 (3.3 V I2C/sensor header) sits over the MCU_5V region; an arm of the 3V3 plane reaches its 3V3 pins
+    # (through-hole, so they join the plane directly) along the bottom edge, where no via fits between the
+    # expansion lines and the board edge
+    zone(board, "3V3", pcbnew.In2_Cu, [(47.0, 83.4), (49.8, 83.4), (49.8, 93.3), (61.0, 93.3), (61.0, H - i), (47.0, H - i)], 2)
 
 
 def pours(board):
@@ -315,7 +344,10 @@ def pours(board):
     zone(board, "GND", pcbnew.B_Cu, outline, 0)
     zone(board, "GND", pcbnew.F_Cu, outline, 0)
     zone(board, "VBAT_IN", pcbnew.F_Cu, box_around(board, [("J1", "VBAT_IN"), ("F1", "VBAT_IN")]), 5, thermal=False)
-    zone(board, "VBAT_F", pcbnew.F_Cu, box_around(board, [("F1", "VBAT_F"), ("Q1", "VBAT_F")], 1.5), 4, thermal=False)
+    # fuse to shunt, and shunt to the reverse-polarity FET: the shunt R57 splits the old VBAT_F pour
+    zone(board, "VBAT_F", pcbnew.F_Cu, [(102.03, 5.11), (108.6, 5.11), (108.6, 12.8), (116.0, 12.8),
+                                       (116.0, 15.2), (102.03, 15.2)], 4, thermal=False)
+    zone(board, "VBAT_SH", pcbnew.F_Cu, [(104.0, 16.4), (116.0, 16.4), (116.0, 24.4), (104.0, 24.4)], 4, thermal=False)
     zone(board, "VBAT", pcbnew.F_Cu, box_around(board, [("Q1", "VBAT"), ("C1", "VBAT"), ("C2", "VBAT")], 1.5), 3, thermal=False)
     zone(board, "5V_JET", pcbnew.F_Cu, box_around(board, [("L1", "5V_JET"), ("J2", "5V_JET")], 1.5), 3, thermal=False)
     # rev B: VBAT copper along the motor-driver row (between the drivers and the trunk), so each
@@ -323,6 +355,18 @@ def pours(board):
     zone(board, "VBAT", pcbnew.F_Cu, [(5.0, 23.0), (90.0, 23.0), (90.0, 35.2), (5.0, 35.2)], 2, thermal=False)
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())
+
+
+def narrow_branches(board):
+    """The router lays every 5V_JET track at the rail width (1.0 mm), including the branch west of the
+    buck that only feeds test point TP6, which then crowds the VBAT vias by the input. That branch
+    carries no load current: 0.5 mm."""
+    n = 0
+    for t in board.GetTracks():
+        if t.Type() != pcbnew.PCB_VIA_T and t.GetNetname().endswith("5V_JET") \
+                and max(pcbnew.ToMM(t.GetStart().x), pcbnew.ToMM(t.GetEnd().x)) - OX < 108.0:
+            t.SetWidth(pcbnew.FromMM(0.5)); n += 1
+    print("5V_JET test-point branch narrowed:", n, "tracks")
 
 
 def main():
@@ -334,6 +378,8 @@ def main():
             board.Remove(z)
         thermal_vias(board)
         vbat_trunk(board)
+        shunt_sense(board)
+        u14_escapes(board)
         keep = gnd_fanout(board, tie_to_pad(board))
         open(os.path.join(HERE, "work", "gnd_keep.txt"), "w").write(" ".join(keep))
         inner_planes(board)
@@ -345,13 +391,17 @@ def main():
         print("DSN written")
     if stage in ("all", "route"):
         # heap capped so the router cannot starve the machine; GND is left to the pours (strip_gnd)
-        cmd = [JAVA, "-Xmx1500m", "-jar", FREEROUTING, "-de", DSN, "-do", SES, "-mp", os.environ.get("FR_PASSES", "30"), "-mt", "2", "--gui.enabled=false", "--router.optimizer.enabled=false"]
+        cmd = [JAVA, "-Xmx1500m", "-jar", FREEROUTING, "-de", DSN, "-do", SES, "-mp", os.environ.get("FR_PASSES", "30"), "-mt", "2", "--gui.enabled=false", "--router.optimizer.enabled=false",
+               # Freerouting 2.6 tries 6 fallback strategies after stalling and saves only at the very end;
+               # on this board only fanout-retry helped (10 -> 5 unrouted), so run just that one
+               "--router.autorouter.fallback_strategies=" + os.environ.get("FR_FALLBACK", "fanout-retry")]
         print(" ".join(cmd))
         subprocess.run(cmd, check=True)
     if stage == "import":            # take the router's result so far, no pours yet
         board = pcbnew.LoadBoard(PCB)
         if not pcbnew.ImportSpecctraSES(board, SES):
             raise SystemExit("SES import failed")
+        narrow_branches(board)
         pcbnew.SaveBoard(PCB, board)
         print("imported")
     if stage == "cont":              # export the partly routed board so the next router run continues from it

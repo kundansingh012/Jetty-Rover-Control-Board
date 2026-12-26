@@ -11,7 +11,7 @@ items against the part actually ordered.
 | --- | --- |
 | The Arduino Mega's processor as the motor controller | Rev B puts the ATmega2560 on the board with the Mega's pin mapping and bootloader, so the existing firmware and the Arduino IDE work unchanged (rev A was a shield for a plug-in Mega) |
 | Programming and debugging | USB-C with a CH340C USB-serial chip and auto-reset; 6-pin ISP header to burn the bootloader once |
-| 4 geared DC motors with encoders | 4 x TI DRV8874 H-bridges (37 V, 6 A peak, integrated current sense), one 6-pin JST-XH per motor: M-, GND, A, B, 5 V, M+ |
+| 4 geared DC motors with encoders | 4 x TI DRV8874 H-bridges (37 V, 6 A peak, integrated current sense), one 6-pin JST-XH per motor: M-, encoder 5 V, A, B, encoder GND, M+ |
 | On-board IMU | Bosch BMI088 (accelerometer + gyroscope, built for vibrating platforms) at the board's centre area |
 | 5 V outputs, about 10 | 10 x 3-pin ports (GND, 5 V, signal), 5 of them PWM capable |
 | 3.3 V outputs | 2x4 header (4 x 3.3 V, 4 x GND) and a Qwiic connector (3.3 V I2C) |
@@ -23,7 +23,7 @@ items against the part actually ordered.
 
 ```
 4S LiPo 12.8-16.8 V
-  XT60 J1 -> F1 15 A mini blade fuse -> Q1 AOD4185 P-FET (reverse polarity) -> VBAT
+  XT60 J1 -> F1 15 A mini blade fuse -> R57 2 mOhm shunt (U15 INA226) -> Q1 IPD90P04P4L-04 P-FET (reverse polarity) -> VBAT
      VBAT: D1 SMBJ20A TVS, C1 C2 330 uF bulk, D3 status LED, R3/R4 battery sense to A0
      VBAT -> U1 TPS54560B buck  -> 5V_JET   5 V / 5 A  -> J2 screw terminal -> Jetson Nano
      VBAT -> U2 LMR33630A buck  -> 5V_LOGIC 5 V / 3 A  -> encoders, 10 IO ports, PMODE pins
@@ -67,11 +67,16 @@ hard short.
 - **Reverse polarity.** Q1 is a P-channel MOSFET in the positive line, drain to
   the battery, source to the load. With correct polarity the body diode conducts
   first, the gate is pulled to GND through R1 10 k, and the FET turns fully on.
-  D2 (12 V zener) clamps the gate-source voltage below the FET's 20 V rating at
-  16.8 V. With the pack reversed the gate sits at the source voltage, the FET
-  stays off and nothing downstream sees negative voltage. Loss at 6 A typical:
-  I^2 x Rds(on) = 36 x about 0.015 ohm = 0.54 W, spread into the VBAT copper pour.
-  *Check Rds(on) on the AOD4185 datasheet at VGS = -10 V.*
+  D2 (12 V zener) clamps the gate-source voltage at about 12 V, below the FET's
+  16 V rating, at 16.8 V. With the pack reversed the gate sits at the source voltage, the FET
+  stays off and nothing downstream sees negative voltage.
+  Part: Infineon IPD90P04P4L-04, Rds(on) 4.3 mOhm max at VGS -10 V (datasheet).
+  The design review replaced the AOD4185 (15 mOhm max, 23 mOhm at 125 C): its drain
+  tab has only about 78 mm2 of copper (the datasheet's 50 C/W assumes 645 mm2), so
+  at 10 A it would dissipate about 1.7 W and run far too hot. With the new part:
+  8 A -> about 0.4 W, 14.6 A (all four motors at the current limit plus the
+  electronics) -> about 1.4 W hot. Sustained four-motor stall should still be cut
+  by firmware within a few seconds (IPROPI on A1-A4).
 - **TVS.** D1 SMBJ20A (20 V stand-off, above the 16.8 V full pack) sits after
   Q1, so a reversed pack does not forward-bias it and blow the fuse. It clamps
   inductive spikes from the motors and hot-plug ringing on the battery leads.
@@ -81,6 +86,11 @@ hard short.
 - **Battery sense.** R3 100 k / R4 22 k: 16.8 V x 22 / 122 = 3.03 V at A0, 4.9 mV
   per ADC step = 27 mV of battery voltage per step. C3 100 nF filters motor noise.
   Firmware: `vbat = adc * 5.0 / 1023 * 122 / 22`.
+- **Battery current.** U15 INA226 measures the drop across R57, a 2 mOhm 2 W 2512 shunt between
+  the fuse and Q1, so it sees every amp the board draws (motors, both bucks). 30 mV at the 15 A
+  fuse rating, inside the INA226's 81.92 mV range; 0.45 W in the shunt at 15 A. Kelvin sense lines
+  run from inside the shunt pads to IN+/IN-, VBUS reads the battery voltage. 3.3 V I2C at 0x40.
+  Current LSB 1.25 mA (2.5 uV / 2 mOhm), so a calibrated reading is good to a few mA.
 
 ## 4. Jetson rail: TPS54560B, 5 V / 5 A
 
@@ -95,7 +105,16 @@ recalculated for a 12.8-16.8 V input.
   The Jetson rail starts at 11.5 V and stops at 10.5 V (2.6 V per cell).
 - Inductor: ripple at 16.8 V in, D = 5 / 16.8 = 0.30:
   dI = (16.8 - 5) x 0.30 / (6.8 uH x 400 kHz) = 1.29 A (26 % of 5 A); peak 5.65 A.
-  L1 SRR1260-6R8Y, 12 x 12 mm shielded. *Confirm Isat >= 7 A on the ordered part.*
+  L1 Bourns SRP1265A-6R8M, 13.5 x 12.5 mm shielded: Isat 18 A, 9.5 mOhm typ (datasheet). It replaced
+  the SRR1260-6R8Y (Isat 7.8 A), which JLCPCB does not stock. Its pads are 1.6 mm wider, so L1 is turned
+  90 degrees: SW_JET pad on top, 5V_JET pad on the existing output track below (scripts/l1_swap.py).
+- Layer changes on high-current nets (scripts/via_stitch.py): a 0.4 mm via carries about 2 A, so the
+  switch nodes (up to 5.7 A peak) use 4 vias in parallel, the motor outputs 2 where they fit.
+- Battery path (scripts/batt_path.py): J1 sits right of the fuse holder but the holder's input pins are on
+  its left, so the battery current passes the fuse output pins. A strip along the top edge on F.Cu and B.Cu
+  (5 mm at its narrowest) carries it; the fuse output pour to the shunt is 2.8 mm at its narrowest.
+  IPC-2221, 2 oz outer: about 40 C rise at 15 A (the fuse rating) in the 2.8 mm neck, which is only a few
+  mm long; about 15 C at a realistic 8 A.
 - Catch diode D4 B560C (60 V, 5 A, SMC): at a 2 A typical Jetson load the loss
   is about (1 - D) x I x Vf = 0.7 x 2 x 0.5 = 0.7 W.
 - Output: 3 x 47 uF 10 V X5R 1210 (the TI example's 87 uF after DC-bias derating).
@@ -131,8 +150,13 @@ Per TI DRV8874 datasheet (SLVSF66A):
   This protects the gearmotors and the 3 A JST-XH contacts.
 - **Current sense to the MCU.** IPROPI voltage = 0.81 V per amp, read on A1..A4:
   `amps = adc * 5.0 / 1023 / 0.81`. At ITRIP the pin sits at 2.48 V.
-- **IMODE** 20 k to GND = quad level 2: cycle-by-cycle chopping, automatic retry
-  after over-current (nFAULT pulses low).
+- **IMODE** 0 ohm to GND = quad level 1: fixed off-time chopping (the bridge
+  turns back on by itself 25 us after each trip), automatic retry after
+  over-current; nFAULT reports over-current only. Changed in the design review
+  from 20 k (cycle-by-cycle): the datasheet notes cycle-by-cycle does not support
+  100 % duty, so at analogWrite(255) a start-up current spike would leave the
+  motor braked until the next command. The footprint keeps a resistor, so 20 k
+  (or 62 k, latched off) can still be fitted. Stall is read from IPROPI instead.
 - **nSLEEP** shared on D26 with a 100 k pull-down: the drivers stay asleep and
   the motors stay off while the MCU boots, resets or is being programmed.
 - **nFAULT** open-drain, 10 k pull-up to MCU_5V, one pin per driver (D22-D25).
@@ -143,7 +167,10 @@ Per TI DRV8874 datasheet (SLVSF66A):
 
 ## 8. Encoders
 
-6-pin JST-XH per motor: 1 M- (OUT2), 2 GND, 3 A, 4 B, 5 5 V, 6 M+ (OUT1). A and B have 10 k
+6-pin JST-XH per motor: 1 M- (OUT2), 2 encoder 5 V, 3 A, 4 B, 5 encoder GND, 6 M+ (OUT1).
+This is the order the maker's cable delivers (it reverses the motor header's own numbering);
+rev B as first drawn had pins 2 and 5 the other way round, which would have reversed the
+encoder supply. Found in the 2026-12-26 review from the maker's wiring picture. A and B have 10 k
 pull-ups to MCU_5V, so open-collector and push-pull Hall encoders both
 work. Channel A goes to an external-interrupt pin (D2, D3, D18, D19, the same
 pins the current firmware uses), channel B to a pin-change pin (A8..A11), which
@@ -160,6 +187,9 @@ Note D18/D19 are also Serial1. The Jetson link therefore uses Serial3 (D14/D15).
   are left unconnected as the datasheet requires.
 - Placed away from the switching regulators and the motor drivers, next to the
   microcontroller near the middle of the board.
+- Axes, printed on the silkscreen under U11 (datasheet section 8.3, Figure 12, with
+  pin 1 at top left as in Figure 6): +X towards the motor connector edge, +Y towards
+  the USB edge, +Z up out of the board. Accelerometer and gyroscope share them.
 - I2C 3.3 V <-> 5 V: PCA9306 with VREF2/EN tied together and 200 k to 5 V, as in
   the PCA9306 datasheet's standard set-up. 4.7 k pull-ups on both sides.
 - IMU interrupts and the Jetson UART use TXS0102 auto-direction shifters
@@ -223,7 +253,11 @@ board after adding nSLEEP (D26 high) at start-up.
   open. In1.Cu is now an unbroken GND plane under everything (return path for the motor PWM and
   the buck switching currents, and the thermal path for the DRV8874 exposed pads), and In2.Cu is
   split into rail regions under the parts each feeds: 5V_LOGIC under the drivers and connectors,
-  MCU_5V under the MCU / USB corner, 3V3 under the sensors and level shifters, VBAT under the bucks.
+  MCU_5V under the MCU / USB corner, 3V3 under the sensors and level shifters, VBAT under the bucks,
+  and a 5V_LOGIC island under the expansion headers in the bottom-right corner.
+- Every unused MCU pin is on a header (J22 2x10, J23 Serial2, J24 analog) in the bottom-right
+  corner, with two more Qwiic connectors (J25 on the right edge, J26 on the bottom edge). J22's pin
+  order follows the pins around the chip so the tracks run side by side.
 - The DRV8874s are turned 180 degrees so OUT1/OUT2 face the motor connector and IN/nFAULT/IPROPI
   face the MCU; motor connector pin 1 is OUT2 (M-) and pin 6 is OUT1 (M+), so no output crosses.
 - Power enters top right: XT60, fuse, FET and bulk capacitors in one corner, so

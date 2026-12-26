@@ -9,7 +9,7 @@ Pins not listed get a no-connect flag.
 PROJECT = "jetty-control-board"
 TITLE = "Jetty rover control and power board"
 REV = "B"
-DATE = "2026-12-25"
+DATE = "2026-12-26"
 
 SHEETS = [
     ("power", "Power", "Battery input, protection, 5 V Jetson buck, 5 V logic buck, 3.3 V LDO"),
@@ -20,6 +20,7 @@ SHEETS = [
 ]
 
 FP = {
+    "DCU": "rover:VSSOP-8_2.3x2mm_P0.5mm_TI_DCU",   # TI DCU0008A land pattern (0.30 mm pads)
     "R": "Resistor_SMD:R_0603_1608Metric",
     "C": "Capacitor_SMD:C_0603_1608Metric",
     "C0805": "Capacitor_SMD:C_0805_2012Metric",
@@ -64,12 +65,12 @@ def TP(net, sheet, block):
 # ---------------------------------------------------------------- power
 S = "power"
 part("J", "Connector_Generic:Conn_01x02", "XT60 battery 4S", "Connector_AMASS:AMASS_XT60-M_1x02_P7.20mm_Vertical",
-     S, "input", {"1": "VBAT_IN", "2": "GND"}, MPN="XT60-M")
+     S, "input", {"1": "GND", "2": "VBAT_IN"}, MPN="XT60-M")   # pin 1 = chamfered end = negative (XT60 convention: square end +)
 part("F", "Device:Fuse", "15A mini blade", "Fuse:Fuseholder_Blade_Mini_Keystone_3568",
      S, "input", {"1": "VBAT_IN", "2": "VBAT_F"}, MPN="Keystone 3568 + 15 A ATM fuse")
 part("D", "Device:D_Zener", "SMBJ20A", "Diode_SMD:D_SMB", S, "input", {"1": "VBAT", "2": "GND"}, MPN="SMBJ20A")
-part("Q", "Transistor_FET:Q_PMOS_GDS", "AOD4185", "Package_TO_SOT_SMD:TO-252-2", S, "input",
-     {"G": "Q1_G", "D": "VBAT_F", "S": "VBAT"}, MPN="AOD4185")
+part("Q", "Transistor_FET:Q_PMOS_GDS", "IPD90P04P4L-04", "Package_TO_SOT_SMD:TO-252-2", S, "input",
+     {"G": "Q1_G", "D": "VBAT_SH", "S": "VBAT"}, MPN="IPD90P04P4L-04")   # 4.3 mOhm (was AOD4185, 15 mOhm: too hot at 10 A+); review item 3: current shunt R57 sits between F1 and Q1
 part("D", "Device:D_Zener", "BZT52C12", "Diode_SMD:D_SOD-123", S, "input", {"1": "VBAT", "2": "Q1_G"}, MPN="BZT52C12")
 R("10k", "Q1_G", "GND", S, "input")
 part("C", "Device:C_Polarized", "330uF 35V", FP["CP10"], S, "input", {"1": "VBAT", "2": "GND"})
@@ -92,7 +93,7 @@ R("33.2k 1%", "U1_EN", "GND", S, B)
 R("243k 1%", "U1_RT", "GND", S, B)
 C("100nF", "U1_BOOT", "SW_JET", S, B)
 part("D", "Device:D_Schottky", "B560C", "Diode_SMD:D_SMC", S, B, {"1": "SW_JET", "2": "GND"}, MPN="B560C-13-F")
-part("L", "Device:L", "6.8uH 7.8A", "Inductor_SMD:L_Bourns_SRR1260", S, B, {"1": "SW_JET", "2": "5V_JET"}, MPN="SRR1260-6R8Y")
+part("L", "Device:L", "6.8uH 11.5A", "rover:L_Bourns_SRP1265A", S, B, {"1": "SW_JET", "2": "5V_JET"}, MPN="SRP1265A-6R8M")
 for _ in range(3):
     C("47uF 10V", "5V_JET", "GND", S, B, fp=FP["C1210"])
 R("53.6k 1%", "5V_JET", "U1_FB", S, B)
@@ -155,11 +156,13 @@ for m, pos, *_ in MOTORS:
     C("10uF 50V", "VBAT", "GND", S, B, fp=FP["C1210"])
     C("100nF 16V", p + "VCP", "VBAT", S, B)
     C("22nF 50V", p + "CPH", p + "CPL", S, B)
-    R("20k", p + "IMODE", "GND", S, B)
+    R("0R", p + "IMODE", "GND", S, B)   # IMODE = GND: fixed off-time chopping, works at 100 % duty (review)
     R("1.8k 1%", p + "IPROPI", "GND", S, B)
     R("10k", p + "NFAULT", "MCU_5V", S, B)
     part("J", "Connector_Generic:Conn_01x06", f"Motor {m} ({pos})", "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical",
-         S, B, {"1": p + "OUT2", "2": "GND", "3": f"ENC{m}_A", "4": f"ENC{m}_B", "5": "5V_LOGIC", "6": p + "OUT1"})  # rev B: OUT2 on pin 1 so the turned driver needs no crossover
+         S, B, {"1": p + "OUT2", "2": "5V_LOGIC", "3": f"ENC{m}_A", "4": f"ENC{m}_B", "5": "GND", "6": p + "OUT1"})
+    # rev B: OUT2 on pin 1 so the turned driver needs no crossover. Review item 7: pins 2 and 5 follow the
+    # motor's cable as it arrives at the board (pin 2 encoder supply, pin 5 encoder GND; images/motor-encoder-pinout.png)
     R("10k", f"ENC{m}_A", "MCU_5V", S, B)
     R("10k", f"ENC{m}_B", "MCU_5V", S, B)
 
@@ -198,6 +201,13 @@ for m, pos, in1, in2, ea, eb, nf, ip in MOTORS:
 IO5 = ["A5", "A6", "D4", "D9", "D10", "D13", "D47", "D45", "D43", "D42"]   # rev B: ordered as they leave the MCU; D42 D43 D47 replace A7 A14 A15
 for pin in IO5:
     uses[pin] = f"IO_{pin}"
+# J22 order follows the pins around the chip (bottom edge left to right, then right edge bottom to top,
+# then D53 from the left edge), so the tracks to the header run side by side instead of crossing
+EXP_D = ["D49", "D48", "D38", "D41", "D40", "D37", "D36", "D35", "D34", "D33", "D32", "D31", "D30", "D39", "D29", "D53"]
+EXP_A = ["A7", "A14", "A15"]
+for pin in EXP_D + EXP_A:                 # review item 2: every spare pin reaches a header
+    uses[pin] = f"EXP_{pin}"
+uses.update({"D16": "SER2_TX", "D17": "SER2_RX"})
 mcu_pins = {ARDUINO[k]: v for k, v in uses.items()}
 mcu_pins.update({"VCC": "MCU_5V", "GND": "GND", "AVCC": "AVCC", "AREF": "AREF", "~{RESET}": "MCU_RST",
                  "XTAL1": "XTAL1", "XTAL2": "XTAL2"})
@@ -277,7 +287,7 @@ R("10k", "IMU_SDO1", "GND", S, B)
 R("10k", "IMU_SDO2", "GND", S, B)
 
 B = "i2c"
-part("U", "Interface:PCA9306DC", "PCA9306", None, S, B,
+part("U", "Interface:PCA9306DC", "PCA9306", FP["DCU"], S, B,
      {"GND": "GND", "VREF1": "3V3", "SCL1": "I2C_SCL_3V3", "SDA1": "I2C_SDA_3V3",
       "SDA2": "I2C_SDA_5V", "SCL2": "I2C_SCL_5V", "VREF2": "PCA_VREF2", "EN": "PCA_VREF2"}, MPN="PCA9306DCUR")
 R("200k", "MCU_5V", "PCA_VREF2", S, B)
@@ -290,12 +300,12 @@ part("J", "Connector_Generic:Conn_01x04", "Qwiic 3V3 I2C", "Connector_JST:JST_SH
      S, B, {"1": "GND", "2": "3V3", "3": "I2C_SDA_3V3", "4": "I2C_SCL_3V3"})
 
 B = "shift"
-part("U", "Logic_LevelTranslator:TXS0102DCU", "TXS0102", None, S, B,
+part("U", "Logic_LevelTranslator:TXS0102DCU", "TXS0102", FP["DCU"], S, B,
      {"VCCA": "3V3", "VCCB": "MCU_5V", "GND": "GND", "OE": "3V3",
       "A1": "IMU_INT1", "B1": "IMU_INT1_5V", "A2": "IMU_INT3", "B2": "IMU_INT3_5V"}, MPN="TXS0102DCUR")
 C("100nF", "3V3", "GND", S, B)
 C("100nF", "MCU_5V", "GND", S, B)
-part("U", "Logic_LevelTranslator:TXS0102DCU", "TXS0102", None, S, B,
+part("U", "Logic_LevelTranslator:TXS0102DCU", "TXS0102", FP["DCU"], S, B,
      {"VCCA": "3V3", "VCCB": "MCU_5V", "GND": "GND", "OE": "3V3",
       "A1": "JET_RX", "B1": "UART_TX_5V", "A2": "JET_TX", "B2": "UART_RX_5V"}, MPN="TXS0102DCUR")
 C("100nF", "3V3", "GND", S, B)
@@ -308,6 +318,36 @@ for n in ["I2C_SDA_5V", "I2C_SCL_5V", "I2C_SDA_3V3", "I2C_SCL_3V3", "IMU_INT1", 
 for _ in range(2):
     TP("GND", S, "tp")
 
+# ---------------------------------------------------------------- review changes (2026-12-26)
+# Added at the end so every earlier reference designator keeps its number.
+
+# Item 3: battery current monitor. INA226 on the 3.3 V I2C bus at 0x40 (A0 = A1 = GND), 2 milliohm shunt
+# between the fuse and the reverse-polarity FET: 30 mV at the 15 A fuse rating (INA226 range 81.92 mV), 0.45 W.
+S, B = "power", "imon"
+R("2mR 1% 2W", "VBAT_F", "VBAT_SH", S, B, fp="Resistor_SMD:R_2512_6332Metric")
+part("U", "Sensor_Energy:INA226", "INA226", "Package_SO:TSSOP-10_3x3mm_P0.5mm", S, B,
+     {"1": "GND", "2": "GND", "4": "I2C_SDA_3V3", "5": "I2C_SCL_3V3", "6": "3V3", "7": "GND",
+      "8": "VBAT_SH", "9": "VBAT_SH", "10": "VBAT_F"}, MPN="INA226AIDGSR")
+C("100nF", "3V3", "GND", S, B)
+TP("VBAT_SH", S, B)
+
+# Item 2: expansion headers for the spare ATmega2560 pins, 5 V and GND beside the signals.
+S, B = "mcu", "expansion"
+exp = {"1": "5V_LOGIC", "2": "GND", "19": "5V_LOGIC", "20": "GND"}
+exp.update({str(3 + i): f"EXP_{pin}" for i, pin in enumerate(EXP_D)})
+part("J", "Connector_Generic:Conn_02x10_Odd_Even", "Expansion D29-D41 D48 D49 D53",
+     "Connector_PinHeader_2.54mm:PinHeader_2x10_P2.54mm_Vertical", S, B, exp)
+part("J", "Connector_Generic:Conn_01x04", "Serial2 5V", "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+     S, B, {"1": "GND", "2": "5V_LOGIC", "3": "SER2_TX", "4": "SER2_RX"})
+part("J", "Connector_Generic:Conn_01x05", "Analog A7 A14 A15", "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
+     S, B, {"1": "GND", "2": "5V_LOGIC", "3": "EXP_A7", "4": "EXP_A14", "5": "EXP_A15"})
+
+# Item 4: two more Qwiic connectors in parallel with J20.
+S, B = "sensors", "qwiic"
+for _ in range(2):
+    part("J", "Connector_Generic:Conn_01x04", "Qwiic 3V3 I2C", "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
+         S, B, {"1": "GND", "2": "3V3", "3": "I2C_SDA_3V3", "4": "I2C_SCL_3V3"})
+
 # Rails that need a PWR_FLAG for ERC (driven only by passives or connectors)
-PWR_FLAGS = {"power": ["VBAT_IN", "GND", "VBAT", "VBAT_F", "5V_JET", "5V_LOGIC", "MCU_5V"], "sensors": ["PCA_VREF2"],
+PWR_FLAGS = {"power": ["VBAT_IN", "GND", "VBAT", "VBAT_F", "VBAT_SH", "5V_JET", "5V_LOGIC", "MCU_5V"], "sensors": ["PCA_VREF2"],
              "mcu": ["AVCC"], "usb": ["VBUS", "VBUS_F"]}

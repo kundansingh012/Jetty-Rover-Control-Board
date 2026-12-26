@@ -37,7 +37,7 @@ Stop at the first failure, find the cause (section 7) before powering further.
 
 ### 3.1 Visual
 
-- Polarity: D1, D2, D4, D7, D9, D12, C1, C2, LEDs D3/D5/D6/D8/D10/D11/D13, Q1, the XT60 J1.
+- Polarity: D1, D2, D4, D7, D9, D12, C1, C2, LEDs D3/D5/D6/D8/D10/D11/D13, Q1, the XT60 J1 (its chamfered end must sit on the "-" mark, and the battery lead's red wire must meet the "+" contact: check with a meter before the first plug-in).
 - Pin 1 of U1-U14. U8 (ATmega2560, TQFP-100, 0.5 mm pitch): inspect all four
   sides under magnification for bridges and lifted pins.
 - DRV8874 and TPS54560B exposed pads soldered (fillet from the side, or X-ray).
@@ -138,7 +138,8 @@ Battery or bench supply disconnected unless the step says otherwise.
 ### 4.1 Set-up
 
 - USB-C to the laptop (programming and serial monitor).
-- 4 motors on J3-J6, wheels off the ground.
+- 4 motors on J3-J6, wheels off the ground. Before the first plug-in, check each motor cable with a
+  continuity tester: board pin 2 must beep to the encoder's + wire, pin 5 to its GND wire.
 - Jumper J21 pin 2 to pin 3 (UART loopback).
 - Supply 14.8 V, current limit 5 A.
 - Upload `test/fct_jetty_board/fct_jetty_board.ino` over USB-C, serial monitor 115200 baud.
@@ -164,10 +165,12 @@ confirms the 16 MHz clock (UART timing).
 | ID | Check | Pass condition |
 | --- | --- | --- |
 | F9 | Each 5 V IO port J8-J17 | 5 V on pin 2; a servo or LED on pin 3 responds to `analogWrite` / `digitalWrite` on its Arduino pin |
-| F10 | 3.3 V header J18 and Qwiic J20 | 3.3 V on every odd pin of J18; a Qwiic sensor answers an I2C scan |
+| F10 | 3.3 V header J18 and Qwiic J20, J25, J26 | 3.3 V on every odd pin of J18; a Qwiic sensor answers an I2C scan on each port |
 | F11 | Current limit | stall one wheel by hand at 100 % duty: IPROPI TP reads about 2.5 V (3.1 A), nFAULT stays high (chopping, not a fault) |
 | F12 | Reset | SW1 restarts the MCU, the drivers go to sleep during reset (TP16 low) |
 | F13 | USB and battery together | unplug and replug the battery with USB connected: the serial port stays open, no reset |
+| F14 | Battery current monitor U15 | I2C scan shows 0x40; with one motor running, the INA226 current matches the bench supply's meter within 50 mA; bus voltage within 0.1 V of the supply (TP68 is VBAT_SH, the shunt's low side) |
+| F15 | Expansion headers J22-J24 | 5 V on J22 pins 1 / 19, J23 pin 2, J24 pin 2; each signal pin toggles with `digitalWrite` on its Arduino pin (pin-map.md); Serial2 loopback J23 pins 3-4 |
 | F14 | Jetson Nano | power the Jetson from J2 (barrel plug lead) with the J48 jumper fitted; it boots and `dmesg` shows no over-current or under-voltage messages; TP6 stays above 4.85 V while the motors start |
 | F15 | System | rover firmware with `digitalWrite(26, HIGH)` added runs the lane-following demo |
 
@@ -248,7 +251,7 @@ the layout), for a bed-of-nails fixture or a flying-probe program.
 | Burn Bootloader works, uploads fail | auto-reset: C52, D9 fitted backwards; R48 / R49 swapped; wrong board in the IDE |
 | Garbled serial text | crystal Y1 not oscillating (C48 / C49 values), CKDIV8 fuse still set (burn the bootloader again) |
 | nFAULT low after wake | DRV8874 exposed pad not soldered (thermal shutdown) or VCP / CPH-CPL capacitors missing |
-| Encoder count 0 | encoder 5 V (connector pin 5), cable order, pull-up resistor |
+| Encoder count 0 | encoder 5 V (connector pin 2), cable order, pull-up resistor |
 | Encoder count wrong sign | swap A / B in firmware or swap motor leads |
 | IMU ID read fails | PCA9306 VREF2 resistor R52, pull-ups R53-R56, SDO straps R50 / R51 |
 | UART loopback fails | TXS0102 U14 OE pin (must be 3.3 V), jumper on the wrong pins |

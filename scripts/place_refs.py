@@ -85,6 +85,9 @@ for fp in b.GetFootprints():
 own = []
 for d in b.GetDrawings():
     if isinstance(d, pcbnew.PCB_TEXT) and d.GetLayer() == pcbnew.F_SilkS:
+        g = d.GetParentGroup()
+        if g is not None and g.GetName() == "review_silk":
+            continue                     # block names and IMU axis marks are placed by silk.py
         start = d.GetPosition()
         others = [o for o in blockers[pcbnew.F_SilkS]]
         for fp in b.GetFootprints():

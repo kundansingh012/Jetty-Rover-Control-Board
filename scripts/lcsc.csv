@@ -1,0 +1,90 @@
+Comment,Footprint,LCSC,Part,Note
+SMBJ20A,D_SMB,C19077575,SMBJ20A (hongjiacheng),Preferred: no setup fee
+IPD90P04P4L-04,TO-252-2,C3289172,IPD90P04P4L04ATMA2 (Infineon),
+BZT52C12,D_SOD-123,C19077410,BZT52C12 (hongjiacheng),Preferred
+10k,R_0603_1608Metric,C25804,0603WAF1002T5E,Basic
+330uF 35V,CP_Elec_10x10.5,C19606,RVT1V331M1010 (Honor) 35 V 10x10.5,
+4.7k,R_0603_1608Metric,C23162,0603WAF4701T5E,Basic
+red,LED_0603_1608Metric,C2286,KT-0603R,Basic
+100k,R_0603_1608Metric,C25803,0603WAF1003T5E,Basic
+22k,R_0603_1608Metric,C31850,0603WAF2202T5E,Basic
+100nF,C_0603_1608Metric,C14663,CC0603KRX7R9BB104 50 V X7R,Basic
+TPS54560B,Texas_R-PDSO-G8_EP2.95x4.9mm_Mask2.4x3.1mm,C1850354,TPS54560BDDAR (TI),
+4.7uF 50V,C_1210_3225Metric,C381466,FS32X475K101EGG 100 V X7R,
+100nF 50V,C_0603_1608Metric,C14663,CC0603KRX7R9BB104 50 V X7R,Basic
+294k 1%,R_0603_1608Metric,C2999562,FRC0603F2943TS,
+33.2k 1%,R_0603_1608Metric,C2933200,FRC0603F3322TS,
+243k 1%,R_0603_1608Metric,C7467321,FRC0603F2433TS,
+B560C,D_SMC,C85100,B560C-13-F (Diodes Inc),
+6.8uH 11.5A,L_Bourns_SRP1265A,C2041326,SRP1265A-6R8M (Bourns) Isat 18 A,Replaces SRR1260-6R8Y (not stocked); project footprint per Bourns layout
+47uF 10V,C_1210_3225Metric,C77101,GRM32ER61C476KE15L 16 V X5R,
+53.6k 1%,R_0603_1608Metric,C2930115,FRC0603F5362TS,
+10.2k 1%,R_0603_1608Metric,C2933125,FRC0603F1022TS,
+16.9k,R_0603_1608Metric,C2933158,FRC0603F1692TS,
+4.7nF,C_0603_1608Metric,C53987,0603B472K500NT,Basic
+47pF,C_0603_1608Metric,C1671,CL10C470JB8NNNC C0G,Basic
+"Jetson 5V out","TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C8465,WJ500V-5.08-2P,Through-hole
+1k,R_0603_1608Metric,C21190,0603WAF1001T5E,Basic
+green,LED_0603_1608Metric,C965804,XL-1608UGC-04,No Basic green 0603 in stock
+LMR33630A,Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias,C841384,LMR33630ADDAR (TI),
+10uF 50V,C_1210_3225Metric,C337485,UMK325AB7106KM-P 50 V X7R,
+220nF 50V,C_0603_1608Metric,C344195,TCC0603X7R224K500CT,
+12k,R_0603_1608Metric,C22790,0603WAF1202T5E,Basic
+1uF,C_0603_1608Metric,C15849,CL10A105KB8NNNC 50 V,Basic
+8.2uH 3.9A,L_Bourns-SRN8040_8x8.15mm,C2041695,SRN8040-8R2Y (Bourns),
+22uF 10V,C_1206_3216Metric,C12891,CL31A226KAHNNNE 25 V X5R,Basic
+100k 1%,R_0603_1608Metric,C25803,0603WAF1003T5E,Basic
+24.9k 1%,R_0603_1608Metric,C25962,0603WAF2492T5E,
+SS34,D_SMA,C8678,SS34 (MDD),Basic
+AMS1117-3.3,SOT-223-3_TabPin2,C6186,AMS1117-3.3 (AMS),Basic
+10uF,C_0805_2012Metric,C15850,CL21A106KAYNNNE 25 V,Basic
+22uF,C_1206_3216Metric,C12891,CL31A226KAHNNNE 25 V X5R,Basic
+DRV8874,HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.46x2.31mm,C1855818,DRV8874PWPR (TI),In stock (was matched to a pre-order automotive part)
+100nF 16V,C_0603_1608Metric,C14663,CC0603KRX7R9BB104 50 V X7R,Basic
+22nF 50V,C_0603_1608Metric,C21122,CL10B223KB8NNNC,Basic
+0R,R_0603_1608Metric,C21189,0603WAF0000T5E,Basic
+1.8k 1%,R_0603_1608Metric,C4177,0603WAF1801T5E,Basic
+Motor A (BL),JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical,C144397,B6B-XH-A(LF)(SN) (JST),Through-hole
+Motor B (FL),JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical,C144397,B6B-XH-A(LF)(SN) (JST),Through-hole
+Motor C (FR),JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical,C144397,B6B-XH-A(LF)(SN) (JST),Through-hole
+Motor D (BR),JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical,C144397,B6B-XH-A(LF)(SN) (JST),Through-hole
+10k 1%,R_0603_1608Metric,C25804,0603WAF1002T5E,Basic
+30k 1%,R_0603_1608Metric,C22984,0603WAF3002T5E,Basic
+ATmega2560-16AU,TQFP-100_14x14mm_P0.5mm,C22460,ATMEGA2560-16AU (Microchip),
+600R@100MHz,L_0603_1608Metric,C1002,GZ1608D601TF 600 ohm at 100 MHz,Basic (BLM18PG601SN1D not stocked)
+16MHz,Crystal_SMD_3225-4Pin_3.2x2.5mm,C12668,X322516MOB4SI (YXC) 16 MHz CL 12 pF 20 ppm,
+18pF,C_0603_1608Metric,C1647,CL10C180JB8NNNC C0G,Basic
+1N4148W,D_SOD-123,C81598,1N4148W (Semtech),Basic
+Reset,SW_SPST_TL3342,C116647,SKQGADE010 (Alps),TL3342 out of stock; Alps SKQG pads within 0.05 mm of the TL3342 footprint
+USB-C,USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,C3020560,USB4105-GF-A (GCT),
+5.1k,R_0603_1608Metric,C23186,0603WAF5101T5E,Basic
+USBLC6-2SC6,SOT-23-6,C7519,USBLC6-2SC6 (ST),
+500mA,Fuse_1206_3216Metric,C43379,SMD1206P050TF/13.2 500 mA hold,
+SS14,D_SMA,C2480,SS14 (MDD),Basic
+CH340C,SOIC-16_3.9x9.9mm_P1.27mm,C84681,CH340C (WCH),In stock: no minimum order
+BMI088,Bosch_LGA-16_4.5x3mm_P0.5mm_LayoutBorder7x1y_ClockwisePinNumbering,C194919,BMI088 (Bosch),
+PCA9306,VSSOP-8_2.3x2mm_P0.5mm_TI_DCU,C33196,PCA9306DCUR (TI),
+200k,R_0603_1608Metric,C25811,0603WAF2003T5E,Basic
+Qwiic 3V3 I2C,JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,C160404,SM04B-SRSS-TB(LF)(SN) (JST),
+TXS0102,VSSOP-8_2.3x2mm_P0.5mm_TI_DCU,C53434,TXS0102DCUR (TI),
+2mR 1% 2W,R_2512_6332Metric,C2994640,HoLLR2512-3W-2mR-1% 3 W,
+INA226,TSSOP-10_3x3mm_P0.5mm,C49851,INA226AIDGSR (TI),
+blue,LED_0603_1608Metric,C965807,XL-1608UBC-04,No Basic blue 0603 in stock
+XT60 battery 4S,AMASS_XT60-M_1x02_P7.20mm_Vertical,C98733,XT60-M (Amass),Through-hole; JLCPCB Standard assembly solders it
+ISP,PinHeader_2x03_P2.54mm_Vertical,C492420,PZ254V-12-6P (XFCN),Through-hole male header; JLCPCB Standard assembly solders it
+5V IO A5,PinHeader_1x03_P2.54mm_Vertical,C2937625,PZ254V-11-03P (XFCN),Through-hole male header; JLCPCB Standard assembly solders it
+5V IO A6,PinHeader_1x03_P2.54mm_Vertical,C2937625,PZ254V-11-03P (XFCN),Through-hole male header; JLCPCB Standard assembly solders it
+5V IO D4,PinHeader_1x03_P2.54mm_Vertical,C2937625,PZ254V-11-03P (XFCN),Through-hole male header; JLCPCB Standard assembly solders it
+5V IO D9,PinHeader_1x03_P2.54mm_Vertical,C2937625,PZ254V-11-03P (XFCN),Through-hole male header; JLCPCB Standard assembly solders it
+5V IO D10,PinHeader_1x03_P2.54mm_Vertical,C2937625,PZ254V-11-03P (XFCN),Through-hole male header; JLCPCB Standard assembly solders it
+5V IO D13,PinHeader_1x03_P2.54mm_Vertical,C2937625,PZ254V-11-03P (XFCN),Through-hole male header; JLCPCB Standard assembly solders it
+5V IO D47,PinHeader_1x03_P2.54mm_Vertical,C2937625,PZ254V-11-03P (XFCN),Through-hole male header; JLCPCB Standard assembly solders it
+5V IO D45,PinHeader_1x03_P2.54mm_Vertical,C2937625,PZ254V-11-03P (XFCN),Through-hole male header; JLCPCB Standard assembly solders it
+5V IO D43,PinHeader_1x03_P2.54mm_Vertical,C2937625,PZ254V-11-03P (XFCN),Through-hole male header; JLCPCB Standard assembly solders it
+5V IO D42,PinHeader_1x03_P2.54mm_Vertical,C2937625,PZ254V-11-03P (XFCN),Through-hole male header; JLCPCB Standard assembly solders it
+3V3 out x4,PinHeader_2x04_P2.54mm_Vertical,C492421,PZ254V-12-8P (XFCN),Through-hole male header; JLCPCB Standard assembly solders it
+Jetson UART 3V3,PinHeader_1x03_P2.54mm_Vertical,C2937625,PZ254V-11-03P (XFCN),Through-hole male header; JLCPCB Standard assembly solders it
+Expansion D29-D41 D48 D49 D53,PinHeader_2x10_P2.54mm_Vertical,C492427,PZ254V-12-20P (XFCN),Through-hole male header; JLCPCB Standard assembly solders it
+Serial2 5V,PinHeader_1x04_P2.54mm_Vertical,C2691448,PZ254V-11-04P (XFCN),Through-hole male header; JLCPCB Standard assembly solders it
+Analog A7 A14 A15,PinHeader_1x05_P2.54mm_Vertical,C492404,PZ254V-11-05P (XFCN),Through-hole male header; JLCPCB Standard assembly solders it
+15A mini blade,Fuseholder_Blade_Mini_Keystone_3568,C5249699,3568 (Keystone),Holder only (clips); the 15 A mini blade fuse is bought separately and pushed in by hand

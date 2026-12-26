@@ -7,8 +7,8 @@
   "uuid": "34691848-c2eb-53bf-9e85-95a47fda7939",
   "sheet_uuid": "7bef9209-892c-51ea-9951-62eb31154566",
   "pins": {
-   "1": "VBAT_IN",
-   "2": "GND"
+   "1": "GND",
+   "2": "VBAT_IN"
   },
   "props": {
    "MPN": "XT60-M"
@@ -49,18 +49,18 @@
  },
  {
   "ref": "Q1",
-  "value": "AOD4185",
+  "value": "IPD90P04P4L-04",
   "fp": "Package_TO_SOT_SMD:TO-252-2",
   "sheet": "power",
   "uuid": "c1000e77-d80f-5f25-91b8-47f8963fbb2f",
   "sheet_uuid": "7bef9209-892c-51ea-9951-62eb31154566",
   "pins": {
    "1": "Q1_G",
-   "2": "VBAT_F",
+   "2": "VBAT_SH",
    "3": "VBAT"
   },
   "props": {
-   "MPN": "AOD4185"
+   "MPN": "IPD90P04P4L-04"
   },
   "block": "input"
  },
@@ -331,8 +331,8 @@
  },
  {
   "ref": "L1",
-  "value": "6.8uH 7.8A",
-  "fp": "Inductor_SMD:L_Bourns_SRR1260",
+  "value": "6.8uH 11.5A",
+  "fp": "rover:L_Bourns_SRP1265A",
   "sheet": "power",
   "uuid": "f1e8b003-7447-5868-a3c9-425e5582fe0d",
   "sheet_uuid": "7bef9209-892c-51ea-9951-62eb31154566",
@@ -341,7 +341,7 @@
    "2": "5V_JET"
   },
   "props": {
-   "MPN": "SRR1260-6R8Y"
+   "MPN": "SRP1265A-6R8M"
   },
   "block": "jetson"
  },
@@ -1122,7 +1122,7 @@
  },
  {
   "ref": "R19",
-  "value": "20k",
+  "value": "0R",
   "fp": "Resistor_SMD:R_0603_1608Metric",
   "sheet": "motors",
   "uuid": "46e35b60-a777-5001-90ac-616af76f2871",
@@ -1171,10 +1171,10 @@
   "sheet_uuid": "0f611381-862c-584c-bc4e-c3cc8379224a",
   "pins": {
    "1": "MA_OUT2",
-   "2": "GND",
+   "2": "5V_LOGIC",
    "3": "ENCA_A",
    "4": "ENCA_B",
-   "5": "5V_LOGIC",
+   "5": "GND",
    "6": "MA_OUT1"
   },
   "props": {},
@@ -1297,7 +1297,7 @@
  },
  {
   "ref": "R24",
-  "value": "20k",
+  "value": "0R",
   "fp": "Resistor_SMD:R_0603_1608Metric",
   "sheet": "motors",
   "uuid": "4c6763cd-ba53-5a4e-8843-f6366c6c8df1",
@@ -1346,10 +1346,10 @@
   "sheet_uuid": "0f611381-862c-584c-bc4e-c3cc8379224a",
   "pins": {
    "1": "MB_OUT2",
-   "2": "GND",
+   "2": "5V_LOGIC",
    "3": "ENCB_A",
    "4": "ENCB_B",
-   "5": "5V_LOGIC",
+   "5": "GND",
    "6": "MB_OUT1"
   },
   "props": {},
@@ -1472,7 +1472,7 @@
  },
  {
   "ref": "R29",
-  "value": "20k",
+  "value": "0R",
   "fp": "Resistor_SMD:R_0603_1608Metric",
   "sheet": "motors",
   "uuid": "0ae150f3-70df-55ef-8e07-b4c5e5a3695c",
@@ -1521,10 +1521,10 @@
   "sheet_uuid": "0f611381-862c-584c-bc4e-c3cc8379224a",
   "pins": {
    "1": "MC_OUT2",
-   "2": "GND",
+   "2": "5V_LOGIC",
    "3": "ENCC_A",
    "4": "ENCC_B",
-   "5": "5V_LOGIC",
+   "5": "GND",
    "6": "MC_OUT1"
   },
   "props": {},
@@ -1647,7 +1647,7 @@
  },
  {
   "ref": "R34",
-  "value": "20k",
+  "value": "0R",
   "fp": "Resistor_SMD:R_0603_1608Metric",
   "sheet": "motors",
   "uuid": "b5171461-9b59-5152-9333-d304966ef687",
@@ -1696,10 +1696,10 @@
   "sheet_uuid": "0f611381-862c-584c-bc4e-c3cc8379224a",
   "pins": {
    "1": "MD_OUT2",
-   "2": "GND",
+   "2": "5V_LOGIC",
    "3": "ENCD_A",
    "4": "ENCD_B",
-   "5": "5V_LOGIC",
+   "5": "GND",
    "6": "MD_OUT1"
   },
   "props": {},
@@ -2288,6 +2288,27 @@
    "39": "IO_D45",
    "41": "IO_D43",
    "42": "IO_D42",
+   "35": "EXP_D49",
+   "36": "EXP_D48",
+   "50": "EXP_D38",
+   "51": "EXP_D41",
+   "52": "EXP_D40",
+   "53": "EXP_D37",
+   "54": "EXP_D36",
+   "55": "EXP_D35",
+   "56": "EXP_D34",
+   "57": "EXP_D33",
+   "58": "EXP_D32",
+   "59": "EXP_D31",
+   "60": "EXP_D30",
+   "70": "EXP_D39",
+   "71": "EXP_D29",
+   "19": "EXP_D53",
+   "90": "EXP_A7",
+   "83": "EXP_A14",
+   "82": "EXP_A15",
+   "13": "SER2_TX",
+   "12": "SER2_RX",
    "10": "MCU_5V",
    "31": "MCU_5V",
    "61": "MCU_5V",
@@ -3234,7 +3255,7 @@
  {
   "ref": "U12",
   "value": "PCA9306",
-  "fp": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+  "fp": "rover:VSSOP-8_2.3x2mm_P0.5mm_TI_DCU",
   "sheet": "sensors",
   "uuid": "0f6f7381-dbe0-5397-9cf6-088ae282ea22",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
@@ -3356,7 +3377,7 @@
  {
   "ref": "U13",
   "value": "TXS0102",
-  "fp": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+  "fp": "rover:VSSOP-8_2.3x2mm_P0.5mm_TI_DCU",
   "sheet": "sensors",
   "uuid": "15da9b7a-e820-562e-9d96-316223d82aef",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
@@ -3406,7 +3427,7 @@
  {
   "ref": "U14",
   "value": "TXS0102",
-  "fp": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+  "fp": "rover:VSSOP-8_2.3x2mm_P0.5mm_TI_DCU",
   "sheet": "sensors",
   "uuid": "f3954aad-48a0-5f12-825b-6e7589ea3bc3",
   "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
@@ -3597,5 +3618,166 @@
   },
   "props": {},
   "block": "tp"
+ },
+ {
+  "ref": "R57",
+  "value": "2mR 1% 2W",
+  "fp": "Resistor_SMD:R_2512_6332Metric",
+  "sheet": "power",
+  "uuid": "1a9c65fc-3861-5469-be59-7b85f3d396f9",
+  "sheet_uuid": "7bef9209-892c-51ea-9951-62eb31154566",
+  "pins": {
+   "1": "VBAT_F",
+   "2": "VBAT_SH"
+  },
+  "props": {},
+  "block": "imon"
+ },
+ {
+  "ref": "U15",
+  "value": "INA226",
+  "fp": "Package_SO:TSSOP-10_3x3mm_P0.5mm",
+  "sheet": "power",
+  "uuid": "d74138c5-556a-5357-8231-6a38a4492464",
+  "sheet_uuid": "7bef9209-892c-51ea-9951-62eb31154566",
+  "pins": {
+   "1": "GND",
+   "2": "GND",
+   "4": "I2C_SDA_3V3",
+   "5": "I2C_SCL_3V3",
+   "6": "3V3",
+   "7": "GND",
+   "8": "VBAT_SH",
+   "9": "VBAT_SH",
+   "10": "VBAT_F"
+  },
+  "props": {
+   "MPN": "INA226AIDGSR"
+  },
+  "block": "imon"
+ },
+ {
+  "ref": "C60",
+  "value": "100nF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "sheet": "power",
+  "uuid": "b2aecfbd-5cbc-556b-b98f-901663731b20",
+  "sheet_uuid": "7bef9209-892c-51ea-9951-62eb31154566",
+  "pins": {
+   "1": "3V3",
+   "2": "GND"
+  },
+  "props": {},
+  "block": "imon"
+ },
+ {
+  "ref": "TP68",
+  "value": "VBAT_SH",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "sheet": "power",
+  "uuid": "c583f859-e916-5f2a-b6b9-faed746a1fe9",
+  "sheet_uuid": "7bef9209-892c-51ea-9951-62eb31154566",
+  "pins": {
+   "1": "VBAT_SH"
+  },
+  "props": {},
+  "block": "imon"
+ },
+ {
+  "ref": "J22",
+  "value": "Expansion D29-D41 D48 D49 D53",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_2x10_P2.54mm_Vertical",
+  "sheet": "mcu",
+  "uuid": "82fc9f2e-23a3-5d11-a211-d1544eec1155",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "5V_LOGIC",
+   "2": "GND",
+   "19": "5V_LOGIC",
+   "20": "GND",
+   "3": "EXP_D49",
+   "4": "EXP_D48",
+   "5": "EXP_D38",
+   "6": "EXP_D41",
+   "7": "EXP_D40",
+   "8": "EXP_D37",
+   "9": "EXP_D36",
+   "10": "EXP_D35",
+   "11": "EXP_D34",
+   "12": "EXP_D33",
+   "13": "EXP_D32",
+   "14": "EXP_D31",
+   "15": "EXP_D30",
+   "16": "EXP_D39",
+   "17": "EXP_D29",
+   "18": "EXP_D53"
+  },
+  "props": {},
+  "block": "expansion"
+ },
+ {
+  "ref": "J23",
+  "value": "Serial2 5V",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+  "sheet": "mcu",
+  "uuid": "48409e1c-4927-5904-802e-366120de1ce8",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "GND",
+   "2": "5V_LOGIC",
+   "3": "SER2_TX",
+   "4": "SER2_RX"
+  },
+  "props": {},
+  "block": "expansion"
+ },
+ {
+  "ref": "J24",
+  "value": "Analog A7 A14 A15",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
+  "sheet": "mcu",
+  "uuid": "f3e07aec-a5e3-5e4f-adbc-cf3be405e972",
+  "sheet_uuid": "cccbeadb-91ef-5efc-a392-e085d8f4cb2b",
+  "pins": {
+   "1": "GND",
+   "2": "5V_LOGIC",
+   "3": "EXP_A7",
+   "4": "EXP_A14",
+   "5": "EXP_A15"
+  },
+  "props": {},
+  "block": "expansion"
+ },
+ {
+  "ref": "J25",
+  "value": "Qwiic 3V3 I2C",
+  "fp": "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
+  "sheet": "sensors",
+  "uuid": "ffe690c7-fdc0-5ccc-a43f-c9a143d851ce",
+  "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
+  "pins": {
+   "1": "GND",
+   "2": "3V3",
+   "3": "I2C_SDA_3V3",
+   "4": "I2C_SCL_3V3"
+  },
+  "props": {},
+  "block": "qwiic"
+ },
+ {
+  "ref": "J26",
+  "value": "Qwiic 3V3 I2C",
+  "fp": "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
+  "sheet": "sensors",
+  "uuid": "7a560969-72d6-5ab1-9b4d-a77cb1bb3c8b",
+  "sheet_uuid": "f7b816b6-38de-5e3d-8f32-b98b46b8777a",
+  "pins": {
+   "1": "GND",
+   "2": "3V3",
+   "3": "I2C_SDA_3V3",
+   "4": "I2C_SCL_3V3"
+  },
+  "props": {},
+  "block": "qwiic"
  }
 ]

@@ -25,6 +25,14 @@ VIA_D, VIA_H = 0.6, 0.3
 VIA_COST = 12
 LAYERS = (pcbnew.F_Cu, pcbnew.B_Cu)
 RAIL = {"MCU_5V": 0.3, "3V3": 0.3, "5V_LOGIC": 0.3}
+# the Power net class (setup_rules.py) needs 0.2 mm, so new copper keeps a little more from those nets
+POWER = ("VBAT_IN", "VBAT_F", "5V_JET", "SW_JET", "SW_LOG")
+CLR_POWER = 0.21
+
+
+def clr_of(item):
+    n = item.GetNetname().split("/")[-1]
+    return CLR_POWER if n in POWER else CLR
 
 
 def drc():
@@ -60,10 +68,10 @@ class Window:
     def ij(self, x, y):
         return int(round((x - self.x0) / G)), int(round((y - self.y0) / G))
 
-    def _mark(self, shape, layers, for_track=True, for_via=True):
+    def _mark(self, shape, layers, for_track=True, for_via=True, clr=CLR):
         bb = shape.BBox(0)
-        rv = VIA_D / 2 + CLR
-        rt = self.w / 2 + CLR
+        rv = VIA_D / 2 + clr
+        rt = self.w / 2 + clr
         r = max(rv, rt)
         i0, j0 = self.ij(TOMM(bb.GetLeft()) - r, TOMM(bb.GetTop()) - r)
         i1, j1 = self.ij(TOMM(bb.GetRight()) + r, TOMM(bb.GetBottom()) + r)
@@ -94,16 +102,16 @@ class Window:
                     continue
                 for L in LAYERS:
                     if p.IsOnLayer(L):
-                        self._mark(p.GetEffectiveShape(L), [L])
+                        self._mark(p.GetEffectiveShape(L), [L], clr=clr_of(p))
                 if p.HasHole():
                     self._mark(p.GetEffectiveHoleShape(), LAYERS)
         for t in self.b.GetTracks():
             if t.GetNetname() == self.net or not t.GetBoundingBox().Intersects(win):
                 continue
             if t.Type() == pcbnew.PCB_VIA_T:
-                self._mark(t.GetEffectiveShape(pcbnew.F_Cu), LAYERS)
+                self._mark(t.GetEffectiveShape(pcbnew.F_Cu), LAYERS, clr=clr_of(t))
             else:
-                self._mark(t.GetEffectiveShape(t.GetLayer()), [t.GetLayer()])
+                self._mark(t.GetEffectiveShape(t.GetLayer()), [t.GetLayer()], clr=clr_of(t))
 
     def route(self, starts, goals):
         """starts/goals: sets of (layer_index, i, j). A* with 8 moves and vias."""
@@ -361,7 +369,12 @@ def main(skip_gnd=True):
         w = RAIL.get(net, 0.2)
         pa, pb = (a["pos"]["x"], a["pos"]["y"]), (b["pos"]["x"], b["pos"]["y"])
         ok = False
-        for margin in (4.0, 8.0, 14.0):
+        # a rail connection that finds no path at rail width is tried again at signal width: the last
+        # few are short stubs to low-current pins (a level shifter's VCCB, a decoupling capacitor)
+        tries = [(w, m) for m in (4.0, 8.0, 14.0)] + ([(0.2, m) for m in (4.0, 8.0)] if w > 0.2 else [])
+        for w, margin in tries:
+            if ok:
+                break
             x0, x1 = min(pa[0], pb[0]) - margin, max(pa[0], pb[0]) + margin
             y0, y1 = min(pa[1], pb[1]) - margin, max(pa[1], pb[1]) + margin
             win = Window(board, net, x0, y0, x1, y1, w)

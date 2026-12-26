@@ -23,7 +23,7 @@ Files: `export/gerbers/` (Gerbers + Excellon drill, zipped as
   PCBA. Files: `export/jetty-control-board-bom-jlc.csv` and
   `export/jetty-control-board-cpl-jlc.csv`.
 - Through-hole parts are hand-soldered after SMT: XT60 J1, fuse holder F1,
-  screw terminal J2, JST-XH J3-J6, pin headers J7, J8-J18 and J21.
+  screw terminal J2, JST-XH J3-J6, pin headers J7, J8-J18, J21 and J22-J24.
 - **Order the board assembled.** The ATmega2560 (TQFP-100, 0.5 mm pitch), the
   BMI088 (LGA) and the VSSOP parts are not practical to hand-solder. The USB-C
   receptacle J19 is SMT with through-hole shell tabs; let the assembler fit it.
@@ -48,12 +48,12 @@ matches MPNs to LCSC stock; confirm each match before ordering, especially:
 | U10 | WCH CH340C | USB-serial with internal clock, no crystal needed | SOIC-16, the "C" version |
 | J19 | GCT USB4105-GF-A | USB-C receptacle, USB 2.0, top mount | any footprint-compatible 16-pin USB-C (check the pad pattern) |
 | F2 | 500 mA PTC polyfuse, 1206 | limits current drawn from the laptop's USB port | |
-| FB1 | Murata BLM18PG601SN1D | ferrite bead for the analog supply AVCC | 0603 |
+| FB1 | Sunlord GZ1608D601TF (LCSC C1002) | ferrite bead for the analog supply AVCC, 600 ohm at 100 MHz | 0603; BLM18PG601SN1D not stocked |
 | U11 | Bosch BMI088 | IMU designed for drones and robots with motor vibration | LGA-16, needs PCBA (not hand-solderable) |
 | U12 | TI PCA9306DCUR | I2C level translation that keeps the open-drain behaviour | VSSOP-8 |
 | U13, U14 | TI TXS0102DCUR | auto-direction translators for interrupts and UART | VSSOP-8 |
-| Q1 | AOS AOD4185 | 40 V P-FET, low Rds(on), DPAK | Rds(on) at VGS -10 V, VGS max +/-20 V |
-| L1 | Bourns SRR1260-6R8Y | 12 x 12 mm shielded, 6.8 uH | Isat >= 7 A |
+| Q1 | Infineon IPD90P04P4L-04 (LCSC C3289172, ATMA2 suffix) | 40 V P-FET, 4.3 mOhm max at VGS -10 V, DPAK | VGS max +/-16 V: D2 12 V zener keeps it below |
+| L1 | Bourns SRP1265A-6R8M (LCSC C2041326) | 13.5 x 12.5 mm shielded, 6.8 uH, 9.5 mOhm | Isat 18 A (need >= 7 A). Replaced SRR1260-6R8Y, not stocked at JLCPCB |
 | L2 | Bourns SRN8040-8R2Y | 8 x 8 mm, 8.2 uH | Isat >= 4 A |
 | D4 | Diodes B560C-13-F | 60 V 5 A Schottky catch diode | SMC |
 | D1 | SMBJ20A | 20 V stand-off TVS | unidirectional |

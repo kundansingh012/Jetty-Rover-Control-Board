@@ -10,10 +10,12 @@ unchanged. It takes the 4S battery and gives:
 - an ATmega2560 at 16 MHz, programmed over USB-C (CH340C with auto-reset), with a 6-pin ISP header
 - a 5 V, 5 A supply for the Jetson Nano, on its own buck converter
 - four DRV8874 H-bridges for the encoder gear motors, with current sense and a 3 A limit
-- an on-board BMI088 IMU on 3.3 V I2C, level-shifted to the MCU, plus a Qwiic port
-- ten 3-pin 5 V IO ports and a 3.3 V header
+- an on-board BMI088 IMU on 3.3 V I2C, level-shifted to the MCU, plus three Qwiic ports
+- an INA226 battery current monitor on a 2 mOhm shunt, reading everything the board draws
+- ten 3-pin 5 V IO ports, a 3.3 V header, and every unused MCU pin on a header (19 digital and
+  analog pins plus Serial2)
 - a level-shifted UART between the Jetson and the MCU
-- 67 labelled test points for in-circuit test, MCU bring-up and functional test
+- 68 labelled test points for in-circuit test, MCU bring-up and functional test
 
 <p align="center">
   <img src="images/board-iso.png" width="760" alt="Rev B board in 3D, exported from KiCad with the component models">
@@ -116,8 +118,16 @@ scripts/build_pcb.py        4-layer board, outline and placement (decoupling pla
 scripts/route.py            thermal vias, GND fan-out, inner planes, Freerouting, pours and stitching
 scripts/maze.py             grid router for the last few connections the autorouter leaves open
 scripts/fix_route.py        finishing pass: via drill fixes, GND vias for pads the pours miss
+scripts/review_fixes.py     hand repairs to this route (motor driver A pins, buck, bottom edge, U13 GND)
 scripts/sync_nets.py        net names, fields and no-connect nets from the schematic; stub clean-up
 scripts/trim_trunk.py       trims and splits the VBAT trunk at its branches
+scripts/j1_polarity.py      turns the XT60 so its chamfered (negative) end sits on GND
+scripts/make_fp_srp1265a.py writes the Bourns SRP1265A footprint (L1) into lib/rover.pretty
+scripts/l1_swap.py          puts the SRP1265A in as L1, turned 90 degrees, with its SW_JET link
+scripts/via_stitch.py       extra vias where the buck switch nodes and motor outputs change layer
+scripts/batt_path.py        widens the battery path J1 -> fuse -> shunt (pours on F.Cu and B.Cu)
+scripts/lcsc.csv            LCSC part numbers for the JLCPCB BOM (read by export.py)
+scripts/silk.py             silkscreen block outlines and names, IMU axis marks, + and - at the power connectors
 scripts/place_refs.py       moves reference designators to clear spots on the silkscreen
 scripts/export.py           PDFs, Gerbers, drill, BOM, pick-and-place, STEP, GLB, renders
 scripts/web_textures.py     bare-board renders for the 3D model on my portfolio site
@@ -132,9 +142,12 @@ pick-and-place file in JLCPCB's format, the 3D model as STEP and GLB, and render
 To rebuild everything with KiCad 10's Python: `design.py` is imported by the others, then run
 `gen_sch.py`, `setup_rules.py`, `build_pcb.py`, `route.py pre`, `route.py route`, then `route.py import`,
 `route.py cont` and `route.py route` again until the count stops falling, `route.py import`, `maze.py`,
-`route.py finish`, `fix_route.py`, `sync_nets.py`, `trim_trunk.py`, `place_refs.py` and `export.py` from
-`scripts/`. The autorouter's result varies from run to run, so the last two steps may have different
-connections to finish.
+`route.py finish`, `fix_route.py`, `review_fixes.py`, `maze.py`, `fix_route.py`, `j1_polarity.py`, `l1_swap.py`, `via_stitch.py`, `batt_path.py`, `sync_nets.py`,
+`trim_trunk.py`, `silk.py`, `place_refs.py` and `export.py` from `scripts/`. The autorouter's result varies from
+run to run, so a fresh route may leave different connections to finish, and `review_fixes.py` repairs
+the spots of the current route by their coordinates. Freerouting 2.6 tries six fallback strategies
+after it stalls and saves only at the very end; `route.py` runs just the one that helped here
+(`fanout-retry`), which takes the full route to about 45 minutes.
 
 ## Credits
 

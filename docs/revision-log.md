@@ -27,6 +27,23 @@ Fully custom board: the plug-in Arduino Mega is replaced by its processor on the
   both buck converter packages, the SRN8040 inductor), so they showed as bare footprints in the
   rev A STEP. `build_pcb.py` now substitutes the matching package model
 
+Design review (26 December 2026), before ordering:
+
+- Encoder connectors J3-J6: pins 2 and 5 swapped so they match the motors' cable (pin 2 encoder 5 V,
+  pin 5 encoder GND); the review caught the encoder supply and ground reversed
+- Battery current monitor: INA226 (U15, I2C 0x40) across a 2 mOhm 2512 shunt (R57) between the fuse
+  and the reverse-polarity FET, with Kelvin sense lines and test point TP68 (68 test points)
+- Two more Qwiic ports (J25, J26), so three in all
+- Every unused Mega pin brought out: J22 (2x10, 16 digital pins in chip order, 5 V and GND), J23
+  (Serial2 with 5 V and GND), J24 (A7, A14, A15 with 5 V and GND). An In2 5V_LOGIC island under the
+  headers feeds their 5 V pins
+- R3, R4, C3 moved to make room for the shunt
+- Re-routed from scratch. Track repairs the autorouter could not do are in `scripts/review_fixes.py`;
+  J18's 3V3 pins now join an arm of the In2 3V3 plane
+- Copper weight checked on the routed board: 2 oz outer copper stays (0.45 mm motor tracks at a
+  3 A stall rise about 20 C at 2 oz, about 60 C at 1 oz)
+- ERC 0, DRC 0 errors and 0 warnings, 0 unconnected items, schematic parity clean
+
 
 ## Rev A (December 2026): designed, not yet fabricated
 
@@ -58,3 +75,19 @@ Design decisions made during rev A, and why:
 
 - Results from the test plan
 - Hand-route the remaining motor current paths (outputs to the connectors)
+
+- Full PCB review, nine categories (docs/review-notes.md). Changes from it:
+  - J1 XT60: pin 1 GND / pin 2 VBAT_IN and footprint turned 180 degrees, so the chamfered (negative) contact meets GND; as first drawn a battery would have arrived reversed. + and - printed at J1 and J2.
+  - Q1: IPD90P04P4L-04 (4.3 mOhm) instead of AOD4185 (15 mOhm), same DPAK footprint; the drain tab has too little copper for the old part at 10 A.
+  - DRV8874 IMODE: 0 ohm instead of 20 k (fixed off-time chopping, works at 100 % PWM duty).
+  - U12-U14: TI DCU0008A land pattern (0.30 mm pads) as project footprint rover:VSSOP-8_2.3x2mm_P0.5mm_TI_DCU, for the 2 oz solder-mask strip.
+  - Two GND vias drilled inside the USB-C shell slots removed; route.py now keeps vias out of holes.
+  - Silkscreen block outlines, names and IMU axis marks (scripts/silk.py).
+  - LCSC numbers for 71 of 89 BOM lines (scripts/lcsc.csv); the rest are hand-soldered through-hole parts.
+  - L1: Bourns SRP1265A-6R8M (Isat 18 A) instead of SRR1260-6R8Y (not stocked), project footprint, turned 90 degrees (scripts/l1_swap.py).
+  - SW1: Alps SKQGADE010 instead of TL3342 (out of stock), same pads. FB1: Sunlord GZ1608D601TF instead of BLM18PG601SN1D.
+  - Re-review after the part swaps (scripts/via_stitch.py, scripts/batt_path.py):
+    - Buck switch nodes: 4 vias in parallel at each layer change (was 1); single vias at the IC pins widened to 1.1/0.7 mm.
+    - Motor outputs: a second via at most layer changes, 0.8/0.4 mm.
+    - Battery path: narrowest copper J1 -> fuse 5.1 mm (was 1.0 mm), fuse -> shunt 2.8 mm (was 1.0 mm); new VBAT_IN pour on B.Cu.
+  - DRC 0 errors, 0 warnings, 0 unconnected, 0 parity; ERC 0.

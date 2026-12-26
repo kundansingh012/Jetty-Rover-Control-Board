@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Jetty rover control and power board")
-		(date "2026-12-25")
+		(date "2026-12-26")
 		(rev "B")
 		(company "Kundan Singh, designed, not yet fabricated")
 		(comment 1 "USB: USB-C, ESD protection, CH340C USB-serial with auto-reset, USB power path")
@@ -2966,8 +2966,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a75c16e3-e759-50fd-bcf8-c5c275946217")
-		(property "Reference" "#PWR094"
+		(uuid "7dfc545f-0f47-525c-900d-805eff4ab098")
+		(property "Reference" "#PWR097"
 			(at 30.48 88.9 0)
 			(effects
 				(font
@@ -3003,12 +3003,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "56983180-2da7-5edf-a7a9-f40ff5798466")
+			(uuid "68044150-f94e-5487-8e5b-601387318206")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/9f984582-4168-5589-a56a-187a4b633767"
-					(reference "#PWR094")
+					(reference "#PWR097")
 					(unit 1)
 				)
 			)
@@ -3081,8 +3081,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "7063bf7d-60e8-5311-a94b-f86cbed3fce4")
-		(property "Reference" "#PWR095"
+		(uuid "0cddd3e4-7440-5a0a-82f6-d65ab5115acc")
+		(property "Reference" "#PWR098"
 			(at 30.48 88.9 0)
 			(effects
 				(font
@@ -3118,12 +3118,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "3d2ebfb9-fba5-52dd-bce9-f7545430acce")
+			(uuid "7f1a248f-7d0a-5014-81f0-594d5cc78b63")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/9f984582-4168-5589-a56a-187a4b633767"
-					(reference "#PWR095")
+					(reference "#PWR098")
 					(unit 1)
 				)
 			)
@@ -3137,8 +3137,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "69b61150-9465-5b2f-9a37-27da6d7fcd34")
-		(property "Reference" "#PWR096"
+		(uuid "1254a368-f25f-5a9e-a9a6-bd48b4cacb4d")
+		(property "Reference" "#PWR099"
 			(at 30.48 88.9 0)
 			(effects
 				(font
@@ -3174,12 +3174,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0931706a-5a4f-58d1-a898-5fbc9cb5bf57")
+			(uuid "43ed3f05-7e8f-5bde-9446-dfe2a5a5b4e6")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/9f984582-4168-5589-a56a-187a4b633767"
-					(reference "#PWR096")
+					(reference "#PWR099")
 					(unit 1)
 				)
 			)
@@ -3252,8 +3252,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "7dfc545f-0f47-525c-900d-805eff4ab098")
-		(property "Reference" "#PWR097"
+		(uuid "189f73bd-62e4-5d0d-ae86-cb65d3cc1346")
+		(property "Reference" "#PWR100"
 			(at 30.48 88.9 0)
 			(effects
 				(font
@@ -3289,12 +3289,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "68044150-f94e-5487-8e5b-601387318206")
+			(uuid "170e42a4-6a6f-51be-bc97-9b6d156de02b")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/9f984582-4168-5589-a56a-187a4b633767"
-					(reference "#PWR097")
+					(reference "#PWR100")
 					(unit 1)
 				)
 			)
@@ -3308,8 +3308,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0cddd3e4-7440-5a0a-82f6-d65ab5115acc")
-		(property "Reference" "#PWR098"
+		(uuid "b97b840a-4ddf-5c09-8992-b9d3ceecc754")
+		(property "Reference" "#PWR101"
 			(at 22.86 88.9 0)
 			(effects
 				(font
@@ -3345,12 +3345,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7f1a248f-7d0a-5014-81f0-594d5cc78b63")
+			(uuid "8a5d69d8-66a2-5bc0-8f27-3bdc972d91fb")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/9f984582-4168-5589-a56a-187a4b633767"
-					(reference "#PWR098")
+					(reference "#PWR101")
 					(unit 1)
 				)
 			)
@@ -3435,8 +3435,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1254a368-f25f-5a9e-a9a6-bd48b4cacb4d")
-		(property "Reference" "#PWR099"
+		(uuid "88478f9f-b2f9-59c2-8b91-f170ee0191bd")
+		(property "Reference" "#PWR102"
 			(at 60.96 62.23 0)
 			(effects
 				(font
@@ -3472,12 +3472,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "43ed3f05-7e8f-5bde-9446-dfe2a5a5b4e6")
+			(uuid "14801f71-adb5-5714-a523-a0ec16f9f795")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/9f984582-4168-5589-a56a-187a4b633767"
-					(reference "#PWR099")
+					(reference "#PWR102")
 					(unit 1)
 				)
 			)
@@ -3562,8 +3562,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "189f73bd-62e4-5d0d-ae86-cb65d3cc1346")
-		(property "Reference" "#PWR100"
+		(uuid "f6edbc3c-0f27-590d-b1d6-92b28cd1e089")
+		(property "Reference" "#PWR103"
 			(at 74.93 62.23 0)
 			(effects
 				(font
@@ -3599,12 +3599,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "170e42a4-6a6f-51be-bc97-9b6d156de02b")
+			(uuid "20d60cf2-c0ba-5a92-91ac-cc00f65da3c1")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/9f984582-4168-5589-a56a-187a4b633767"
-					(reference "#PWR100")
+					(reference "#PWR103")
 					(unit 1)
 				)
 			)
@@ -3710,8 +3710,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b97b840a-4ddf-5c09-8992-b9d3ceecc754")
-		(property "Reference" "#PWR101"
+		(uuid "4853a834-fbb4-5861-ab1f-ec7f82f27eed")
+		(property "Reference" "#PWR104"
 			(at 100.33 67.31 0)
 			(effects
 				(font
@@ -3747,12 +3747,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8a5d69d8-66a2-5bc0-8f27-3bdc972d91fb")
+			(uuid "103c61f9-103e-5e15-a894-8dd2310c0379")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/9f984582-4168-5589-a56a-187a4b633767"
-					(reference "#PWR101")
+					(reference "#PWR104")
 					(unit 1)
 				)
 			)
@@ -4282,8 +4282,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "88478f9f-b2f9-59c2-8b91-f170ee0191bd")
-		(property "Reference" "#PWR102"
+		(uuid "54b13065-a16d-5d66-a281-8b0b7233a034")
+		(property "Reference" "#PWR105"
 			(at 39.37 153.67 0)
 			(effects
 				(font
@@ -4319,12 +4319,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "14801f71-adb5-5714-a523-a0ec16f9f795")
+			(uuid "be8a7acc-368e-5a0e-8b4b-031e9b3d2a7a")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/9f984582-4168-5589-a56a-187a4b633767"
-					(reference "#PWR102")
+					(reference "#PWR105")
 					(unit 1)
 				)
 			)
@@ -4520,8 +4520,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f6edbc3c-0f27-590d-b1d6-92b28cd1e089")
-		(property "Reference" "#PWR103"
+		(uuid "6e1cf898-5d5d-542a-acb5-32a6ae895206")
+		(property "Reference" "#PWR106"
 			(at 64.77 127 0)
 			(effects
 				(font
@@ -4557,12 +4557,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "20d60cf2-c0ba-5a92-91ac-cc00f65da3c1")
+			(uuid "a768074f-15f9-5845-bf7f-c114c4db8558")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/9f984582-4168-5589-a56a-187a4b633767"
-					(reference "#PWR103")
+					(reference "#PWR106")
 					(unit 1)
 				)
 			)
@@ -4647,8 +4647,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4853a834-fbb4-5861-ab1f-ec7f82f27eed")
-		(property "Reference" "#PWR104"
+		(uuid "d3d404de-c683-5318-98b8-b07c0c720f38")
+		(property "Reference" "#PWR107"
 			(at 81.28 125.73 0)
 			(effects
 				(font
@@ -4684,12 +4684,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "103c61f9-103e-5e15-a894-8dd2310c0379")
+			(uuid "892db9c6-2773-5556-a24b-38147da06794")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/9f984582-4168-5589-a56a-187a4b633767"
-					(reference "#PWR104")
+					(reference "#PWR107")
 					(unit 1)
 				)
 			)
@@ -5388,8 +5388,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "54b13065-a16d-5d66-a281-8b0b7233a034")
-		(property "Reference" "#FLG105"
+		(uuid "ffe2e70a-07cc-5a55-9a0d-e29108dece7e")
+		(property "Reference" "#FLG108"
 			(at 25.4 273.05 0)
 			(effects
 				(font
@@ -5425,12 +5425,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "be8a7acc-368e-5a0e-8b4b-031e9b3d2a7a")
+			(uuid "a4002065-8a28-5bbc-bfd1-dd151d8084e5")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/9f984582-4168-5589-a56a-187a4b633767"
-					(reference "#FLG105")
+					(reference "#FLG108")
 					(unit 1)
 				)
 			)
@@ -5455,8 +5455,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "6e1cf898-5d5d-542a-acb5-32a6ae895206")
-		(property "Reference" "#FLG106"
+		(uuid "3d40c2ed-3472-5391-b903-a771f5aa13a9")
+		(property "Reference" "#FLG109"
 			(at 48.26 273.05 0)
 			(effects
 				(font
@@ -5492,12 +5492,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a768074f-15f9-5845-bf7f-c114c4db8558")
+			(uuid "59185bc5-4d3a-5235-b61f-3d4d573037f4")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/9f984582-4168-5589-a56a-187a4b633767"
-					(reference "#FLG106")
+					(reference "#FLG109")
 					(unit 1)
 				)
 			)

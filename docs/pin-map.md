@@ -34,8 +34,12 @@ channel B, driver fault and current-sense lines, driver sleep, IMU, Jetson UART.
 | D50 D51 D52 (PB3 PB2 PB1) | ISP_MISO / MOSI / SCK | ISP header J7 (free for SPI after programming) | |
 | RESET | MCU_RST | Reset button SW1, ISP header, auto-reset from CH340C DTR | |
 | VCC, AVCC | MCU_5V, AVCC | From the logic buck through D7 or USB through D12; AVCC through FB1 | power |
+| D29-D41, D48, D49, D53 | EXP_Dx | Expansion header J22, digital | any |
+| D16 / D17 (PH1 / PH0) | SER2_TX / SER2_RX | Serial2 header J23, 5 V levels | out / in |
+| A7 A14 A15 (PF7 PK6 PK7) | EXP_Ax | Analog header J24 | any |
 
-Free for later use (not routed on rev B): D16/D17 (Serial2), D29-D41, D48, D49, D53, A7, A14, A15.
+Every unused pin is now on a header (J22, J23, J24; added in the 2026-12-26 review). J22's pin
+order follows the pins around the chip, so the tracks do not cross: see the connector table.
 Rev B moved three IO ports from A7/A14/A15 to D42/D43/D47: those pins leave the ATmega2560 on the
 side facing the header row, which freed routing channels around the MCU.
 D0/D1 are now the on-board USB-serial; to talk to the Jetson over USB as today,
@@ -45,15 +49,28 @@ plug the Jetson into the board's USB-C port.
 
 | Ref | Connector | Pins |
 | --- | --- | --- |
-| J1 | XT60 male, battery | 1 VBAT_IN (+), 2 GND |
+| J1 | XT60 male, battery | 1 GND (-, chamfered end), 2 VBAT_IN (+, square end); + and - printed beside it |
 | J2 | 5.08 mm screw terminal, Jetson power | 1 5 V, 2 GND |
-| J3-J6 | JST-XH 6-pin, motors A-D | 1 M- (driver OUT2), 2 GND, 3 enc A, 4 enc B, 5 5 V, 6 M+ (driver OUT1) |
+| J3-J6 | JST-XH 6-pin, motors A-D | 1 M- (driver OUT2), 2 encoder 5 V, 3 enc A, 4 enc B, 5 encoder GND, 6 M+ (driver OUT1) |
 | J7 | 2x3 2.54 mm, AVR ISP | 1 MISO, 2 5 V, 3 SCK, 4 MOSI, 5 RESET, 6 GND |
 | J8-J17 | 3-pin 2.54 mm, 5 V IO | 1 GND, 2 5 V, 3 signal |
 | J18 | 2x4 2.54 mm, 3.3 V out | odd pins 3.3 V, even pins GND |
 | J19 | USB-C (USB 2.0 device) | programming and Serial0 through the CH340C |
 | J20 | Qwiic (JST-SH 4-pin) | 1 GND, 2 3.3 V, 3 SDA, 4 SCL |
 | J21 | 3-pin 2.54 mm, Jetson UART (3.3 V) | 1 GND, 2 Jetson TX (to MCU RX3), 3 Jetson RX (from MCU TX3) |
+| J22 | 2x10 2.54 mm, expansion (5 V) | 1 and 19 5 V, 2 and 20 GND; 3 D49, 4 D48, 5 D38, 6 D41, 7 D40, 8 D37, 9 D36, 10 D35, 11 D34, 12 D33, 13 D32, 14 D31, 15 D30, 16 D39, 17 D29, 18 D53 |
+| J23 | 4-pin 2.54 mm, Serial2 (5 V) | 1 GND, 2 5 V, 3 TX2 (D16, out), 4 RX2 (D17, in) |
+| J24 | 5-pin 2.54 mm, analog | 1 GND, 2 5 V, 3 A7, 4 A14, 5 A15 |
+| J25, J26 | Qwiic (JST-SH 4-pin), same as J20 | 1 GND, 2 3.3 V, 3 SDA, 4 SCL |
+
+The 5 V on J22-J24 is the logic buck's 5V_LOGIC, so it is off when the board runs from USB alone.
+The motor cable from the maker reverses the pin order: the motor's own header reads 1 M+, 2 encoder
+GND, 3 B, 4 A, 5 encoder +, 6 M-, which lands on the board as listed above. Check with a continuity
+tester before the first plug-in: J3 pin 2 must beep to the encoder's + wire.
+
+INA226 battery current monitor U15 sits on the 3.3 V I2C bus at address 0x40 (A0 and A1 to GND):
+2 mOhm shunt R57 between the fuse and the reverse-polarity FET, so it measures everything the board
+draws. 1 LSB of shunt voltage is 2.5 uV, 1.25 mA with this shunt.
 
 Jetson Nano 40-pin header: pin 8 is UART TX, pin 10 is UART RX, pin 6 GND.
 Wire J21-2 to Jetson pin 8, J21-3 to pin 10, J21-1 to pin 6.

@@ -6,7 +6,7 @@
 	(paper "A2")
 	(title_block
 		(title "Jetty rover control and power board")
-		(date "2026-12-25")
+		(date "2026-12-26")
 		(rev "B")
 		(company "Kundan Singh, designed, not yet fabricated")
 		(comment 1 "Motors: 4 x DRV8874 H-bridge, encoder connectors")
@@ -1484,8 +1484,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "330e3376-9460-5186-a436-3b5bf23bd076")
-		(property "Reference" "#PWR045"
+		(uuid "5a2ccaee-f6bc-5c4f-bc00-172b1b572d7b")
+		(property "Reference" "#PWR048"
 			(at 44.45 76.2 0)
 			(effects
 				(font
@@ -1521,12 +1521,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "237b67bb-290a-5e98-9b1f-04ab97adb063")
+			(uuid "69722e93-d0ca-5376-ab43-8ec9b9204238")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR045")
+					(reference "#PWR048")
 					(unit 1)
 				)
 			)
@@ -1540,8 +1540,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "efafc651-277b-58d8-a0ec-990c0b3847a3")
-		(property "Reference" "#PWR046"
+		(uuid "b229478c-dfca-5ce2-8188-745d94eb1601")
+		(property "Reference" "#PWR049"
 			(at 46.99 76.2 0)
 			(effects
 				(font
@@ -1577,12 +1577,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7a89f96c-f5b3-59c0-9a0a-43024b321161")
+			(uuid "0d2f5358-6411-5cf8-bf44-b8854d39ce51")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR046")
+					(reference "#PWR049")
 					(unit 1)
 				)
 			)
@@ -1596,8 +1596,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b0fe8cf4-7f4c-5a9f-a7ff-56486b9937b2")
-		(property "Reference" "#PWR047"
+		(uuid "29798421-8b1c-57e7-b41f-11687119fb49")
+		(property "Reference" "#PWR050"
 			(at 49.53 76.2 0)
 			(effects
 				(font
@@ -1633,12 +1633,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "19494d13-48ae-5b61-89f5-b76c5e272a9b")
+			(uuid "90cc1c05-7df8-5fec-b805-6ab87acfa203")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR047")
+					(reference "#PWR050")
 					(unit 1)
 				)
 			)
@@ -1724,8 +1724,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "5a2ccaee-f6bc-5c4f-bc00-172b1b572d7b")
-		(property "Reference" "#PWR048"
+		(uuid "0df6cc18-62a4-5f5d-a806-2f36a31cc08b")
+		(property "Reference" "#PWR051"
 			(at 77.47 58.42 0)
 			(effects
 				(font
@@ -1761,12 +1761,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "69722e93-d0ca-5376-ab43-8ec9b9204238")
+			(uuid "41612c6d-98a2-593d-be56-e67b8367a68b")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR048")
+					(reference "#PWR051")
 					(unit 1)
 				)
 			)
@@ -1852,8 +1852,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b229478c-dfca-5ce2-8188-745d94eb1601")
-		(property "Reference" "#PWR049"
+		(uuid "1064c329-86ee-5839-8dd1-13f6b7fada1c")
+		(property "Reference" "#PWR052"
 			(at 97.79 58.42 0)
 			(effects
 				(font
@@ -1889,12 +1889,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0d2f5358-6411-5cf8-bf44-b8854d39ce51")
+			(uuid "19bb72fb-450d-5bb7-9705-67e791a5c826")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR049")
+					(reference "#PWR052")
 					(unit 1)
 				)
 			)
@@ -2083,7 +2083,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "20k"
+		(property "Value" "0R"
 			(at 158.75 54.64 0)
 			(effects
 				(font
@@ -2144,8 +2144,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "29798421-8b1c-57e7-b41f-11687119fb49")
-		(property "Reference" "#PWR050"
+		(uuid "e6b9dd54-6e15-58e8-808f-3617ced72c29")
+		(property "Reference" "#PWR053"
 			(at 156.21 63.5 0)
 			(effects
 				(font
@@ -2181,12 +2181,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "90cc1c05-7df8-5fec-b805-6ab87acfa203")
+			(uuid "3973a0de-ec27-594d-bc3e-b5ed958f6751")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR050")
+					(reference "#PWR053")
 					(unit 1)
 				)
 			)
@@ -2272,8 +2272,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0df6cc18-62a4-5f5d-a806-2f36a31cc08b")
-		(property "Reference" "#PWR051"
+		(uuid "513d9e34-6564-5413-a80b-d1f8462e19dc")
+		(property "Reference" "#PWR054"
 			(at 168.91 63.5 0)
 			(effects
 				(font
@@ -2309,12 +2309,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "41612c6d-98a2-593d-be56-e67b8367a68b")
+			(uuid "28696f72-57ed-5e2a-88e0-6adeaf6e28d0")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR051")
+					(reference "#PWR054")
 					(unit 1)
 				)
 			)
@@ -2487,7 +2487,7 @@
 		)
 		(uuid "f7342583-4c3a-5696-86f2-bc80075b0c20")
 	)
-	(global_label "GND"
+	(global_label "5V_LOGIC"
 		(shape bidirectional)
 		(at 207.01 45.72 180)
 		(fields_autoplaced yes)
@@ -2497,7 +2497,7 @@
 			)
 			(justify right)
 		)
-		(uuid "7aeeebb5-2d92-5576-b85f-ebbd99df7aa6")
+		(uuid "a0f6f599-5302-507d-9054-2a51cc83ecd4")
 	)
 	(global_label "ENCA_A"
 		(shape bidirectional)
@@ -2523,7 +2523,7 @@
 		)
 		(uuid "db1f997c-6268-5f4e-8406-8405e1c41dfd")
 	)
-	(global_label "5V_LOGIC"
+	(global_label "GND"
 		(shape bidirectional)
 		(at 207.01 53.34 180)
 		(fields_autoplaced yes)
@@ -2533,7 +2533,7 @@
 			)
 			(justify right)
 		)
-		(uuid "2aa92bbf-a93c-569d-9a9b-964a6347e2c1")
+		(uuid "d9816d52-3789-55cd-ab69-ee9a0c8767e8")
 	)
 	(label "MA_OUT1"
 		(at 207.01 55.88 180)
@@ -3010,8 +3010,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1064c329-86ee-5839-8dd1-13f6b7fada1c")
-		(property "Reference" "#PWR052"
+		(uuid "981fb3e0-84f8-51f2-9876-79742f14237d")
+		(property "Reference" "#PWR055"
 			(at 44.45 129.54 0)
 			(effects
 				(font
@@ -3047,12 +3047,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "19bb72fb-450d-5bb7-9705-67e791a5c826")
+			(uuid "5c72284d-9f35-59e5-9c41-bea963a03c48")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR052")
+					(reference "#PWR055")
 					(unit 1)
 				)
 			)
@@ -3066,8 +3066,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e6b9dd54-6e15-58e8-808f-3617ced72c29")
-		(property "Reference" "#PWR053"
+		(uuid "faae1c8f-7528-50ca-bb15-199570718eea")
+		(property "Reference" "#PWR056"
 			(at 46.99 129.54 0)
 			(effects
 				(font
@@ -3103,12 +3103,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "3973a0de-ec27-594d-bc3e-b5ed958f6751")
+			(uuid "cca36d54-0ba0-5559-846e-e5e6ce0a0735")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR053")
+					(reference "#PWR056")
 					(unit 1)
 				)
 			)
@@ -3122,8 +3122,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "513d9e34-6564-5413-a80b-d1f8462e19dc")
-		(property "Reference" "#PWR054"
+		(uuid "4d2cbc31-f7fd-51fd-83c3-166f1aa73933")
+		(property "Reference" "#PWR057"
 			(at 49.53 129.54 0)
 			(effects
 				(font
@@ -3159,12 +3159,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "28696f72-57ed-5e2a-88e0-6adeaf6e28d0")
+			(uuid "d22307d0-e9ec-578a-b081-565e68289313")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR054")
+					(reference "#PWR057")
 					(unit 1)
 				)
 			)
@@ -3250,8 +3250,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "981fb3e0-84f8-51f2-9876-79742f14237d")
-		(property "Reference" "#PWR055"
+		(uuid "955a2a5d-2b52-581c-afb1-56dbe1106c65")
+		(property "Reference" "#PWR058"
 			(at 77.47 113.03 0)
 			(effects
 				(font
@@ -3287,12 +3287,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5c72284d-9f35-59e5-9c41-bea963a03c48")
+			(uuid "36e755b2-b599-52ac-9a7c-fc9e695fcd7b")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR055")
+					(reference "#PWR058")
 					(unit 1)
 				)
 			)
@@ -3378,8 +3378,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "faae1c8f-7528-50ca-bb15-199570718eea")
-		(property "Reference" "#PWR056"
+		(uuid "5b5a2377-fe45-5828-96fe-ff558787e4c4")
+		(property "Reference" "#PWR059"
 			(at 97.79 113.03 0)
 			(effects
 				(font
@@ -3415,12 +3415,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "cca36d54-0ba0-5559-846e-e5e6ce0a0735")
+			(uuid "b48e03c7-4270-5597-a833-7ad1c29e8402")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR056")
+					(reference "#PWR059")
 					(unit 1)
 				)
 			)
@@ -3609,7 +3609,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "20k"
+		(property "Value" "0R"
 			(at 158.75 107.98 0)
 			(effects
 				(font
@@ -3670,8 +3670,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4d2cbc31-f7fd-51fd-83c3-166f1aa73933")
-		(property "Reference" "#PWR057"
+		(uuid "a3f88a75-f82f-556d-b932-40b503c9896c")
+		(property "Reference" "#PWR060"
 			(at 156.21 116.84 0)
 			(effects
 				(font
@@ -3707,12 +3707,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d22307d0-e9ec-578a-b081-565e68289313")
+			(uuid "823b6d93-d4f7-5ec9-9e1c-930df246919f")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR057")
+					(reference "#PWR060")
 					(unit 1)
 				)
 			)
@@ -3798,8 +3798,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "955a2a5d-2b52-581c-afb1-56dbe1106c65")
-		(property "Reference" "#PWR058"
+		(uuid "0a16d2c8-6927-5c0c-9f5d-472badf75181")
+		(property "Reference" "#PWR061"
 			(at 168.91 118.11 0)
 			(effects
 				(font
@@ -3835,12 +3835,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "36e755b2-b599-52ac-9a7c-fc9e695fcd7b")
+			(uuid "947e2566-b613-5cf9-bea9-d40ebc4d6f00")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR058")
+					(reference "#PWR061")
 					(unit 1)
 				)
 			)
@@ -4013,7 +4013,7 @@
 		)
 		(uuid "cb8515ec-7843-52ea-8e8a-c552ce7ec232")
 	)
-	(global_label "GND"
+	(global_label "5V_LOGIC"
 		(shape bidirectional)
 		(at 207.01 99.06 180)
 		(fields_autoplaced yes)
@@ -4023,7 +4023,7 @@
 			)
 			(justify right)
 		)
-		(uuid "604cb700-9eb0-53f8-8c13-00bca36b29e1")
+		(uuid "d134fde4-b609-509a-a071-a0655e00e016")
 	)
 	(global_label "ENCB_A"
 		(shape bidirectional)
@@ -4049,7 +4049,7 @@
 		)
 		(uuid "7f684e93-0106-5c4d-a6e7-a2bce44e631e")
 	)
-	(global_label "5V_LOGIC"
+	(global_label "GND"
 		(shape bidirectional)
 		(at 207.01 106.68 180)
 		(fields_autoplaced yes)
@@ -4059,7 +4059,7 @@
 			)
 			(justify right)
 		)
-		(uuid "d8495a47-c7b6-588e-8e1d-48c7ad91cad7")
+		(uuid "d6563d1c-d0b7-58db-aeab-45fb888ea543")
 	)
 	(label "MB_OUT1"
 		(at 207.01 109.22 180)
@@ -4536,8 +4536,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "5b5a2377-fe45-5828-96fe-ff558787e4c4")
-		(property "Reference" "#PWR059"
+		(uuid "99323202-3d28-5a2a-a74d-771aba391cde")
+		(property "Reference" "#PWR062"
 			(at 44.45 184.15 0)
 			(effects
 				(font
@@ -4573,12 +4573,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "b48e03c7-4270-5597-a833-7ad1c29e8402")
+			(uuid "6b6e9233-9d3e-5308-ac7a-8545fd533e65")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR059")
+					(reference "#PWR062")
 					(unit 1)
 				)
 			)
@@ -4592,8 +4592,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a3f88a75-f82f-556d-b932-40b503c9896c")
-		(property "Reference" "#PWR060"
+		(uuid "b057abff-6331-50c3-bf91-b110b48f33b8")
+		(property "Reference" "#PWR063"
 			(at 46.99 184.15 0)
 			(effects
 				(font
@@ -4629,12 +4629,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "823b6d93-d4f7-5ec9-9e1c-930df246919f")
+			(uuid "c228d04d-cb8b-5875-91dd-7bff4ffc0b78")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR060")
+					(reference "#PWR063")
 					(unit 1)
 				)
 			)
@@ -4648,8 +4648,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0a16d2c8-6927-5c0c-9f5d-472badf75181")
-		(property "Reference" "#PWR061"
+		(uuid "daa364d3-a08d-5f24-905d-fcd39e5cf9f1")
+		(property "Reference" "#PWR064"
 			(at 49.53 184.15 0)
 			(effects
 				(font
@@ -4685,12 +4685,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "947e2566-b613-5cf9-bea9-d40ebc4d6f00")
+			(uuid "c8df2bc1-d714-5d2c-b77c-27578d26a348")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR061")
+					(reference "#PWR064")
 					(unit 1)
 				)
 			)
@@ -4776,8 +4776,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "99323202-3d28-5a2a-a74d-771aba391cde")
-		(property "Reference" "#PWR062"
+		(uuid "9eab1136-beff-5b5e-912c-e8c5a40d39f4")
+		(property "Reference" "#PWR065"
 			(at 77.47 166.37 0)
 			(effects
 				(font
@@ -4813,12 +4813,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6b6e9233-9d3e-5308-ac7a-8545fd533e65")
+			(uuid "df810525-1f52-52b7-a4f9-a9b028280018")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR062")
+					(reference "#PWR065")
 					(unit 1)
 				)
 			)
@@ -4904,8 +4904,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b057abff-6331-50c3-bf91-b110b48f33b8")
-		(property "Reference" "#PWR063"
+		(uuid "89f5d336-6f23-5e73-8eee-2ff0be22925e")
+		(property "Reference" "#PWR066"
 			(at 97.79 166.37 0)
 			(effects
 				(font
@@ -4941,12 +4941,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c228d04d-cb8b-5875-91dd-7bff4ffc0b78")
+			(uuid "31f01c64-d790-555f-9fdc-c18d189afa01")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR063")
+					(reference "#PWR066")
 					(unit 1)
 				)
 			)
@@ -5135,7 +5135,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "20k"
+		(property "Value" "0R"
 			(at 158.75 161.32 0)
 			(effects
 				(font
@@ -5196,8 +5196,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "daa364d3-a08d-5f24-905d-fcd39e5cf9f1")
-		(property "Reference" "#PWR064"
+		(uuid "6703d663-8a6d-594a-a288-1eb743617e56")
+		(property "Reference" "#PWR067"
 			(at 156.21 170.18 0)
 			(effects
 				(font
@@ -5233,12 +5233,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c8df2bc1-d714-5d2c-b77c-27578d26a348")
+			(uuid "d38bb646-2942-5094-ae64-b85844d34465")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR064")
+					(reference "#PWR067")
 					(unit 1)
 				)
 			)
@@ -5324,8 +5324,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9eab1136-beff-5b5e-912c-e8c5a40d39f4")
-		(property "Reference" "#PWR065"
+		(uuid "27394d7a-5359-557c-9db8-9c67b2bf058f")
+		(property "Reference" "#PWR068"
 			(at 168.91 171.45 0)
 			(effects
 				(font
@@ -5361,12 +5361,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "df810525-1f52-52b7-a4f9-a9b028280018")
+			(uuid "4bb93cad-13e1-53f7-9480-55bbc42203ea")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR065")
+					(reference "#PWR068")
 					(unit 1)
 				)
 			)
@@ -5539,7 +5539,7 @@
 		)
 		(uuid "b44a511c-dbb8-5744-93db-82891d164a24")
 	)
-	(global_label "GND"
+	(global_label "5V_LOGIC"
 		(shape bidirectional)
 		(at 207.01 153.67 180)
 		(fields_autoplaced yes)
@@ -5549,7 +5549,7 @@
 			)
 			(justify right)
 		)
-		(uuid "c8e51477-95f8-55ca-aeb6-676710ee5fd5")
+		(uuid "67acbb4c-4962-5722-83c0-0d23d6fd4606")
 	)
 	(global_label "ENCC_A"
 		(shape bidirectional)
@@ -5575,7 +5575,7 @@
 		)
 		(uuid "aa69c2a3-76dc-5523-b61e-c51429b60a47")
 	)
-	(global_label "5V_LOGIC"
+	(global_label "GND"
 		(shape bidirectional)
 		(at 207.01 161.29 180)
 		(fields_autoplaced yes)
@@ -5585,7 +5585,7 @@
 			)
 			(justify right)
 		)
-		(uuid "f69008fe-eb99-5b6d-9d83-baa48a71ce0f")
+		(uuid "3290b6f8-593e-52f5-8029-c756578469a2")
 	)
 	(label "MC_OUT1"
 		(at 207.01 163.83 180)
@@ -6062,8 +6062,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "89f5d336-6f23-5e73-8eee-2ff0be22925e")
-		(property "Reference" "#PWR066"
+		(uuid "e1d27df1-9535-5295-a63b-23fecc2f699c")
+		(property "Reference" "#PWR069"
 			(at 44.45 237.49 0)
 			(effects
 				(font
@@ -6099,12 +6099,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "31f01c64-d790-555f-9fdc-c18d189afa01")
+			(uuid "6e7a9fc9-c3ab-5173-b2e8-88b8e25f80b3")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR066")
+					(reference "#PWR069")
 					(unit 1)
 				)
 			)
@@ -6118,8 +6118,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "6703d663-8a6d-594a-a288-1eb743617e56")
-		(property "Reference" "#PWR067"
+		(uuid "d4c0d7d4-e436-50ef-a533-89075fbd7bab")
+		(property "Reference" "#PWR070"
 			(at 46.99 237.49 0)
 			(effects
 				(font
@@ -6155,12 +6155,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d38bb646-2942-5094-ae64-b85844d34465")
+			(uuid "c47f5bee-6fca-5c65-815b-f461085ef8c6")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR067")
+					(reference "#PWR070")
 					(unit 1)
 				)
 			)
@@ -6174,8 +6174,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "27394d7a-5359-557c-9db8-9c67b2bf058f")
-		(property "Reference" "#PWR068"
+		(uuid "bd129f1a-4a73-50b6-851d-4808c881af66")
+		(property "Reference" "#PWR071"
 			(at 49.53 237.49 0)
 			(effects
 				(font
@@ -6211,12 +6211,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4bb93cad-13e1-53f7-9480-55bbc42203ea")
+			(uuid "670e6c30-4708-5109-8eec-98071915be80")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR068")
+					(reference "#PWR071")
 					(unit 1)
 				)
 			)
@@ -6302,8 +6302,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e1d27df1-9535-5295-a63b-23fecc2f699c")
-		(property "Reference" "#PWR069"
+		(uuid "f89cb8de-ff56-585d-b87f-d76a923bb113")
+		(property "Reference" "#PWR072"
 			(at 77.47 220.98 0)
 			(effects
 				(font
@@ -6339,12 +6339,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6e7a9fc9-c3ab-5173-b2e8-88b8e25f80b3")
+			(uuid "6c68d4e2-0ef5-5fed-9684-55d3362a8851")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR069")
+					(reference "#PWR072")
 					(unit 1)
 				)
 			)
@@ -6430,8 +6430,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d4c0d7d4-e436-50ef-a533-89075fbd7bab")
-		(property "Reference" "#PWR070"
+		(uuid "4ae41737-88d3-5966-a1f5-5e3466fce788")
+		(property "Reference" "#PWR073"
 			(at 97.79 220.98 0)
 			(effects
 				(font
@@ -6467,12 +6467,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c47f5bee-6fca-5c65-815b-f461085ef8c6")
+			(uuid "30eb5ce6-2646-5dab-a39c-960d03356330")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR070")
+					(reference "#PWR073")
 					(unit 1)
 				)
 			)
@@ -6661,7 +6661,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "20k"
+		(property "Value" "0R"
 			(at 158.75 215.93 0)
 			(effects
 				(font
@@ -6722,8 +6722,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "bd129f1a-4a73-50b6-851d-4808c881af66")
-		(property "Reference" "#PWR071"
+		(uuid "0978d564-816c-5e6f-9f8e-0060e12b0478")
+		(property "Reference" "#PWR074"
 			(at 156.21 224.79 0)
 			(effects
 				(font
@@ -6759,12 +6759,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "670e6c30-4708-5109-8eec-98071915be80")
+			(uuid "0b6902d6-d1e5-5f63-a158-47d0d4026af7")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR071")
+					(reference "#PWR074")
 					(unit 1)
 				)
 			)
@@ -6850,8 +6850,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f89cb8de-ff56-585d-b87f-d76a923bb113")
-		(property "Reference" "#PWR072"
+		(uuid "9d851fd2-ec37-5e66-b81f-bc9b3399c68f")
+		(property "Reference" "#PWR075"
 			(at 168.91 226.06 0)
 			(effects
 				(font
@@ -6887,12 +6887,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6c68d4e2-0ef5-5fed-9684-55d3362a8851")
+			(uuid "263b44c2-c21a-5c0c-9a13-f9e575d47364")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR072")
+					(reference "#PWR075")
 					(unit 1)
 				)
 			)
@@ -7065,7 +7065,7 @@
 		)
 		(uuid "97bbea4a-827d-5667-9339-222264c718bc")
 	)
-	(global_label "GND"
+	(global_label "5V_LOGIC"
 		(shape bidirectional)
 		(at 207.01 207.01 180)
 		(fields_autoplaced yes)
@@ -7075,7 +7075,7 @@
 			)
 			(justify right)
 		)
-		(uuid "1f0f223b-2675-5f43-b38d-a5c860b98eb1")
+		(uuid "f7722f4b-18cc-5983-b67e-a3a7493cb48c")
 	)
 	(global_label "ENCD_A"
 		(shape bidirectional)
@@ -7101,7 +7101,7 @@
 		)
 		(uuid "38685639-1743-554f-8251-0a6493164ea7")
 	)
-	(global_label "5V_LOGIC"
+	(global_label "GND"
 		(shape bidirectional)
 		(at 207.01 214.63 180)
 		(fields_autoplaced yes)
@@ -7111,7 +7111,7 @@
 			)
 			(justify right)
 		)
-		(uuid "e42805a7-f7ea-5a1b-b465-f659589a4309")
+		(uuid "c187360e-3128-5c23-bad1-bc2292dfb7bf")
 	)
 	(label "MD_OUT1"
 		(at 207.01 217.17 180)
@@ -7467,8 +7467,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4ae41737-88d3-5966-a1f5-5e3466fce788")
-		(property "Reference" "#PWR073"
+		(uuid "e5ff4aa5-5e2b-5cc7-8dba-b5192d66dfe8")
+		(property "Reference" "#PWR076"
 			(at 36.83 278.13 0)
 			(effects
 				(font
@@ -7504,12 +7504,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "30eb5ce6-2646-5dab-a39c-960d03356330")
+			(uuid "e941f10a-205b-55b8-810f-9c3fe03cd390")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR073")
+					(reference "#PWR076")
 					(unit 1)
 				)
 			)
@@ -7594,8 +7594,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0978d564-816c-5e6f-9f8e-0060e12b0478")
-		(property "Reference" "#PWR074"
+		(uuid "def3a8b6-9630-5004-86ec-23688c2cc090")
+		(property "Reference" "#PWR077"
 			(at 52.07 278.13 0)
 			(effects
 				(font
@@ -7631,12 +7631,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0b6902d6-d1e5-5f63-a158-47d0d4026af7")
+			(uuid "c0102610-2b11-5408-836f-289a077acd90")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR074")
+					(reference "#PWR077")
 					(unit 1)
 				)
 			)
@@ -7722,8 +7722,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9d851fd2-ec37-5e66-b81f-bc9b3399c68f")
-		(property "Reference" "#PWR075"
+		(uuid "50ff65c1-1bb1-5fb9-9f0b-e35f543c947d")
+		(property "Reference" "#PWR078"
 			(at 68.58 280.67 0)
 			(effects
 				(font
@@ -7759,12 +7759,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "263b44c2-c21a-5c0c-9a13-f9e575d47364")
+			(uuid "cedb9867-f123-5111-8edb-d8ae01cfa708")
 		)
 		(instances
 			(project "jetty-control-board"
 				(path "/ceff0fe9-fef9-5724-bbc7-d568b3dae6ba/0f611381-862c-584c-bc4e-c3cc8379224a"
-					(reference "#PWR075")
+					(reference "#PWR078")
 					(unit 1)
 				)
 			)
